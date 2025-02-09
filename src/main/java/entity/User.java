@@ -1,0 +1,149 @@
+package entity;
+
+public class User {
+    private String id ;
+    private String name;
+    private String surname ;
+    private String email ;
+    private int age ;
+    private String password ;
+    private boolean verified ;
+    private boolean disabled;
+    private String time_disabled ;
+    private int phone_number ;
+    private byte[] profile_photo ;
+    private byte[] cv ;
+    private String bio ;
+
+    public User (){}
+
+    public User(String id, String name, String surname, String email, int age, String password, String bio, int phone_number) {
+        this.id = id;
+        this.name = name;
+        this.surname = surname;
+        this.email = email;
+        this.age = age;
+        this.password = password;
+        this.bio = bio;
+        this.phone_number = phone_number;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getSurname() {
+        return surname;
+    }
+
+    public void setSurname(String surname) {
+        this.surname = surname;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public boolean isVerified() {
+        return verified;
+    }
+
+    public void setVerified(boolean verified) {
+        this.verified = verified;
+    }
+
+    public boolean isDisabled() {
+        return disabled;
+    }
+
+    public void setDisabled(boolean disabled) {
+        this.disabled = disabled;
+    }
+
+    public String getTime_disabled() {
+        return time_disabled;
+    }
+
+    public void setTime_disabled(String time_disabled) {
+        this.time_disabled = time_disabled;
+    }
+
+    public int getPhone_number() {
+        return phone_number;
+    }
+
+    public void setPhone_number(int phone_number) {
+        this.phone_number = phone_number;
+    }
+
+    public byte[] getProfile_photo() {
+        return profile_photo;
+    }
+
+    public void setProfile_photo(byte[] profile_photo) {
+        this.profile_photo = profile_photo;
+    }
+
+    public byte[] getCv() {
+        return cv;
+    }
+
+    public void setCv(byte[] cv) {
+        this.cv = cv;
+    }
+
+    public String getBio() {
+        return bio;
+    }
+
+    public void setBio(String bio) {
+        this.bio = bio;
+    }
+
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", surname='" + surname + '\'' +
+                ", email='" + email + '\'' +
+                ", age=" + age +
+                ", password='" + password + '\'' +
+                ", phone_number=" + phone_number +
+                '}';
+    }
+
+}
