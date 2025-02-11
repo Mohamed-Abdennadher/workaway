@@ -1,6 +1,7 @@
 package entity;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class User {
     private String id ;
@@ -16,6 +17,7 @@ public class User {
     private byte[] profile_photo ;
     private byte[] cv ;
     private String bio ;
+    private List<User> following ;
 
     public User (){}
 
@@ -47,10 +49,17 @@ public class User {
         this.phone_number = phone_number;
     }
 
+    //getters - setters
+
+    public List<User> getFollowing() {
+        return following;
+    }
+    public void setFollowing(List<User> following) {
+        this.following = following;
+    }
     public String getId() {
         return id;
     }
-
     public void setId(String id) {
         this.id = id;
     }
@@ -151,7 +160,6 @@ public class User {
         this.bio = bio;
     }
 
-
     @Override
     public String toString() {
         return "User{" +
@@ -164,5 +172,4 @@ public class User {
                 ", phone_number=" + phone_number +
                 '}';
     }
-
 }

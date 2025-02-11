@@ -6,12 +6,10 @@ import utils.DataSource;
 
 public class Main {
     public static void main(String[] args) {
-
-        DataSource ds = DataSource.getInstance();
-        UserServise us = new UserServise();
-        User user1 =new User();
-        us.insert(user1);
-        System.out.println(ds);
-
+    DataSource ds = DataSource.getInstance();
+    UserServise us = new UserServise();
+    User user1 =new User();
+    us.insert(user1);
+    System.out.println(ds);
     }
 }
