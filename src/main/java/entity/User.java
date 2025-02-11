@@ -4,30 +4,28 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public class User {
-    private String id ;
-    private String name;
-    private String surname ;
-    private String email ;
-    private int age ;
-    private String password ;
-    private boolean verified ;
-    private boolean disabled;
-    private LocalDateTime time_disabled ;
-    private int phone_number ;
-    private byte[] profile_photo ;
-    private byte[] cv ;
-    private String bio ;
-    private List<User> following ;
+    private String id = null ;
+    private String name = null;
+    private String surname = null ;
+    private String email = null  ;
+    private int age = 0  ;
+    private String password = null  ;
+    private boolean verified  = false ;
+    private boolean disabled = false ;
+    private LocalDateTime time_disabled  = null ;
+    private int phone_number  = 0;
+    private byte[] profile_photo  = null ;
+    private byte[] cv  = null ;
+    private String bio = null  ;
+    private List<User> following  = null ;
 
     public User (){}
 
-    public User(String id, String name, String surname, String email, int age, String password, boolean verified, boolean disabled, LocalDateTime time_disabled, int phone_number, byte[] profile_photo, byte[] cv, String bio) {
-        this.id = id;
+    public User(String name, String surname, String email, int age, boolean verified, boolean disabled, LocalDateTime time_disabled, int phone_number, byte[] profile_photo, byte[] cv, String bio) {
         this.name = name;
         this.surname = surname;
         this.email = email;
         this.age = age;
-        this.password = password;
         this.verified = verified;
         this.disabled = disabled;
         this.time_disabled = time_disabled;
@@ -38,13 +36,11 @@ public class User {
     }
 
     //constructor without the nullable data ( minimal data )
-    public User(String id, String name, String surname, String email, int age, String password, String bio, int phone_number) {
-        this.id = id;
+    public User(String name, String surname, String email, int age,  String bio, int phone_number) {
         this.name = name;
         this.surname = surname;
         this.email = email;
         this.age = age;
-        this.password = password;
         this.bio = bio;
         this.phone_number = phone_number;
     }
