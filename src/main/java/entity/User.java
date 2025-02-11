@@ -1,5 +1,7 @@
 package entity;
 
+import java.time.LocalDateTime;
+
 public class User {
     private String id ;
     private String name;
@@ -9,7 +11,7 @@ public class User {
     private String password ;
     private boolean verified ;
     private boolean disabled;
-    private String time_disabled ;
+    private LocalDateTime time_disabled ;
     private int phone_number ;
     private byte[] profile_photo ;
     private byte[] cv ;
@@ -17,6 +19,23 @@ public class User {
 
     public User (){}
 
+    public User(String id, String name, String surname, String email, int age, String password, boolean verified, boolean disabled, LocalDateTime time_disabled, int phone_number, byte[] profile_photo, byte[] cv, String bio) {
+        this.id = id;
+        this.name = name;
+        this.surname = surname;
+        this.email = email;
+        this.age = age;
+        this.password = password;
+        this.verified = verified;
+        this.disabled = disabled;
+        this.time_disabled = time_disabled;
+        this.phone_number = phone_number;
+        this.profile_photo = profile_photo;
+        this.cv = cv;
+        this.bio = bio;
+    }
+
+    //constructor without the nullable data ( minimal data )
     public User(String id, String name, String surname, String email, int age, String password, String bio, int phone_number) {
         this.id = id;
         this.name = name;
@@ -92,27 +111,27 @@ public class User {
         this.disabled = disabled;
     }
 
-    public String getTime_disabled() {
+    public LocalDateTime getTimeDisabled() {
         return time_disabled;
     }
 
-    public void setTime_disabled(String time_disabled) {
+    public void setTimeDisabled(LocalDateTime time_disabled) {
         this.time_disabled = time_disabled;
     }
 
-    public int getPhone_number() {
+    public int getPhoneNumber() {
         return phone_number;
     }
 
-    public void setPhone_number(int phone_number) {
+    public void setPhoneNumber(int phone_number) {
         this.phone_number = phone_number;
     }
 
-    public byte[] getProfile_photo() {
+    public byte[] getProfilePhoto() {
         return profile_photo;
     }
 
-    public void setProfile_photo(byte[] profile_photo) {
+    public void setProfilePhoto(byte[] profile_photo) {
         this.profile_photo = profile_photo;
     }
 
