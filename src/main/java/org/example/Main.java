@@ -52,8 +52,6 @@ public class Main {
 //        us.verifyUser(user2);
 //        System.out.println(us.findById(user2.getId()));
 //        System.out.println(user2.isDisabled());
-
-
 //    User uus = userService.findById("5db8cf4b-e9a3-11ef-bbd9-000c2930c717");
 //    userService.disableUser(uus, LocalDateTime.of(2025, 2, 9, 12, 30));
 //        System.out.println(uus.getTimeDisabled());
