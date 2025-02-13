@@ -7,6 +7,7 @@ import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 
 public class UserServise implements CrudInterface<User> {
@@ -21,34 +22,39 @@ public class UserServise implements CrudInterface<User> {
 
     @Override
     public void insert(User user) {
+        user.setId(UUID.randomUUID().toString());
         try {
-            String req = "INSERT INTO users (name, surname, email, password, age, phone_number, profile_photo, cv, bio) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+            String req = "INSERT INTO users (id ,name, surname, email, password, age, phone_number, profile_photo, cv, bio) VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?)";
             PreparedStatement stm = cnx.prepareStatement(req);
 
             // Remplissage des paramètres
-            stm.setString(1, user.getName());
-            stm.setString(2, user.getSurname());
-            stm.setString(3, user.getEmail());
-            stm.setString(4, user.getPassword());
-            stm.setInt(5, user.getAge());
-            stm.setInt(6, user.getPhoneNumber());
+            stm.setString(1, user.getId());
+            stm.setString(2, user.getName());
+            stm.setString(3, user.getSurname());
+            stm.setString(4, user.getEmail());
+            stm.setString(5, user.getPassword());
+            stm.setInt(6, user.getAge());
+            stm.setString(7, user.getPhoneNumber());
 
             if (user.getProfilePhoto() != null) {
-                stm.setBytes(7, user.getProfilePhoto());
-            } else {
-                stm.setNull(7, Types.BLOB);
-            }
-
-            if (user.getCv() != null) {
-                stm.setBytes(8, user.getCv());
+                stm.setBytes(8, user.getProfilePhoto());
             } else {
                 stm.setNull(8, Types.BLOB);
             }
 
-            stm.setString(9, user.getBio());
+            if (user.getCv() != null) {
+                stm.setBytes(9, user.getCv());
+            } else {
+                stm.setNull(9, Types.BLOB);
+            }
+
+            stm.setString(10, user.getBio());
 
             // Exécution de la requête
             stm.executeUpdate();
+
+            System.out.println(user.getId());
 
 
         } catch (SQLException e) {
@@ -58,22 +64,30 @@ public class UserServise implements CrudInterface<User> {
     @Override
     public void update(User user) {
         try {
-            String req = "UPDATE users SET name = ?, surname = ?, email = ?, age = ?, password = ?, phone_number = ?, profile_photo = ?, cv = ?, bio = ? WHERE id = ?";
+            String req = "UPDATE users SET surname=?, name=?, email=?, age=?, phone_number=?, profile_photo=?, cv=?, bio=? WHERE id=?";
             PreparedStatement stm = this.cnx.prepareStatement(req);
 
             //filling the statement
-            stm.setString(1, user.getName());
-            stm.setString(2, user.getSurname());
+            stm.setString(1, user.getSurname());
+            stm.setString(2, user.getName());
             stm.setString(3, user.getEmail());
             stm.setInt(4, user.getAge());
-            stm.setString(5, user.getPassword());
-            stm.setLong(6, user.getPhoneNumber());
-            stm.setBytes(7, user.getProfilePhoto() != null ? user.getProfilePhoto() : null );
-            stm.setBytes(8, user.getCv() != null? user.getCv() : null);
-            stm.setString(9, user.getBio());
-            stm.setString(10, user.getId());
+            stm.setString(5, user.getPhoneNumber());
+            if (user.getProfilePhoto() != null) {
+                stm.setBytes(6, user.getProfilePhoto());
+            } else {
+                stm.setNull(6, Types.BLOB);
+            }
 
-            stm.executeUpdate(req);
+            if (user.getCv() != null) {
+                stm.setBytes(7, user.getCv());
+            } else {
+                stm.setNull(7, Types.BLOB);
+            }
+            stm.setString(8, user.getBio());
+            stm.setString(9, user.getId());
+
+            stm.executeUpdate();
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -136,8 +150,11 @@ public class UserServise implements CrudInterface<User> {
                 user.setPassword(rs.getString("password"));
                 user.setVerified(rs.getBoolean("verified"));
                 user.setDisabled(rs.getBoolean("disabled"));
-                user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
-                user.setPhoneNumber(rs.getInt("phone_number"));
+
+                if (rs.getTimestamp("time_disabled")!=null) {
+                    user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
+                }
+                user.setPhoneNumber(rs.getString("phone_number"));
                 user.setProfilePhoto(rs.getBytes("profile_photo"));
                 user.setCv(rs.getBytes("cv"));
                 user.setBio(rs.getString("bio"));
@@ -170,8 +187,10 @@ public class UserServise implements CrudInterface<User> {
                     user.setPassword(rs.getString("password"));
                     user.setVerified(rs.getBoolean("verified"));
                     user.setDisabled(rs.getBoolean("disabled"));
-                    user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
-                    user.setPhoneNumber(rs.getInt("phone_number"));
+                    if (rs.getTimestamp("time_disabled")!=null) {
+                        user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
+                    }
+                    user.setPhoneNumber(rs.getString("phone_number"));
                     user.setProfilePhoto(rs.getBytes("profile_photo"));
                     user.setCv(rs.getBytes("cv"));
                     user.setBio(rs.getString("bio"));
@@ -205,7 +224,7 @@ public class UserServise implements CrudInterface<User> {
     }
 
     public boolean follow(User follower , User ent){
-        String req = "INSERT INTO follow values (?,?)";
+        String req = "INSERT INTO follow values(?,?)";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, follower.getId());
@@ -237,11 +256,11 @@ public class UserServise implements CrudInterface<User> {
 
     //update user for saving //  ig nbaddel fl user w khaw
     public boolean verifyUser(User user){
-        String req = "UPDATE users SET verified = true WHERE id= ?";
+        String req = "UPDATE users SET verified=true WHERE id=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, user.getId());
-            stm.executeUpdate(req); //for updating
+            stm.executeUpdate(); //for updating
             user.setVerified(true);
             return true;
         }catch(SQLException e) {
@@ -252,12 +271,12 @@ public class UserServise implements CrudInterface<User> {
 
     //update for saving
     public boolean disableUser(User user, LocalDateTime reactivation){
-        String req = "UPDATE users SET disabled = true time_disabled = ? WHERE id= ?";
+        String req = "UPDATE users SET disabled=true ,time_disabled=? WHERE id=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setTimestamp(1, Timestamp.valueOf(reactivation));
             stm.setString(2, user.getId());
-            stm.executeUpdate(req); //for updating
+            stm.executeUpdate(); //for updating
             user.setDisabled(true);
             user.setTimeDisabled(reactivation);
         }catch(SQLException e) {

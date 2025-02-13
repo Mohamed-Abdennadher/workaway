@@ -8,9 +8,9 @@ public class DataSource {
     private Connection cnx;
     private static DataSource instance;
 
-    private String username = "workawayDataBase_cryrubber";
-    private String password = "60494286cafd954dc90e66d5320183fb825dc9a0";
-    private String url = "jdbc:mysql://workawayDataBase_cryrubber:60494286cafd954dc90e66d5320183fb825dc9a0@ymip2.h.filess.io:3307/workawayDataBase_cryrubber";
+    private String username = "mohha_mohha";
+    private String password = "LnFBbtqTFfJ4K";
+    private String url = "jdbc:mysql://@Johnny.heliohost.org/mohha_workaway";
 
 
     private DataSource(){

@@ -13,7 +13,7 @@ public class User {
     private boolean verified  = false ;
     private boolean disabled = false ;
     private LocalDateTime time_disabled  = null ;
-    private int phone_number  = 0;
+    private String phone_number  ;
     private byte[] profile_photo  = null ;
     private byte[] cv  = null ;
     private String bio = null  ;
@@ -21,7 +21,7 @@ public class User {
 
     public User (){}
 
-    public User(String name, String surname, String email, int age, boolean verified, boolean disabled, LocalDateTime time_disabled, int phone_number, byte[] profile_photo, byte[] cv, String bio) {
+    public User(String name, String surname, String email, int age, boolean verified, boolean disabled, LocalDateTime time_disabled, String phone_number, byte[] profile_photo, byte[] cv, String bio) {
         this.name = name;
         this.surname = surname;
         this.email = email;
@@ -36,7 +36,7 @@ public class User {
     }
 
     //constructor without the nullable data ( minimal data )
-    public User(String name, String surname, String email, int age,  String bio, int phone_number) {
+    public User(String name, String surname, String email, int age,  String bio, String phone_number) {
         this.name = name;
         this.surname = surname;
         this.email = email;
@@ -124,11 +124,11 @@ public class User {
         this.time_disabled = time_disabled;
     }
 
-    public int getPhoneNumber() {
+    public String getPhoneNumber() {
         return phone_number;
     }
 
-    public void setPhoneNumber(int phone_number) {
+    public void setPhoneNumber(String phone_number) {
         this.phone_number = phone_number;
     }
 
