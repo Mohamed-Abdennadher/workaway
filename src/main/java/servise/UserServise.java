@@ -229,8 +229,7 @@ public class UserServise implements CrudInterface<User> {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, follower.getId());
             stm.setString(2, ent.getId());
-            stm.executeUpdate(req);
-            readFollowing(follower.getId()); //for updating
+            stm.executeUpdate();
             return true;
         }catch(SQLException e) {
             e.printStackTrace();
@@ -239,13 +238,12 @@ public class UserServise implements CrudInterface<User> {
     }
 
     public boolean unfollow(User follower , User ent){
-        String req = "DELETE FROM follow WHERE id_user = ? AND id_entreprise = ?";
+        String req = "DELETE FROM follow WHERE id_user=? AND id_entreprise=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, follower.getId());
             stm.setString(2, ent.getId());
-            stm.executeUpdate(req);
-            readFollowing(follower.getId()); //for updating
+            stm.executeUpdate();
             return true;
         }catch(SQLException e) {
             e.printStackTrace();
