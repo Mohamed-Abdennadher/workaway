@@ -1,6 +1,7 @@
 package org.example;
 
 import entity.User;
+import servise.AuthService;
 import servise.UserServise;
 import utils.DataSource;
 
@@ -13,21 +14,22 @@ public class Main {
     DataSource dataSource = DataSource.getInstance();
 
     //Mohha
-    UserServise userService = new UserServise();
-//    User user = new User();
-//    user.setName("name");
-//    user.setSurname("surname");
-//    user.setEmail("email@email.com");
-//    user.setAge(0);
-//    user.setPassword("password");
-//    user.setVerified(false);
-//    user.setDisabled(false);
-//    user.setTimeDisabled(null);
-//    user.setPhoneNumber("1324654");
-//    user.setProfilePhoto(null);
-//    user.setCv(null);
-//    user.setBio(null);
-//    user.setFollowing(null);
+    UserServise userService = UserServise.getInstance();
+    AuthService authService = AuthService.getInstance();
+
+    System.out.println(userService);
+
+        User user = new User();
+        user.setName("test");
+        user.setSurname("test");
+        user.setEmail("email@email.com");
+        user.setAge(20);
+        user.setPassword("password");
+        user.setPhoneNumber("1324654");
+        user.setBio("it nerd");
+
+        System.out.println(authService.registerUser(user));
+
 
 
     //testing insertion
