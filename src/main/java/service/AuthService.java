@@ -1,6 +1,5 @@
-package servise;
+package service;
 
-import com.mysql.cj.Session;
 import entity.User;
 import entity.UserSession;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;

@@ -1,7 +1,6 @@
-package servise;
+package service;
 
 import entity.User;
-import org.springframework.stereotype.Service;
 import utils.DataSource;
 
 import java.sql.*;

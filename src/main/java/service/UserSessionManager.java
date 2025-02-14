@@ -1,4 +1,4 @@
-package servise;
+package service;
 
 import entity.UserSession;
 import enums.Language;

@@ -1,13 +1,9 @@
 package org.example;
 
 import entity.User;
-import servise.AuthService;
-import servise.UserServise;
+import service.AuthService;
+import service.UserServise;
 import utils.DataSource;
-
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
