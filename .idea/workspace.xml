@@ -5,32 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5e4f6a85-5164-490b-b09e-04045aa01a80" name="Changes" comment="connection to shared database">
-      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/assets/login_bg.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/Login.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/Parent_Login_SignUp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ProfileDetails.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/UserManagement.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/FormValidation.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UI/ConfirmationDialog.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UI/SceneSwitch.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UserDevice.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/Login.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/Parent_Login_SignUp.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/Profile_Details.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/SignUp.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/User_Management.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/entity/UserSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/UserSession.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/AuthService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserServise.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserServise.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserSessionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserSessionManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -80,7 +56,7 @@
     "Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "mohha",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Mohamed/Desktop/fac/3eme TIC/PIDev/Workaway_Project",
     "node.js.detected.package.eslint": "true",

@@ -133,18 +133,22 @@ public class SignUp {
                 case 5:
                 {
                     strength ="🔥 Very Strong";
+                    break;
                 }
                 case 4:
                 {
                     strength="✅ Strong";
+                    break;
                 }
                 case 3:
                 {
                     strength="⚠️ Medium";
+                    break;
                 }
                 case 2:
                 {
                     strength="❌ Weak";
+                    break;
                 }
                 default:
                 {
@@ -153,7 +157,7 @@ public class SignUp {
             }
             passwordError.setVisible(true);
             passwordError.setText(strength);
-            return true;
+            return (FormValidation.PasswordStrength(passwordInput.getText()) > 3);
         }
         return false;
     }
