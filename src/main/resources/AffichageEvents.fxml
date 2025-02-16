@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="AfficheEventPage" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AffichageEvents">
+   <children>
+      <!-- Liste des événements -->
+      <Text layoutX="139.0" layoutY="106.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="L'ÉVÉNEMENT" />
+      <ListView fx:id="ListEvent_Names" layoutX="46.0" layoutY="164.0" onMouseClicked="#handleEventSelection" prefHeight="538.0" prefWidth="300.0" />
+
+      <!-- Détails de l'événement -->
+      <Text layoutX="503.0" layoutY="103.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Détails de l'événement" />
+
+      <Text layoutX="370.0" layoutY="140.0" text="Titre de l'événement :" />
+      <Label fx:id="labelNomEvent" layoutX="556.0" layoutY="130.0" prefHeight="18.0" prefWidth="234.0" text="Titre" />
+
+      <Text layoutX="370.0" layoutY="180.0" text="Type de l'événement :" />
+      <Label fx:id="labelType" layoutX="556.0" layoutY="170.0" prefHeight="18.0" prefWidth="234.0" text="Type" />
+
+      <Text layoutX="370.0" layoutY="220.0" text="Description :" />
+      <Label fx:id="labelDescription" layoutX="556.0" layoutY="210.0" prefHeight="82.0" prefWidth="234.0" text="Description" />
+
+      <Text layoutX="370.0" layoutY="320.0" text="Date de Début :" />
+      <Label fx:id="labelDateDebut" layoutX="556.0" layoutY="310.0" prefHeight="18.0" prefWidth="234.0" text="Date Début" />
+
+      <Text layoutX="370.0" layoutY="360.0" text="Date Fin :" />
+      <Label fx:id="labelDateFin" layoutX="556.0" layoutY="350.0" prefHeight="18.0" prefWidth="234.0" text="Date Fin" />
+
+      <Text layoutX="370.0" layoutY="400.0" text="Max Participants :" />
+      <Label fx:id="maxparticipantslabel" layoutX="556.0" layoutY="390.0" prefHeight="18.0" prefWidth="66.0" text="Max" />
+
+      <Text layoutX="370.0" layoutY="440.0" text="Compétences requises :" />
+      <ListView fx:id="skillsListView" layoutX="556.0" layoutY="430.0" prefHeight="100.0" prefWidth="200.0" />
+      <Line endX="-3.0517578125E-5" endY="-14.799995422363281" layoutX="354.0" layoutY="74.0" startX="-3.0517578125E-5" startY="636.4000244140625" />
+      <Line endX="-3.0517578125E-5" endY="-14.799995422363281" layoutX="364.0" layoutY="74.0" startX="-3.0517578125E-5" startY="636.4000244140625" />
+      <Line endX="-3.0517578125E-5" endY="-14.799995422363281" layoutX="856.0" layoutY="77.0" startX="-3.0517578125E-5" startY="636.4000244140625" />
+      <Line endX="462.5" endY="8.700008392333984" layoutX="394.0" layoutY="53.0" startX="-29.500030517578125" startY="5.700008392333984" />
+      <Line endX="463.5" endY="5.70001220703125" layoutX="393.0" layoutY="706.0" startX="-29.500030517578125" startY="5.700008392333984" />
+      <Line endX="298.0" endY="8.700004577636719" layoutX="56.0" layoutY="50.0" startX="-16.007150650024414" startY="6.907112121582031" />
+      <Line endX="-295.00714111328125" endY="-24.59288787841797" layoutX="335.0" layoutY="82.0" startX="-295.00714111328125" startY="626.7999877929688" />
+      <Line endX="298.0" endY="8.700004577636719" layoutX="56.0" layoutY="703.0" startX="-16.007150650024414" startY="6.907112121582031" />
+      <Button fx:id="SupprimerButton" layoutX="633.0" layoutY="668.0" mnemonicParsing="false" onAction="#SupprimerAction" prefHeight="26.0" prefWidth="83.0" text="Supprimer" />
+      <Button fx:id="ModifierButton" layoutX="545.0" layoutY="668.0" mnemonicParsing="false" onAction="#ModifierAction" prefHeight="26.0" prefWidth="83.0" text="Modifier" />
+   </children>
+</AnchorPane>

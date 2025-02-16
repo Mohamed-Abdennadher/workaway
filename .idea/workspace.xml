@@ -4,17 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="38197065-efea-4666-9aa4-ac82b1bb23ad" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/Controllers/AffichageEvents.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/Controllers/AjouterEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/tests/MainFx.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM__Changes_.xml" afterDir="false" />
+    <list default="true" id="38197065-efea-4666-9aa4-ac82b1bb23ad" name="Changes" comment="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/entities/Skill.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entities/Skill.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/EventService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/EventService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -170,12 +161,25 @@
       <workItem from="1739637244404" duration="173000" />
       <workItem from="1739637429660" duration="12292000" />
       <workItem from="1739656701889" duration="3848000" />
-      <workItem from="1739703068151" duration="5534000" />
+      <workItem from="1739703068151" duration="6047000" />
     </task>
+    <task id="LOCAL-00001" summary="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;">
+      <option name="closed" value="true" />
+      <created>1739711033291</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1739711033291</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;" />
+    <option name="LAST_COMMIT_MESSAGE" value="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
