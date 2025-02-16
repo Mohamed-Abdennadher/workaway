@@ -4,7 +4,34 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5e4f6a85-5164-490b-b09e-04045aa01a80" name="Changes" comment="connection to shared database" />
+    <list default="true" id="5e4f6a85-5164-490b-b09e-04045aa01a80" name="Changes" comment="connection to shared database">
+      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/assets/login_bg.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/Login.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/Parent_Login_SignUp.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ProfileDetails.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/UserManagement.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/utils/FormValidation.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UI/ConfirmationDialog.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UI/SceneSwitch.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UserDevice.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Login.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Parent_Login_SignUp.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/Profile_Details.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/SignUp.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/User_Management.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/UserSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entity/UserSession.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserServise.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserServise.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserSessionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserSessionManager.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -14,6 +41,9 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Interface" />
+        <option value="Enum" />
+        <option value="JavaFXApplication" />
+        <option value="FxmlFile" />
         <option value="Class" />
       </list>
     </option>
@@ -26,6 +56,9 @@
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
   <component name="ProjectId" id="2soSklXqrf29oLfRWW3ICl1Fr1n" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true">
     <ConfirmationsSetting value="2" id="Add" />
@@ -34,21 +67,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Mohamed/Desktop/fac/3eme TIC/PIDev/atelier_jdbc_java&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_ADD_EXTERNAL_FILES": "true",
+    "Application.Main.executor": "Run",
+    "Maven.Workaway_Project [clean,install,-U].executor": "Run",
+    "Maven.Workaway_Project [clean].executor": "Run",
+    "Maven.Workaway_Project [javafx:run,-X].executor": "Run",
+    "Maven.Workaway_Project [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
+    "Maven.Workaway_Project [org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile].executor": "Run",
+    "Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor": "Run",
+    "Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "mohha",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Mohamed/Desktop/fac/3eme TIC/PIDev/Workaway_Project",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "reference.settings.ide.settings.new.ui",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn javafx:run -X" />
+      <command value="mvn clean install -U " />
+    </option>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -66,6 +115,10 @@
       <option name="presentableId" value="Default" />
       <updated>1739120585718</updated>
       <workItem from="1739120586828" duration="422000" />
+      <workItem from="1739551803454" duration="7442000" />
+      <workItem from="1739572231470" duration="6109000" />
+      <workItem from="1739578387520" duration="345000" />
+      <workItem from="1739578839122" duration="56762000" />
     </task>
     <servers />
   </component>
@@ -110,6 +163,9 @@
       </map>
     </option>
   </component>
+  <component name="VcsManagerConfiguration">
+    <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
+  </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
@@ -119,5 +175,9 @@
         </breakpoint>
       </breakpoints>
     </breakpoint-manager>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

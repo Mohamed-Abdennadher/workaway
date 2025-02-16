@@ -1,4 +1,4 @@
-package servise;
+package service;
 
 import entity.User;
 import utils.DataSource;
@@ -10,10 +10,18 @@ import java.util.List;
 import java.util.UUID;
 
 
+//Singleton
 public class UserServise implements CrudInterface<User> {
     private Connection cnx ;
+    private static UserServise instance; // Singleton instance
     public UserServise() {
         this.cnx = DataSource.getInstance().getConnection();
+    }
+    public static UserServise getInstance() {
+        if (instance == null) {
+            instance = new UserServise();
+        }
+        return instance;
     }
 
 
@@ -21,7 +29,8 @@ public class UserServise implements CrudInterface<User> {
     //CRUD
 
     @Override
-    public void insert(User user) {
+    public boolean insert(User user) throws RuntimeException {
+        if(findByEmail(user.getEmail())!= null) throw new RuntimeException("email already in use");
         user.setId(UUID.randomUUID().toString());
         try {
 
@@ -55,14 +64,16 @@ public class UserServise implements CrudInterface<User> {
             stm.executeUpdate();
 
             System.out.println(user.getId());
+            return true;
 
 
         } catch (SQLException e) {
             System.out.println("Erreur lors de l'ajout de l'utilisateur : " + e.getMessage());
+            return false;
         }
     }
     @Override
-    public void update(User user) {
+    public boolean update(User user) {
         try {
             String req = "UPDATE users SET surname=?, name=?, email=?, age=?, phone_number=?, profile_photo=?, cv=?, bio=? WHERE id=?";
             PreparedStatement stm = this.cnx.prepareStatement(req);
@@ -88,46 +99,32 @@ public class UserServise implements CrudInterface<User> {
             stm.setString(9, user.getId());
 
             stm.executeUpdate();
+            return true;
 
         } catch (SQLException e) {
             e.printStackTrace();
+            return false ;
         }
 
     }
 
-
-    //cascade
     @Override
-    public void delete(User user) {
-        String req = "DELETE FROM users WHERE id = ?";
-        String req2 = "DELETE FROM follow Where id_user = ?";
-
+    public boolean delete(User user) {
+        String req = "DELETE FROM users WHERE id = ?"; //followers are delete by cascade
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, user.getId());
 
             // Execute the query
             int rowsAffected = stm.executeUpdate();
-
             if (rowsAffected < 0) {
                 System.out.println("user with ID " + user.getId() + " not found.");
             }
             System.out.println("user with ID " + user.getId() + " has been deleted.");
-            try{
-                stm = cnx.prepareStatement(req2);
-                stm.setString(1, user.getId());
-                int rowsAffected2 = stm.executeUpdate();
-
-                if (rowsAffected2 < 0) {
-                    System.out.println("no follows to be deleted");
-                }
-                System.out.println(rowsAffected2 + "follows has been deleted.");
-            }
-            catch (SQLException e) {
-                e.printStackTrace();
-            }
+            return true;
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
     }
 
@@ -167,12 +164,45 @@ public class UserServise implements CrudInterface<User> {
         }
         return !users.isEmpty() ? users : null;
     }
+    public User findByEmail(String email) {
+        User user = null;
+
+        String req = "SELECT * FROM users WHERE email=?";
+        try  {
+            PreparedStatement stm = cnx.prepareStatement(req);
+            stm.setString(1, email);
+            try (ResultSet rs = stm.executeQuery()) {
+                if (rs.next()) {
+                    user = new User();
+                    user.setId(rs.getString("id"));
+                    user.setName(rs.getString("name"));
+                    user.setSurname(rs.getString("surname"));
+                    user.setEmail(rs.getString("email"));
+                    user.setAge(rs.getInt("age"));
+                    user.setPassword(rs.getString("password"));
+                    user.setVerified(rs.getBoolean("verified"));
+                    user.setDisabled(rs.getBoolean("disabled"));
+                    if (rs.getTimestamp("time_disabled")!=null) {
+                        user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
+                    }
+                    user.setPhoneNumber(rs.getString("phone_number"));
+                    user.setProfilePhoto(rs.getBytes("profile_photo"));
+                    user.setCv(rs.getBytes("cv"));
+                    user.setBio(rs.getString("bio"));
+                    user.setFollowing(readFollowing(user.getId()));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return user; // Return null if no user found or return the User object
+    }
 
     @Override
     public User findById(String id) {
         User user = null;
 
-        String req = "SELECT * FROM users WHERE id = ?";
+        String req = "SELECT * FROM users WHERE id=?";
         try  {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, id);
@@ -282,6 +312,7 @@ public class UserServise implements CrudInterface<User> {
         }
         return user.isDisabled();
     }
+
 
 
 }

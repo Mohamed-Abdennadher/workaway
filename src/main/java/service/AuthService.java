@@ -1,0 +1,87 @@
+package service;
+
+import entity.User;
+import entity.UserSession;
+import enums.Language;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import utils.UI.SceneSwitch;
+import utils.UserDevice;
+import java.time.LocalDateTime;
+
+//singleton
+
+public class AuthService {
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final UserServise userServise = UserServise.getInstance();
+    private final UserSessionManager userSessionManager = UserSessionManager.getInstance();
+    UserSession userSession =UserSession.getInstance();
+
+    private static AuthService instance; // Singleton instance
+
+
+    public static AuthService getInstance() {
+
+        if (instance == null) {
+            instance = new AuthService();
+        }
+        return instance;
+    }
+
+
+    public UserSession autoAuthenticate() {
+        UserSession session = userSessionManager.findById(UserDevice.MAC);
+        if (session != null) {
+            userSession.updateSession(session);
+            userSessionManager.activateSession(userSession);
+            System.out.println("seesion recovered");
+            return userSession;
+        }
+        else return null;
+    }
+
+    public UserSession authenticate(String email, String rawPassword,boolean rememberMe) throws RuntimeException {
+        User user = userServise.findByEmail(email);
+        if (user == null || !passwordEncoder.matches(rawPassword, user.getPassword())) {
+            throw new RuntimeException("invalid credentials");
+        }
+        UserSession session= userSessionManager.findByUserId(user.getId());
+
+        if (session != null) {
+            userSession.updateSession(session);
+            userSessionManager.changeMacAddress(userSession,UserDevice.MAC);
+            userSessionManager.activateSession(userSession);
+        }else{
+            userSession.setUser(user);
+            userSession.setMac_address(UserDevice.MAC);
+            userSession.setLang(Language.En);
+            if(rememberMe){
+                userSession.setRemember_me(rememberMe);
+                userSession.setExpiration_time(LocalDateTime.now().plusDays(30)); //desactivation apres 1 mois
+            }
+            userSessionManager.insert(userSession);
+            userSessionManager.activateSession(userSession);
+        }
+        return userSession;
+    }
+
+    public UserSession registerUser(User user) throws RuntimeException {
+        String pass = user.getPassword();
+        user.setPassword(passwordEncoder.encode(user.getPassword()));//Bcrypt
+        userServise.insert(user);
+        return authenticate(user.getEmail(), pass, false);
+    }
+
+
+    public boolean logOff() throws RuntimeException {
+        if (userSession != null) {
+            if (!userSession.isRemember_me()) {
+                return userSessionManager.delete(userSession);
+            } else {
+                return userSessionManager.deativateSession(userSession);
+            }
+        }
+        return false;
+    }
+
+}
