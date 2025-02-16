@@ -135,23 +135,23 @@ public class AjouterEvent {
         clearFields();
 
         // Change scene to AfficheEventPage
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AffichageEvents.fxml"));
-            Parent root = loader.load();
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/AffichageEvents.fxml"));
+                Parent root = loader.load();
 
 
-            // Create a new scene
-            Scene scene = new Scene(root);
+                // Create a new scene
+                Scene scene = new Scene(root);
 
-            // Get the current stage
-            Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+                // Get the current stage
+                Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
 
-            // Set the new scene on the current stage
-            currentStage.setScene(scene);
-            currentStage.show();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+                // Set the new scene on the current stage
+                currentStage.setScene(scene);
+                currentStage.show();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
 
     }
 

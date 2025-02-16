@@ -51,7 +51,7 @@ public class FormationService implements IService<Formation>{
 
     @Override
     public void modifier(Formation formation) {
-        String requete = "UPDATE evenement SET nomFormation=?, description=?, date_debut=?, date_fin=?, max_participants=?, current_participants=? WHERE id_event=?";
+        String requete = "UPDATE formation SET nomFormation=?, description=?, dateDebut=?, dateFin=?, maxParticipants=?, currentParticipants=? WHERE idFormation=?";
 
         try {
             // Log the query for debugging purposes
@@ -89,7 +89,7 @@ public class FormationService implements IService<Formation>{
 
     @Override
     public void supprimer(int id) {
-        String requete = "DELETE FROM evenement WHERE id_event = ?";
+        String requete = "DELETE FROM formation WHERE idFormation = ?";
 
         try {
             // Prepare the statement
