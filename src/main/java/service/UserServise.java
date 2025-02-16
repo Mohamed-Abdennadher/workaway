@@ -29,7 +29,8 @@ public class UserServise implements CrudInterface<User> {
     //CRUD
 
     @Override
-    public boolean insert(User user) {
+    public boolean insert(User user) throws RuntimeException {
+        if(findByEmail(user.getEmail())!= null) throw new RuntimeException("email already in use");
         user.setId(UUID.randomUUID().toString());
         try {
 

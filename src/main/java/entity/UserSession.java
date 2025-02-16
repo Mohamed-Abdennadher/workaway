@@ -3,15 +3,21 @@ package entity;
 import enums.Language;
 
 import java.time.LocalDateTime;
-
+    //singleton
 public class UserSession {
-    private LocalDateTime last_login;
+
+
+        private static UserSession instance;
+
+        private LocalDateTime last_login;
     private Language lang;
     private boolean active=true ;
     private boolean remember_me =false;
     private String mac_address; //hashed
     private LocalDateTime expiration_time;
     private User User;
+
+
 
     public entity.User getUser() {
         return User;
@@ -23,6 +29,13 @@ public class UserSession {
 
     public UserSession() {
     }
+
+        public static UserSession getInstance() {
+            if (instance == null) {
+                instance = new UserSession();
+            }
+            return instance;
+        }
 
     public LocalDateTime getLast_login() {
         return last_login;
@@ -72,4 +85,25 @@ public class UserSession {
         this.expiration_time = expiration_time;
     }
 
-}
+        public void updateSession(UserSession newSession) {
+            this.User = newSession.getUser();
+            this.mac_address = newSession.getMac_address();
+            this.lang = newSession.getLang();
+            this.last_login = newSession.getLast_login();
+            this.remember_me = newSession.isRemember_me();
+            this.expiration_time = newSession.getExpiration_time();
+            this.active = newSession.isActive();
+        }
+
+
+        @Override
+        public String toString() {
+            return "UserSession{" +
+                    "active=" + active +
+                    ", last_login=" + last_login +
+                    ", remember_me=" + remember_me +
+                    ", mac_address='" + mac_address + '\'' +
+                    ", User=" + User +
+                    '}';
+        }
+    }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="900.0" prefWidth="1400.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BaseWindow">
+   <children>
+      <AnchorPane fx:id="mainRouter" layoutX="254.0" layoutY="84.0" prefHeight="816.0" prefWidth="1146.0" />
+      <AnchorPane layoutX="-8.0" layoutY="-2.0" prefHeight="901.0" prefWidth="263.0" style="-fx-background-color: grey;" />
+   </children>
+</AnchorPane>

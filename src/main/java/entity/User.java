@@ -2,6 +2,7 @@ package entity;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
 public class User {
     private String id = null ;
@@ -16,8 +17,9 @@ public class User {
     private String phone_number  ;
     private byte[] profile_photo  = null ;
     private byte[] cv  = null ;
-    private String bio = null  ;
+    private String bio = null;
     private List<User> following  = null ;
+    private List<User> representing =null ;//users because entreprise not yet on me (entreprise is better)
 
     public User (){}
 
@@ -46,6 +48,15 @@ public class User {
     }
 
     //getters - setters
+
+
+    public List<User> getRepresenting() { //users because entreprise not yet on me
+        return representing;
+    }
+
+    public void setRepresenting(List<User> representing) {
+        this.representing = representing;
+    }
 
     public List<User> getFollowing() {
         return following;
@@ -168,4 +179,13 @@ public class User {
                 ", phone_number=" + phone_number +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        User user = (User) o;
+        return Objects.equals(id, user.id) && Objects.equals(email, user.email) ;
+    }
+
 }
