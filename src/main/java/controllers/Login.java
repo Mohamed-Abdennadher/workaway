@@ -33,9 +33,6 @@ public class Login {
     @javafx.fxml.FXML
     private CheckBox rememberMeInput;
 
-
-
-
     @javafx.fxml.FXML
     public void Login_click(ActionEvent actionEvent) {
         try {

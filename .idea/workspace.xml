@@ -5,8 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="5e4f6a85-5164-490b-b09e-04045aa01a80" name="Changes" comment="connection to shared database">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/Login.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -95,6 +96,7 @@
       <workItem from="1739572231470" duration="6109000" />
       <workItem from="1739578387520" duration="345000" />
       <workItem from="1739578839122" duration="56762000" />
+      <workItem from="1739746268176" duration="4451000" />
     </task>
     <servers />
   </component>
