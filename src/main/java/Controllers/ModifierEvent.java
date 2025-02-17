@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import entities.Evenement;
 import entities.Skill;
@@ -12,14 +12,16 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.EventService;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ModifierEvent {
+public class ModifierEvent  {
 
     @javafx.fxml.FXML
     private ComboBox type_Modifier;
@@ -41,7 +43,8 @@ public class ModifierEvent {
     private ListView SkillBox_Modifier;
 
     private Evenement currentEvent;
-
+    @FXML
+    private AnchorPane ModifierEventPage;
 
 
     @javafx.fxml.FXML
@@ -124,12 +127,7 @@ public class ModifierEvent {
 
         // Switch back to AffichageEvents page
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AffichageEvents.fxml"));
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-            Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            currentStage.setScene(scene);
-            currentStage.show();
+            SceneSwitch.switchScene((AnchorPane) ModifierEventPage.getParent(), "/AffichageEvents.fxml");
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Erreur", "Impossible de changer de page.");

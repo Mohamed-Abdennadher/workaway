@@ -12,21 +12,24 @@ import javafx.stage.Window;
 import org.example.MainFX;
 import service.AuthService;
 import service.UserServise;
-
 import java.io.IOException;
-
 import java.util.Objects;
 
 public class SceneSwitch {
-    public static void switchScene(AnchorPane router, String fxml) throws IOException {
-        AnchorPane nextAnchorPane = FXMLLoader.load(Objects.requireNonNull(MainFX.class.getResource(fxml)));
+
+    public static <T> T switchScene(AnchorPane router, String fxml) throws IOException {
+        FXMLLoader loader = new FXMLLoader(MainFX.class.getResource(fxml));
+        AnchorPane nextAnchorPane = loader.load();
         ObservableList<Node> childrenList = router.getChildren();
-            childrenList.clear();
-            childrenList.add(nextAnchorPane);
+        childrenList.clear();
+        childrenList.add(nextAnchorPane);
+
+        return loader.getController();  // Correctly return the controller
+
     }
 
     public static void closeWindow(Window window) {
-        Stage stage = (Stage)window;
+        Stage stage = (Stage) window;
         stage.close();
     }
 
@@ -73,3 +76,9 @@ public class SceneSwitch {
     }
 
 }
+/* FXMLLoader loader = new FXMLLoader();
+        AnchorPane nextAnchorPane = loader.load(Objects.requireNonNull(MainFX.class.getResource(fxml)));
+        ObservableList<Node> childrenList = router.getChildren();
+        childrenList.clear();
+        childrenList.add(nextAnchorPane);
+        return loader.getController();*/

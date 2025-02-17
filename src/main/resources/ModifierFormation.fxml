@@ -8,7 +8,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.ModifierFormation">
+<AnchorPane fx:id="ModifierFormationPage" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ModifierFormation">
    <children>
       <Line endX="100.0" layoutX="135.0" layoutY="21.0" startX="100.0" startY="699.0" />
       <Text layoutX="479.0" layoutY="63.0" text="Session d'modification d'une formation" />

@@ -7,10 +7,10 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AffichageFormations">
+<AnchorPane fx:id="AffichageFormationPage" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AffichageFormations">
    <children>
       <Text layoutX="149.0" layoutY="116.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="La Formation" />
-      <ListView fx:id="ListFormation_Names" layoutX="56.0" layoutY="174.0" onMouseClicked="#handleFormationSelection" prefHeight="538.0" prefWidth="300.0" />
+      <ListView fx:id="ListFormation_Names" layoutX="56.0" layoutY="174.0" onMouseClicked="#handleFormationSelection" prefHeight="489.0" prefWidth="300.0" />
       <Text layoutX="513.0" layoutY="113.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Détails de la formation" />
       <Text layoutX="380.0" layoutY="150.0" text="Titre de la formation:" />
       <Label fx:id="labelNomFormation" layoutX="566.0" layoutY="140.0" prefHeight="18.0" prefWidth="234.0" text="Titre" />
@@ -32,5 +32,6 @@
       <Line endX="298.0" endY="8.700004577636719" layoutX="66.0" layoutY="713.0" startX="-16.007150650024414" startY="6.907112121582031" />
       <Button fx:id="SupprimerFButton" layoutX="643.0" layoutY="678.0" mnemonicParsing="false" onAction="#SupprimerFormationAction" prefHeight="26.0" prefWidth="83.0" text="Supprimer" />
       <Button fx:id="ModifierFButton" layoutX="555.0" layoutY="678.0" mnemonicParsing="false" onAction="#ModifierAction" prefHeight="26.0" prefWidth="83.0" text="Modifier" />
+      <Button fx:id="AjouterButton" layoutX="125.0" layoutY="678.0" mnemonicParsing="false" onAction="#AjouterAction" prefHeight="26.0" prefWidth="172.0" text="Ajouter Formation" />
    </children>
 </AnchorPane>

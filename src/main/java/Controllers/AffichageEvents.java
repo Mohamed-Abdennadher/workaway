@@ -1,4 +1,5 @@
-package Controllers;
+package controllers;
+
 import entities.Evenement;
 import entities.Skill;
 import javafx.collections.FXCollections;
@@ -12,11 +13,12 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.EventService;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
 import java.util.List;
 
-public class AffichageEvents {
+public class AffichageEvents  {
     @javafx.fxml.FXML
     private ListView<Evenement> ListEvent_Names;  // ListView avec des objets Evenement
     @javafx.fxml.FXML
@@ -39,6 +41,8 @@ public class AffichageEvents {
     private Button ModifierButton;
     @javafx.fxml.FXML
     private AnchorPane AfficheEventPage;
+    @javafx.fxml.FXML
+    private Button AjouterButton;
 
     public void initialize() {
         loadEventNames();
@@ -107,6 +111,7 @@ public class AffichageEvents {
             skillsListView.getItems().clear();
         }
     }
+
     //////methode de suppresseion
     @javafx.fxml.FXML
     private void SupprimerAction() {
@@ -143,36 +148,22 @@ public class AffichageEvents {
 
 
     @javafx.fxml.FXML
-    public void ModifierAction(ActionEvent actionEvent) {
-        Evenement selectedEvent = ListEvent_Names.getSelectionModel().getSelectedItem();  // Get the selected event
+    public void ModifierAction(ActionEvent actionEvent) throws IOException {
+        Evenement selectedEvent = ListEvent_Names.getSelectionModel().getSelectedItem();
         if (selectedEvent != null) {
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/ModifierEvent.fxml"));
-                Parent root = loader.load();
-
-                // Pass the data to ModifierEvent controller
-                ModifierEvent controller = loader.getController();
+            ModifierEvent controller = SceneSwitch.switchScene((AnchorPane) AfficheEventPage.getParent(), "/ModifierEvent.fxml");
+            if (controller != null) {
                 controller.setEventData(selectedEvent);
-
-                // Create a new scene
-                Scene scene = new Scene(root);
-
-                // Get the current stage
-                Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
-                // Set the new scene on the current stage
-                currentStage.setScene(scene);
-                currentStage.show();
-            } catch (IOException e) {
-                e.printStackTrace();
-                showAlert("Erreur", "Impossible de changer de page.");
+                System.out.println(selectedEvent.getIdEvent());
+                System.out.println(controller);
+            } else {
+                System.out.println("Error: Controller is null!");
             }
         } else {
             showAlert("Aucun événement sélectionné", "Veuillez sélectionner un événement à modifier.");
         }
-
-
     }
+
 
 
     private void showAlert(String title, String message) {
@@ -183,5 +174,15 @@ public class AffichageEvents {
         alert.showAndWait();
     }
 
+
+    @javafx.fxml.FXML
+    public void AjouterAction(ActionEvent actionEvent) {
+        try {
+            SceneSwitch.switchScene((AnchorPane) AfficheEventPage.getParent(), "/AjouterEvent.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Erreur", "Impossible de changer de page.");
+        }
+    }
 }
 

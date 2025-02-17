@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import entities.Formation;
 import javafx.collections.FXCollections;
@@ -9,14 +9,16 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.FormationService;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 
-public class AffichageFormations {
+public class AffichageFormations   {
 
     @javafx.fxml.FXML
     private ListView<Formation> ListFormation_Names;  // ListView for Formation objects
@@ -34,6 +36,10 @@ public class AffichageFormations {
     private Button ModifierFButton;
     @javafx.fxml.FXML
     private Button SupprimerFButton;
+    @javafx.fxml.FXML
+    private AnchorPane AffichageFormationPage;
+    @javafx.fxml.FXML
+    private Button AjouterButton;
 
     @javafx.fxml.FXML
     public void initialize() throws SQLException {
@@ -114,34 +120,28 @@ public class AffichageFormations {
     }
 
     @javafx.fxml.FXML
-    public void ModifierAction(ActionEvent actionEvent) {
+    public void ModifierAction(ActionEvent actionEvent) throws IOException {
         Formation selectedFormation = ListFormation_Names.getSelectionModel().getSelectedItem();
+
         if (selectedFormation != null) {
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/ModifierFormation.fxml"));
-                Parent root = loader.load();
+            ModifierFormation controller = SceneSwitch.switchScene(
+                    (AnchorPane) AffichageFormationPage.getParent(),
+                    "/ModifierFormation.fxml" // ✅ FIX: Correct string syntax (no extra characters)
+            );
 
-                // Pass the data to ModifierFormation controller
-                ModifierFormation controller = loader.getController();
-                controller.setFormationData(selectedFormation);
-
-                // Create a new scene
-                Scene scene = new Scene(root);
-
-                // Get the current stage
-                Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
-                // Set the new scene on the current stage
-                currentStage.setScene(scene);
-                currentStage.show();
-            } catch (IOException e) {
-                e.printStackTrace();
-                showAlert("Erreur", "Impossible de changer de page.");
+            if (controller != null) {
+                controller.setFormationData(selectedFormation);  // ✅ Correct parameter
+                System.out.println(selectedFormation.getIdFormation());
+            } else {
+                System.out.println("Error: Controller is null!");
             }
         } else {
             showAlert("Aucune formation sélectionnée", "Veuillez sélectionner une formation à modifier.");
         }
     }
+
+
+
 
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -149,5 +149,16 @@ public class AffichageFormations {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+
+    @javafx.fxml.FXML
+    public void AjouterAction(ActionEvent actionEvent) {
+        try {
+            SceneSwitch.switchScene((AnchorPane) AffichageFormationPage.getParent(), "/AjouterFormation.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Erreur", "Impossible de changer de page.");
+        }
     }
 }

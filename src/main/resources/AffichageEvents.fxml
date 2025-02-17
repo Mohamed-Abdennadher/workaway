@@ -7,11 +7,11 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="AfficheEventPage" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AffichageEvents">
+<AnchorPane fx:id="AfficheEventPage" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AffichageEvents">
    <children>
       <!-- Liste des événements -->
       <Text layoutX="139.0" layoutY="106.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="L'ÉVÉNEMENT" />
-      <ListView fx:id="ListEvent_Names" layoutX="46.0" layoutY="164.0" onMouseClicked="#handleEventSelection" prefHeight="538.0" prefWidth="300.0" />
+      <ListView fx:id="ListEvent_Names" layoutX="46.0" layoutY="164.0" onMouseClicked="#handleEventSelection" prefHeight="498.0" prefWidth="300.0" />
 
       <!-- Détails de l'événement -->
       <Text layoutX="503.0" layoutY="103.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Détails de l'événement" />
@@ -44,7 +44,8 @@
       <Line endX="298.0" endY="8.700004577636719" layoutX="56.0" layoutY="50.0" startX="-16.007150650024414" startY="6.907112121582031" />
       <Line endX="-295.00714111328125" endY="-24.59288787841797" layoutX="335.0" layoutY="82.0" startX="-295.00714111328125" startY="626.7999877929688" />
       <Line endX="298.0" endY="8.700004577636719" layoutX="56.0" layoutY="703.0" startX="-16.007150650024414" startY="6.907112121582031" />
-      <Button fx:id="SupprimerButton" layoutX="633.0" layoutY="668.0" mnemonicParsing="false" onAction="#SupprimerAction" prefHeight="26.0" prefWidth="83.0" text="Supprimer" />
-      <Button fx:id="ModifierButton" layoutX="545.0" layoutY="668.0" mnemonicParsing="false" onAction="#ModifierAction" prefHeight="26.0" prefWidth="83.0" text="Modifier" />
+      <Button fx:id="SupprimerButton" layoutX="748.0" layoutY="668.0" mnemonicParsing="false" onAction="#SupprimerAction" prefHeight="26.0" prefWidth="83.0" text="Supprimer" />
+      <Button fx:id="ModifierButton" layoutX="647.0" layoutY="668.0" mnemonicParsing="false" onAction="#ModifierAction" prefHeight="26.0" prefWidth="83.0" text="Modifier" />
+      <Button fx:id="AjouterButton" layoutX="115.0" layoutY="668.0" mnemonicParsing="false" onAction="#AjouterAction" prefHeight="26.0" prefWidth="172.0" text="Ajouter Evenement" />
    </children>
 </AnchorPane>
