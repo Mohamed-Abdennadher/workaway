@@ -10,7 +10,7 @@ public class Visa {
     private String lienPaiement;
     private String status;
 
-    // Constructors, Getters, Setters, and toString
+    // Constructeurs
     public Visa() {}
 
     public Visa(String typeDoc, byte[] fichier, Date dateUpload, String lienPaiement, String status) {
@@ -30,62 +30,22 @@ public class Visa {
         this.status = status;
     }
 
-    public int getIdDoc() {
-        return idDoc;
-    }
+    // Getters et Setters
+    public int getIdDoc() { return idDoc; }
+    public void setIdDoc(int idDoc) { this.idDoc = idDoc; }
 
-    public void setIdDoc(int idDoc) {
-        this.idDoc = idDoc;
-    }
+    public String getTypeDoc() { return typeDoc; }
+    public void setTypeDoc(String typeDoc) { this.typeDoc = typeDoc; }
 
-    public String getTypeDoc() {
-        return typeDoc;
-    }
+    public byte[] getFichier() { return fichier; }
+    public void setFichier(byte[] fichier) { this.fichier = fichier; }
 
-    public void setTypeDoc(String typeDoc) {
-        this.typeDoc = typeDoc;
-    }
+    public Date getDateUpload() { return dateUpload; }
+    public void setDateUpload(Date dateUpload) { this.dateUpload = dateUpload; }
 
-    public byte[] getFichier() {
-        return fichier;
-    }
+    public String getLienPaiement() { return lienPaiement; }
+    public void setLienPaiement(String lienPaiement) { this.lienPaiement = lienPaiement; }
 
-    public void setFichier(byte[] fichier) {
-        this.fichier = fichier;
-    }
-
-    public Date getDateUpload() {
-        return dateUpload;
-    }
-
-    public void setDateUpload(Date dateUpload) {
-        this.dateUpload = dateUpload;
-    }
-
-    public String getLienPaiement() {
-        return lienPaiement;
-    }
-
-    public void setLienPaiement(String lienPaiement) {
-        this.lienPaiement = lienPaiement;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    @Override
-    public String toString() {
-        return "Visa{" +
-                "idDoc=" + idDoc +
-                ", typeDoc='" + typeDoc + '\'' +
-                ", dateUpload=" + dateUpload +
-                ", lienPaiement='" + lienPaiement + '\'' +
-                ", status='" + status + '\'' +
-                '}';
-    }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 }

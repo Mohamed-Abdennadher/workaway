@@ -1,7 +1,6 @@
 package service;
 
 import entity.Candidature;
-import service.IService;
 import tools.DataSource;
 
 import java.sql.*;
@@ -20,10 +19,11 @@ public class ServiceCandidature implements IService<Candidature> {
         String req = "INSERT INTO Candidature (id_cv, lien_cv) VALUES (?, ?)";
         try (PreparedStatement pst = cnx.prepareStatement(req)) {
             pst.setInt(1, candidature.getIdCv());
-            pst.setString(2, candidature.getLienCv());
+            pst.setBytes(2, candidature.getLienCv());  // Insertion du fichier sous forme de byte[]
             pst.executeUpdate();
+            System.out.println("Candidature ajoutée avec succès !");
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Erreur lors de l'ajout de la candidature : " + e.getMessage());
         }
     }
 
@@ -32,11 +32,12 @@ public class ServiceCandidature implements IService<Candidature> {
         String req = "UPDATE Candidature SET id_cv=?, lien_cv=? WHERE id_candidature=?";
         try (PreparedStatement pst = cnx.prepareStatement(req)) {
             pst.setInt(1, candidature.getIdCv());
-            pst.setString(2, candidature.getLienCv());
+            pst.setBytes(2, candidature.getLienCv());
             pst.setInt(3, candidature.getIdCandidature());
             pst.executeUpdate();
+            System.out.println("Candidature modifiée avec succès !");
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Erreur lors de la modification de la candidature : " + e.getMessage());
         }
     }
 
@@ -46,8 +47,9 @@ public class ServiceCandidature implements IService<Candidature> {
         try (PreparedStatement pst = cnx.prepareStatement(req)) {
             pst.setInt(1, id);
             pst.executeUpdate();
+            System.out.println("Candidature supprimée avec succès !");
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Erreur lors de la suppression de la candidature : " + e.getMessage());
         }
     }
 
@@ -61,11 +63,11 @@ public class ServiceCandidature implements IService<Candidature> {
                 return new Candidature(
                         rs.getInt("id_candidature"),
                         rs.getInt("id_cv"),
-                        rs.getString("lien_cv")
+                        rs.getBytes("lien_cv")
                 );
             }
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Erreur lors de la récupération de la candidature : " + e.getMessage());
         }
         return null;
     }
@@ -79,11 +81,11 @@ public class ServiceCandidature implements IService<Candidature> {
                 candidatures.add(new Candidature(
                         rs.getInt("id_candidature"),
                         rs.getInt("id_cv"),
-                        rs.getString("lien_cv")
+                        rs.getBytes("lien_cv")
                 ));
             }
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Erreur lors de la récupération des candidatures : " + e.getMessage());
         }
         return candidatures;
     }

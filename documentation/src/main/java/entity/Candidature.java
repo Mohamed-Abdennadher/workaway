@@ -1,24 +1,27 @@
 package entity;
 
+import java.util.Arrays;
+
 public class Candidature {
     private int idCandidature;
     private int idCv;
-    private String lienCv;
+    private byte[] lienCv;  // Utilisation de byte[] pour stocker le fichier
 
-    // Constructors, Getters, Setters, and toString
+    // Constructors
     public Candidature() {}
 
-    public Candidature(int idCv, String lienCv) {
+    public Candidature(int idCv, byte[] lienCv) {
         this.idCv = idCv;
         this.lienCv = lienCv;
     }
 
-    public Candidature(int idCandidature, int idCv, String lienCv) {
+    public Candidature(int idCandidature, int idCv, byte[] lienCv) {
         this.idCandidature = idCandidature;
         this.idCv = idCv;
         this.lienCv = lienCv;
     }
 
+    // Getters and Setters
     public int getIdCandidature() {
         return idCandidature;
     }
@@ -35,11 +38,11 @@ public class Candidature {
         this.idCv = idCv;
     }
 
-    public String getLienCv() {
+    public byte[] getLienCv() {
         return lienCv;
     }
 
-    public void setLienCv(String lienCv) {
+    public void setLienCv(byte[] lienCv) {
         this.lienCv = lienCv;
     }
 
@@ -48,7 +51,7 @@ public class Candidature {
         return "Candidature{" +
                 "idCandidature=" + idCandidature +
                 ", idCv=" + idCv +
-                ", lienCv='" + lienCv + '\'' +
+                ", lienCv=" + Arrays.toString(lienCv) +
                 '}';
     }
 }

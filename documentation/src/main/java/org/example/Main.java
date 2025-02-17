@@ -21,8 +21,7 @@ public class Main {
         serviceVisa.getAll().forEach(System.out::println);
 
         // Add a new Candidature
-        Candidature candidature = new Candidature(1, "lien_cv");
-        serviceCandidature.ajouter(candidature);
+
 
         // Retrieve all Candidatures
         System.out.println("All Candidatures:");
