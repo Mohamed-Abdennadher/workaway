@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AffichageFormations">
+   <children>
+      <Text layoutX="149.0" layoutY="116.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="La Formation" />
+      <ListView fx:id="ListFormation_Names" layoutX="56.0" layoutY="174.0" onMouseClicked="#handleFormationSelection" prefHeight="538.0" prefWidth="300.0" />
+      <Text layoutX="513.0" layoutY="113.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Détails de la formation" />
+      <Text layoutX="380.0" layoutY="150.0" text="Titre de la formation:" />
+      <Label fx:id="labelNomFormation" layoutX="566.0" layoutY="140.0" prefHeight="18.0" prefWidth="234.0" text="Titre" />
+      <Text layoutX="380.0" layoutY="230.0" text="Description :" />
+      <Label fx:id="labelDescriptionF" layoutX="567.0" layoutY="184.0" prefHeight="82.0" prefWidth="234.0" text="Description" />
+      <Text layoutX="380.0" layoutY="296.0" text="Date de Début :" />
+      <Label fx:id="labelDateDebutF" layoutX="566.0" layoutY="286.0" prefHeight="18.0" prefWidth="234.0" text="Date Début" />
+      <Text layoutX="380.0" layoutY="336.0" text="Date Fin :" />
+      <Label fx:id="labelDateFinF" layoutX="566.0" layoutY="326.0" prefHeight="18.0" prefWidth="234.0" text="Date Fin" />
+      <Text layoutX="380.0" layoutY="376.0" text="Max Participants :" />
+      <Label fx:id="maxparticipantslabelF" layoutX="566.0" layoutY="366.0" prefHeight="18.0" prefWidth="66.0" text="Max" />
+      <Line endX="-3.0517578125E-5" endY="-14.799995422363281" layoutX="364.0" layoutY="84.0" startX="-3.0517578125E-5" startY="636.4000244140625" />
+      <Line endX="-3.0517578125E-5" endY="-14.799995422363281" layoutX="374.0" layoutY="84.0" startX="-3.0517578125E-5" startY="636.4000244140625" />
+      <Line endX="-3.0517578125E-5" endY="-14.799995422363281" layoutX="866.0" layoutY="87.0" startX="-3.0517578125E-5" startY="636.4000244140625" />
+      <Line endX="462.5" endY="8.700008392333984" layoutX="404.0" layoutY="63.0" startX="-29.500030517578125" startY="5.700008392333984" />
+      <Line endX="463.5" endY="5.70001220703125" layoutX="403.0" layoutY="716.0" startX="-29.500030517578125" startY="5.700008392333984" />
+      <Line endX="298.0" endY="8.700004577636719" layoutX="66.0" layoutY="60.0" startX="-16.007150650024414" startY="6.907112121582031" />
+      <Line endX="-295.00714111328125" endY="-24.59288787841797" layoutX="345.0" layoutY="92.0" startX="-295.00714111328125" startY="626.7999877929688" />
+      <Line endX="298.0" endY="8.700004577636719" layoutX="66.0" layoutY="713.0" startX="-16.007150650024414" startY="6.907112121582031" />
+      <Button fx:id="SupprimerFButton" layoutX="643.0" layoutY="678.0" mnemonicParsing="false" onAction="#SupprimerFormationAction" prefHeight="26.0" prefWidth="83.0" text="Supprimer" />
+      <Button fx:id="ModifierFButton" layoutX="555.0" layoutY="678.0" mnemonicParsing="false" onAction="#ModifierAction" prefHeight="26.0" prefWidth="83.0" text="Modifier" />
+   </children>
+</AnchorPane>
