@@ -1,5 +1,6 @@
 package controllers;
 
+import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.AnchorPane;
 import utils.UI.SceneSwitch;
 
@@ -10,7 +11,7 @@ public class BaseWindow {
 
     public void initialize(){
         SceneSwitch.addScene(mainRouter,"/Profile_Details.fxml");
-    }
 
+    }
 
 }

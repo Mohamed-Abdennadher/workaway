@@ -53,6 +53,11 @@ public class SignUp {
     @javafx.fxml.FXML
     private Hyperlink loginBTN;
 
+    public void setValid(boolean valid) {
+        this.valid = valid;
+        System.out.println(valid);
+    }
+
     @javafx.fxml.FXML
     public void onRegisterClick(ActionEvent actionEvent) {
         valid =validatePhoneNumber(null) && validateAge(null) && validateName(null) && validateSurname(null) && validateEmail(null)&& validatePassword(null)&&validateConfirmPassword(null);

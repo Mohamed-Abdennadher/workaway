@@ -18,11 +18,15 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class SceneSwitch {
-    public static void switchScene(AnchorPane router, String fxml) throws IOException {
-        AnchorPane nextAnchorPane = FXMLLoader.load(Objects.requireNonNull(MainFX.class.getResource(fxml)));
+    public static <T> T switchScene(AnchorPane router, String fxml) throws IOException {
+        FXMLLoader loader = new FXMLLoader(MainFX.class.getResource(fxml));
+        AnchorPane nextAnchorPane = loader.load();
         ObservableList<Node> childrenList = router.getChildren();
-            childrenList.clear();
-            childrenList.add(nextAnchorPane);
+        childrenList.clear();
+        childrenList.add(nextAnchorPane);
+
+        return loader.getController();  // Correctly return the controller
+
     }
 
     public static void closeWindow(Window window) {

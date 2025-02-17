@@ -57,7 +57,8 @@ public class Login {
     @javafx.fxml.FXML
     public void RouteSignUp(ActionEvent actionEvent) {
         try{
-            SceneSwitch.switchScene((AnchorPane) loginAnchorPane.getParent(),"/SignUp.fxml");
+            SignUp pass =  SceneSwitch.switchScene((AnchorPane) loginAnchorPane.getParent(),"/SignUp.fxml");
+            pass.setValid(true);
         }catch (IOException e){
             e.getMessage();
         }
