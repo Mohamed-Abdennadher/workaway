@@ -1,6 +1,6 @@
 package service;
 
-import entity.UserSession;
+import entities.UserSession;
 import enums.Language;
 import utils.DataSource;
 

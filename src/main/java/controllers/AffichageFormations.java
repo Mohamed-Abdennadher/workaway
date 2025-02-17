@@ -4,13 +4,8 @@ import entities.Formation;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
 import service.FormationService;
 import utils.UI.SceneSwitch;
 
@@ -124,7 +119,7 @@ public class AffichageFormations   {
         Formation selectedFormation = ListFormation_Names.getSelectionModel().getSelectedItem();
 
         if (selectedFormation != null) {
-            Controllers.ModifierFormation controller = SceneSwitch.switchScene(
+            controllers.ModifierFormation controller = SceneSwitch.switchScene(
                     (AnchorPane) AffichageFormationPage.getParent(),
                     "/ModifierFormation.fxml" // ✅ FIX: Correct string syntax (no extra characters)
             );

@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 import entities.Formation;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;

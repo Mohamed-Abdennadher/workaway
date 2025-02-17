@@ -1,4 +1,6 @@
 package entities;
+import enums.TypeEvenement;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;

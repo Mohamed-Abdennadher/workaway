@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -11,7 +11,7 @@ import javafx.scene.control.*;
 
 import entities.Evenement;
 import entities.Skill;
-import entities.TypeEvenement;
+import enums.TypeEvenement;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.EventService;

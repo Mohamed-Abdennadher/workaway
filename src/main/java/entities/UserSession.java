@@ -1,4 +1,4 @@
-package entity;
+package entities;
 
 import enums.Language;
 
@@ -19,11 +19,11 @@ public class UserSession {
 
 
 
-    public entity.User getUser() {
+    public entities.User getUser() {
         return User;
     }
 
-    public void setUser(entity.User user) {
+    public void setUser(entities.User user) {
         User = user;
     }
 

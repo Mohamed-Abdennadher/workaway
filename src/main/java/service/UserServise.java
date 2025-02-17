@@ -1,6 +1,6 @@
 package service;
 
-import entity.User;
+import entities.User;
 import utils.DataSource;
 
 import java.sql.*;

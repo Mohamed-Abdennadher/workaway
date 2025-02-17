@@ -1,7 +1,7 @@
 package controllers;
 
 
-import entity.UserSession;
+import entities.UserSession;
 import javafx.event.ActionEvent;
 
 import javafx.scene.control.*;

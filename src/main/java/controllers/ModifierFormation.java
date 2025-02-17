@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import entities.Formation;
 import javafx.event.ActionEvent;
@@ -13,7 +13,6 @@ import service.FormationService;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.util.Optional;
 
 public class ModifierFormation {
 

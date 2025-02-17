@@ -1,11 +1,10 @@
 package service;
 
-import entity.User;
-import entity.UserSession;
+import entities.User;
+import entities.UserSession;
 import enums.Language;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import utils.UI.SceneSwitch;
 import utils.UserDevice;
 import java.time.LocalDateTime;
 

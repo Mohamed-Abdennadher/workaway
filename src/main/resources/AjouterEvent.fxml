@@ -10,7 +10,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="Sk" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.AjouterEvent">
+<AnchorPane fx:id="Sk" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AjouterEvent">
    <children>
       <Line endX="100.0" layoutX="115.0" layoutY="1.0" startX="100.0" startY="699.0" />
       <Text layoutX="459.0" layoutY="43.0" text="Session d'ajout d'un événement" />

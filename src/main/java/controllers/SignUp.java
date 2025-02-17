@@ -1,5 +1,5 @@
 package controllers;
-import entity.User;
+import entities.User;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
