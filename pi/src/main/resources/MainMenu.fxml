@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="test.MainMenuController"
+      alignment="CENTER" spacing="20"
+      style="-fx-background-color: linear-gradient(to bottom, #4B1091, #2B0C5D);">
+
+    <children>
+        <Text fx:id="welcomeText" text="Bienvenue sur WorkAway – Votre plateforme pour gérer vos réclamations internationales."
+              style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-fill: #ffffff; -fx-text-alignment: center;" />
+        <Button fx:id="consultTraitementsButton" text="Consulter les traitements" onAction="#consulterTraitements" style="-fx-background-color: #5243a1; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 10;" />
+
+        <Button text="Ajouter une Réclamation" onAction="#allerAjouterReclamation"
+                style="-fx-background-color: #ffffff; -fx-text-fill: #4B1091; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 10;" />
+
+        <Button text="Consulter mes Réclamations" onAction="#allerConsulterReclamations"
+                style="-fx-background-color: #ffffff; -fx-text-fill: #4B1091; -fx-font-weight: bold; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 10;" />
+    </children>
+</VBox>
