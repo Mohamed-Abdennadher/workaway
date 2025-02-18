@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="750.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.Parent_Login_SignUp">
+   <children>
+      <AnchorPane fx:id="Router" layoutX="600.0" layoutY="4.0" prefHeight="750.0" prefWidth="400.0"  />
+      <Label layoutX="168.0" layoutY="184.0" prefHeight="219.0" prefWidth="248.0" text="Hiiiii">
+         <font>
+            <Font size="84.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

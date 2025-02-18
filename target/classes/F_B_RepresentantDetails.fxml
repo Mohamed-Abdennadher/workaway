@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="representantDetailsPage" alignment="CENTER" spacing="15" prefHeight="400.0" prefWidth="600.0"
+      xmlns="http://javafx.com/javafx/20.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.RepresentantDetailsController">
+
+    <!-- Title -->
+    <Label text="Détails de l'Entreprise (Représentant)" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+    <!-- Entreprise Details -->
+    <Label fx:id="labelNomEntreprise" text="Nom: " />
+    <Label fx:id="labelEmail" text="Email: " />
+    <Label fx:id="labelTelephone" text="Téléphone: " />
+    <Label fx:id="labelSecteur" text="Secteur: " />
+    <Label fx:id="labelAdresse" text="Adresse: " />
+    <Label fx:id="labelSiteWeb" text="Site Web: " />
+
+    <!-- Buttons -->
+    <HBox spacing="10">
+
+        <Button text="Modifier" onAction="#handleModifier" />
+        <Button text="Supprimer" onAction="#handleSupprimer" style="-fx-background-color: #ff4d4d; -fx-text-fill: white;" />
+        <Button text="Retour" onAction="#goBack" />
+    </HBox>
+
+</VBox>

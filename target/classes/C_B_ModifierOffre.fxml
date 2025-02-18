@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="modifierOffrePage" alignment="CENTER" prefHeight="500.0" prefWidth="600.0" spacing="10"
+      xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.ModifierOffreController">
+
+    <!-- Title -->
+    <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Modifier l'Offre" />
+
+    <!-- Form Fields -->
+    <TextField fx:id="titreField" promptText="Titre de l'offre" />
+    <TextArea fx:id="descriptionField" promptText="Description de l'offre" />
+    <TextField fx:id="salaireField" promptText="Salaire (en €)" />
+
+    <!-- Contract Type Selection -->
+    <ComboBox fx:id="contratComboBox" promptText="Type de contrat" />
+
+    <!-- Localisation -->
+    <TextField fx:id="localisationField" promptText="Localisation" />
+
+    <!-- Dates -->
+    <DatePicker fx:id="datePubField" promptText="Date de publication" />
+    <DatePicker fx:id="dateExpField" promptText="Date d'expiration" />
+
+    <!-- Number of Employees Required -->
+    <TextField fx:id="nbrEmployesField" promptText="Nombre d'employés requis" />
+
+    <!-- Buttons -->
+    <HBox spacing="10">
+        <Button onAction="#handleModifier" text="Modifier" />
+        <Button onAction="#handleAnnuler" text="Annuler" />
+    </HBox>
+
+</VBox>
