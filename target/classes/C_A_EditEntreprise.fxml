@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="editEntreprisePage" alignment="CENTER" spacing="10" prefHeight="400.0" prefWidth="600.0"
+      xmlns="http://javafx.com/javafx/20.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.EditEntrepriseController">
+
+    <!-- Title -->
+    <Label text="Modifier l'Entreprise" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+    <!-- Form Fields -->
+    <TextField fx:id="nomField" promptText="Nom de l'entreprise" />
+    <TextField fx:id="emailField" promptText="Email de contact" />
+    <TextField fx:id="telField" promptText="Téléphone" />
+    <TextField fx:id="secteurField" promptText="Secteur d'activité" />
+    <TextField fx:id="adresseField" promptText="Adresse" />
+    <TextField fx:id="siteWebField" promptText="Site Web" />
+    <TextArea fx:id="descriptionField" promptText="Description" />
+
+    <!-- Buttons -->
+    <HBox spacing="10">
+        <Button text="Modifier" onAction="#handleModifier" />
+        <Button text="Annuler" onAction="#handleAnnuler" />
+    </HBox>
+
+</VBox>

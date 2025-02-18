@@ -8,6 +8,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BaseWindow">
@@ -19,11 +20,14 @@
             <Button fx:id="ButtonFormation_0" layoutX="58.0" layoutY="353.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
             <Button fx:id="gestionEtrepriseBTN" layoutX="58.0" layoutY="421.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
             <Button fx:id="userNavBTN" layoutX="56.0" layoutY="213.0" mnemonicParsing="false" onAction="#onUserNavBTNClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Utilisateurs" />
-            <Label layoutX="20.0" layoutY="36.0" prefHeight="53.0" prefWidth="223.0" text="Workaway Dash" textFill="WHITE">
+            <Label layoutX="43.0" layoutY="14.0" prefHeight="53.0" prefWidth="177.0" text="Workaway Dash" textFill="WHITE">
                <font>
-                  <Font name="Arial Bold Italic" size="28.0" />
+                  <Font name="Arial Bold Italic" size="22.0" />
                </font>
             </Label>
+            <Button fx:id="ButtonVisa" layoutX="60.0" layoutY="559.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
+            <Button fx:id="buttonCV" layoutX="58.0" layoutY="490.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
+            <Line endX="106.33334350585938" endY="-7.62939453125E-6" layoutX="159.0" layoutY="78.0" startX="-159.6666717529297" startY="-7.62939453125E-6" stroke="WHITE" strokeWidth="3.0" />
          </children></AnchorPane>
       <HBox fx:id="profileCont" layoutX="889.0" layoutY="21.0" onMousePressed="#onProfileContClick" prefHeight="53.0" prefWidth="200.0">
          <children>

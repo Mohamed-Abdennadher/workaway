@@ -5,19 +5,38 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/ImageConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/login_bg.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/profilePic.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ModifierCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/afficherCandidaturer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/afficherVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ajouterCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ajouterVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/decisionVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/modifierVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Candidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Visa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/ServiceCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/ServiceVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/afficherCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/afficherVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/ajouterCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/ajouterVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/decisionVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/modifierCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/modifierVisa.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/assets/login_bg.jpg" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/Login.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/ADMIN_User_Management.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/ADMIN_User_Management.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Login.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Parent_Login_SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Parent_Login_SignUp.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Profile_Details.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Profile_Details.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/SignUp.fxml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -35,10 +54,13 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 8
-}]]></component>
+  <component name="MavenRunner">
+    <option name="jreName" value="23" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
+}</component>
   <component name="ProjectId" id="2tDyJ5WwA4xJYAxmnwjL86Yw91C" />
   <component name="ProjectLevelVcsManager" settingsEditedManually="true">
     <ConfirmationsSetting value="2" id="Add" />
@@ -54,16 +76,18 @@
     "Maven.Workaway_Project [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
     "Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "Merging main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Hamza/Desktop/Entreprise2 - Copie",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "SDKs",
+    "project.structure.last.edited": "Project",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.settings.project.maven.runner",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -76,8 +100,8 @@
   <component name="RunManager">
     <configuration name="MainFX" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="org.example.MainFX" />
-      <module name="Entreprise" />
-      <option name="VM_PARAMETERS" value="--module-path &quot;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-base\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-controls\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-fxml\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-graphics\23.0.1&quot; --add-modules javafx.controls,javafx.fxml " />
+      <module name="Workaway_Project" />
+      <option name="VM_PARAMETERS" value="--module-path &quot;C:\Program Files\javafx-sdk-23.0.2\lib&quot; --add-modules javafx.controls,javafx.fxml " />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
