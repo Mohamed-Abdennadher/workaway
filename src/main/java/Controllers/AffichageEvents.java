@@ -42,7 +42,7 @@ public class AffichageEvents  {
     @javafx.fxml.FXML
     private AnchorPane AfficheEventPage;
     @javafx.fxml.FXML
-    private Button AjouterButton;
+    private Button AjouterButton1;
 
     public void initialize() {
         loadEventNames();
@@ -176,13 +176,9 @@ public class AffichageEvents  {
 
 
     @javafx.fxml.FXML
-    public void AjouterAction(ActionEvent actionEvent) {
-        try {
-            SceneSwitch.switchScene((AnchorPane) AfficheEventPage.getParent(), "/AjouterEvent.fxml");
-        } catch (IOException e) {
-            e.printStackTrace();
-            showAlert("Erreur", "Impossible de changer de page.");
-        }
+    public void Ajouter(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene((AnchorPane) AfficheEventPage.getParent(), "/AjouterEvent.fxml");
+
     }
 }
 

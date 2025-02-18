@@ -22,6 +22,8 @@ public class MainFx extends Application {
         primaryStage.setTitle("Evenement");
         primaryStage.setScene(sc);
         primaryStage.show();
+        primaryStage.setMaximized(true);
+
 
     }
 }

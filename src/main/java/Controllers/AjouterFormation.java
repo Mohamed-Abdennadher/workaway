@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 import entities.Formation;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
@@ -6,6 +6,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.FormationService;
 
@@ -26,10 +27,30 @@ public class AjouterFormation {
     private Button ValiderFormationButton;
     @javafx.fxml.FXML
     private DatePicker dateFinF;
+    @javafx.fxml.FXML
+    private AnchorPane AjoutFormationPage;
+
+
+
+    private void showAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
+    }
+
+    private void clearFields() {
+        nomFormation.clear();
+        descriptionF.clear();
+        dateDebutF.setValue(null);
+        dateFinF.setValue(null);
+        maxParticipantsF.clear();
+    }
+
 
     @javafx.fxml.FXML
-    public void ValiderEventAction(ActionEvent actionEvent) throws SQLException {
-
+    public void ValiderFormationAction(ActionEvent actionEvent) throws SQLException {
         String nom = nomFormation.getText();
         String description = descriptionF.getText();
         LocalDate dateDebutValue = dateDebutF.getValue();
@@ -85,25 +106,4 @@ public class AjouterFormation {
             throw new RuntimeException(e);
         }
     }
-
-    private void showAlert(String title, String content) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(content);
-        alert.showAndWait();
-    }
-
-    private void clearFields() {
-        nomFormation.clear();
-        descriptionF.clear();
-        dateDebutF.setValue(null);
-        dateFinF.setValue(null);
-        maxParticipantsF.clear();
-    }
-
-
-
-
-
 }

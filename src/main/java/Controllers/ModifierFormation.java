@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import entities.Formation;
 import javafx.event.ActionEvent;
@@ -7,8 +7,10 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.FormationService;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -31,6 +33,8 @@ public class ModifierFormation {
     private TextField maxParticipantsF_Modifier;
 
     private Formation currentFormation;
+    @javafx.fxml.FXML
+    private AnchorPane ModifierFormationPage;
 
     public void setFormationData(Formation selectedFormation) {
         this.currentFormation = selectedFormation;
@@ -79,12 +83,8 @@ public class ModifierFormation {
 
         // Retour à la page d'affichage
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/AffichageFormations.fxml"));
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-            Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            currentStage.setScene(scene);
-            currentStage.show();
+            SceneSwitch.switchScene((AnchorPane) ModifierFormationPage.getParent(), "/AffichageFormations.fxml");
+
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Erreur", "Impossible de changer de page.");

@@ -23,6 +23,8 @@ public class BaseWindow {
 
     public void initialize(){
         SceneSwitch.addScene(mainRouter,"/Profile_Details.fxml");
+
+
     }
 
 
@@ -40,4 +42,5 @@ public class BaseWindow {
 
 
     }
+
 }

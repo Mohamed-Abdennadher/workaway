@@ -1,4 +1,4 @@
-package Controllers;
+package controllers;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -15,6 +15,8 @@ import entities.TypeEvenement;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.EventService;
+import utils.UI.SceneSwitch;
+
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -40,9 +42,9 @@ public class AjouterEvent {
     private ComboBox<Skill> SkillsSelection;  // Specify type Skill
     @FXML
     private ListView<Skill> SkillBox;  // Specify type Skill
-    @FXML
-    private AnchorPane Sk;
     private AnchorPane AfficheEventPage;
+    @FXML
+    private AnchorPane AJouterPageEvent;
 
     @FXML
     public void initialize() {
@@ -91,7 +93,7 @@ public class AjouterEvent {
     }
 
     @FXML
-    public void ValiderEventAction(javafx.event.ActionEvent actionEvent) {
+    public void ValiderEventAction(javafx.event.ActionEvent actionEvent) throws IOException {
         String nom = nomEvent.getText();
         String desc = description.getText();
         TypeEvenement typeEvenement = type.getValue();
@@ -135,23 +137,8 @@ public class AjouterEvent {
         clearFields();
 
         // Change scene to AfficheEventPage
-            try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/AffichageEvents.fxml"));
-                Parent root = loader.load();
+        SceneSwitch.switchScene(AJouterPageEvent,"/AffichageEvents.fxml");
 
-
-                // Create a new scene
-                Scene scene = new Scene(root);
-
-                // Get the current stage
-                Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
-                // Set the new scene on the current stage
-                currentStage.setScene(scene);
-                currentStage.show();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
 
     }
 
