@@ -1,4 +1,4 @@
-package test;
+package controllers;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -7,9 +7,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import services.ReclamationService;
-import models.Reclamation;
-import models.User;
+import service.ReclamationService;
+import entities.Reclamation;
+import entities.User;
 import java.net.URL;
 
 public class ReclamationController {

@@ -4,7 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1" fx:id="traitementForm" fx:controller="test.TraitementFormController" spacing="20.0" alignment="CENTER">
+<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1" fx:id="traitementForm" fx:controller="controllers.TraitementFormController" spacing="20.0" alignment="CENTER">
     <Label text="Ajouter un traitement" style="-fx-font-size: 16px;"/>
     <TextArea fx:id="commentaireField" promptText="Entrez un commentaire" wrapText="true" prefWidth="300.0"/>
     <Button text="Soumettre le traitement" fx:id="submitButton" onAction="#submitTraitement"/>

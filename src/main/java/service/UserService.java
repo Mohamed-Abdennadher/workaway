@@ -1,12 +1,11 @@
-package services;
+package service;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import models.User;
-import utils.MyDb;
+import entities.User;
 
 public class UserService {
 

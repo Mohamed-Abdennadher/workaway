@@ -1,11 +1,11 @@
-package test;
+package org.example;
 
-import models.User;
-import models.Reclamation;
-import models.TraitementReclamation;
-import services.UserService;
-import services.ReclamationService;
-import services.TraitementReclamationService;
+import entities.User;
+import entities.Reclamation;
+import entities.TraitementReclamation;
+import service.UserService;
+import service.ReclamationService;
+import service.TraitementReclamationService;
 
 import java.sql.SQLException;
 import java.sql.Timestamp;

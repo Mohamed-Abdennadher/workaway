@@ -1,4 +1,4 @@
-package test;
+package controllers;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,8 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
 import javafx.scene.control.ButtonType;
-import models.TraitementReclamation;
-import services.TraitementReclamationService;
+import entities.TraitementReclamation;
+import service.TraitementReclamationService;
 import javafx.scene.control.Label;
 import java.time.LocalDateTime;
 import java.util.List;

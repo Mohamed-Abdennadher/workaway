@@ -1,9 +1,8 @@
-package models;
+package entities;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import services.ReclamationService;
-import services.UserService;
+import service.ReclamationService;
+import service.UserService;
 import java.sql.SQLException;
 
 

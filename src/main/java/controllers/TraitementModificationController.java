@@ -1,11 +1,11 @@
-package test;
+package controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import models.TraitementReclamation;
-import services.TraitementReclamationService;
+import entities.TraitementReclamation;
+import service.TraitementReclamationService;
 
 public class TraitementModificationController {
 

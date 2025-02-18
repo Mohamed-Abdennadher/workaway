@@ -1,15 +1,14 @@
-package test;
+package controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
-import models.Reclamation;
-import services.ReclamationService;
-import services.TraitementReclamationService;
-import models.TraitementReclamation;
+import entities.Reclamation;
+import service.ReclamationService;
+import service.TraitementReclamationService;
+import entities.TraitementReclamation;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 public class TraitementFormController {

@@ -1,8 +1,6 @@
-package services;
+package service;
 
-import models.TraitementReclamation;
-import models.Reclamation;
-import utils.MyDb;
+import entities.TraitementReclamation;
 
 import java.sql.*;
 import java.util.ArrayList;

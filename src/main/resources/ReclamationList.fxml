@@ -9,7 +9,7 @@
 <AnchorPane prefHeight="600.0" prefWidth="800.0"
             style="-fx-background-color: linear-gradient(to bottom, #4B1091, #2D0C59);"
             xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="test.ReclamationListController">
+            fx:controller="controllers.ReclamationListController">
 
     <children>
         <VBox alignment="CENTER" layoutX="50.0" layoutY="20.0" prefHeight="550.0" prefWidth="700.0" spacing="20.0">
