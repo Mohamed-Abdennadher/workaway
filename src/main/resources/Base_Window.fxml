@@ -13,6 +13,7 @@
             <Button fx:id="ButtonFormation_0" layoutX="62.0" layoutY="573.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="26.0" prefWidth="151.0" text="les Formations" />
             <Circle fill="DODGERBLUE" layoutX="137.0" layoutY="137.0" radius="68.0" stroke="BLACK" strokeType="INSIDE" />
             <Button layoutX="61.0" layoutY="646.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="151.0" text="les Offres" />
+            <Button fx:id="userNavBTN" layoutX="62.0" layoutY="285.0" mnemonicParsing="false" onAction="#onUserNavBTNClick" prefHeight="26.0" prefWidth="151.0" text="Utilisateurs" />
          </children></AnchorPane>
    </children>
 </AnchorPane>

@@ -17,9 +17,11 @@ public class BaseWindow {
     private Button ButtonEvent_0;
     @javafx.fxml.FXML
     private Button ButtonFormation_0;
+    @javafx.fxml.FXML
+    private Button userNavBTN;
 
     public void initialize(){
-        SceneSwitch.addScene(mainRouter,"/Profile_Details.fxml");
+        SceneSwitch.addScene(mainRouter,"/ADMIN_User_Management.fxml");
     }
 
 
@@ -36,5 +38,10 @@ public class BaseWindow {
         SceneSwitch.switchScene(mainRouter,"/AffichageFormations.fxml");
 
 
+    }
+
+    @javafx.fxml.FXML
+    public void onUserNavBTNClick(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter,"/ADMIN_User_Management.fxml");
     }
 }

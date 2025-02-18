@@ -307,11 +307,28 @@ public class UserServise implements CrudInterface<User> {
             stm.executeUpdate(); //for updating
             user.setDisabled(true);
             user.setTimeDisabled(reactivation);
+            System.out.println("disabled from userService");
         }catch(SQLException e) {
             e.printStackTrace();
         }
         return user.isDisabled();
     }
+
+    public boolean enableUser(User user){
+        String req = "UPDATE users SET disabled=false ,time_disabled=? WHERE id=?";
+        try {
+            PreparedStatement stm = cnx.prepareStatement(req);
+            stm.setNull(1,java.sql.Types.NULL);
+            stm.setString(2, user.getId());
+            stm.executeUpdate(); //for updating
+            user.setDisabled(false);
+            user.setTimeDisabled(null);
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
+        return user.isDisabled();
+    }
+
 
 
 

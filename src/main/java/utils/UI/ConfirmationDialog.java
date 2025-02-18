@@ -6,12 +6,12 @@ import javafx.scene.control.ButtonType;
 import java.util.Optional;
 
 public class ConfirmationDialog {
-    public boolean confirm() {
+    public static boolean confirm(String title, String header, String content) {
         // Create Confirmation Alert
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirm Update");
-        alert.setHeaderText("Are you sure you want to update this user?");
-        alert.setContentText("Click OK to proceed or Cancel to abort.");
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
 
         // Show the alert and wait for user response
         Optional<ButtonType> result = alert.showAndWait();

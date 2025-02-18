@@ -132,7 +132,7 @@ public class ProfileDetails {
 
     @javafx.fxml.FXML
     public void onRemoveAccountBTNClicked(ActionEvent actionEvent) {
-        boolean confirm = new ConfirmationDialog().confirm();
+         boolean confirm = ConfirmationDialog.confirm("Confirmation","delete account?","Are you sure you want to delete this account?");
         if (confirm){
             try{
                 UserServise.getInstance().delete(user);
@@ -159,7 +159,7 @@ public class ProfileDetails {
             user.setEmail(emailInput.getText());
             user.setPhoneNumber(phoneNumberInput.getText());
             user.setBio(bioInput.getText());
-            boolean confirm = new ConfirmationDialog().confirm();
+            boolean confirm = new ConfirmationDialog().confirm("Update","Update account?","Are you sure you want to update this account?");
             if (confirm){
                 try{
                     UserServise.getInstance().update(user);
