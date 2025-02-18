@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="addEntreprisePage" alignment="CENTER" prefHeight="417.0" prefWidth="640.0" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AddEntrepriseController">
+
+    <!-- Title -->
+    <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="1/R Ajouter une Nouvelle Entreprise" />
+
+    <!-- Form Fields -->
+    <TextField fx:id="nomField" promptText="Nom de l'entreprise" />
+    <TextField fx:id="emailField" promptText="Email de contact" />
+    <TextField fx:id="telField" promptText="Téléphone" />
+    <TextField fx:id="secteurField" promptText="Secteur d'activité" />
+    <TextField fx:id="adresseField" promptText="Adresse" />
+    <TextField fx:id="siteWebField" promptText="Site Web" />
+    <TextArea fx:id="descriptionField" promptText="Description" />
+
+    <!-- Buttons -->
+    <HBox prefHeight="96.0" prefWidth="640.0" spacing="10">
+        <Button onAction="#handleAjouter" text="Ajouter" />
+        <Button onAction="#handleAnnuler" text="Annuler" />
+    </HBox>
+
+</VBox>

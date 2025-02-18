@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controller.AdminConsulterOffresController">
+
+    <Label text="Offres de l'Entreprise (ADMIN)" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+    <VBox fx:id="offreContainer" spacing="10" />
+
+    <Button text="Retour" onAction="#handleRetour" />
+</VBox>

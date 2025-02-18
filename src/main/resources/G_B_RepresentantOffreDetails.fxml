@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controller.RepresentantOffreDetailsController">
+
+    <Label text="Détails de l'Offre" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <Label fx:id="labelTitre" text="Titre: " />
+    <Label fx:id="labelDescription" text="Description: " />
+    <Label fx:id="labelSalaire" text="Salaire: " />
+    <Label fx:id="labelTypeContrat" text="Type de Contrat: " />
+    <Label fx:id="labelLocalisation" text="Localisation: " />
+    <Label fx:id="labelDatePub" text="Publiée le: " />
+    <Label fx:id="labelDateExp" text="Expire le: " />
+
+    <HBox spacing="10">
+        <Button fx:id="modifierButton" text="Modifier" onAction="#modifierOffre"/>
+        <Button fx:id="supprimerButton" text="Supprimer" onAction="#supprimerOffre"/>
+    </HBox>
+
+    <Button fx:id="goBackButton" text="Retour" onAction="#goBack"/>
+
+</VBox>
