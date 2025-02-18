@@ -9,8 +9,5 @@
         <module name="Workaway_Project" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="Workaway_Project" target="23" />
-    </bytecodeTargetLevel>
   </component>
 </project>
