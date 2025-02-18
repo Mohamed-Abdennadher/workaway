@@ -10,26 +10,56 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="ModifierEventPage" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ModifierEvent">
+<AnchorPane fx:id="ModifierEventPage" prefHeight="700.0" prefWidth="900.0"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+            xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.ModifierEvent">
    <children>
-      <Text layoutX="338.0" layoutY="48.0" text="Session de modification d'un événement" wrappingWidth="252.3402099609375" />
-      <Text layoutX="111.0" layoutY="208.0" text="Titre de l'événement :" />
-      <TextField fx:id="nomEvent_Modifier" layoutX="245.0" layoutY="190.0" />
-      <Text layoutX="424.0" layoutY="396.0" text="Date de Début :" />
-      <Text layoutX="423.0" layoutY="206.0" text="Compétences requises :" />
-      <Text layoutX="114.0" layoutY="258.0" text="Description :" />
-      <TextArea fx:id="description_Modifier" layoutX="197.0" layoutY="255.0" prefHeight="200.0" prefWidth="200.0" />
-      <Text layoutX="427.0" layoutY="448.0" text="Date Fin :" />
-      <DatePicker fx:id="dateDebut_Modifier" layoutX="560.0" layoutY="379.0" />
-      <DatePicker fx:id="dateFin_Modifier" layoutX="560.0" layoutY="430.0" />
-      <Text layoutX="426.0" layoutY="512.0" text="Max Participants :" />
-      <TextField fx:id="maxParticipants_Modififer" layoutX="562.0" layoutY="488.0" prefHeight="26.0" prefWidth="175.0" />
-      <Button fx:id="ModifierEventButton" layoutX="648.0" layoutY="546.0" onAction="#ModifierEventAction" prefHeight="26.0" prefWidth="83.0" text="Valider" />
-      <Text layoutX="111.0" layoutY="504.0" text="Type de l'événement :" />
-      <ComboBox fx:id="type_Modifier" layoutX="237.0" layoutY="487.0" prefHeight="26.0" prefWidth="150.0" />
-      <ComboBox fx:id="SkillsSelection_Modifier" layoutX="559.0" layoutY="191.0" prefHeight="26.0" prefWidth="175.0" />
-      <ListView fx:id="SkillBox_Modifier" layoutX="559.0" layoutY="238.0" prefHeight="130.0" prefWidth="175.0" />
-      <Line endX="-44.0" endY="335.800048828125" layoutX="455.0" layoutY="303.0" startX="-44.0" startY="-118.60000610351562" />
-      <Text layoutX="423.0" layoutY="311.0" text="Les competences :" wrappingWidth="134.5859375" />
+
+      <!-- Title -->
+      <Text layoutX="320.0" layoutY="50.0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: #5c24a1;"
+            text="✏ Modifier un événement" />
+
+      <!-- Left Section (Event Details) -->
+      <Text layoutX="150.0" layoutY="120.0" text="📝 Titre de l'événement :" />
+      <TextField fx:id="nomEvent_Modifier" layoutX="320.0" layoutY="110.0" prefWidth="200.0"
+                 style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="150.0" layoutY="170.0" text="📌 Description :" />
+      <TextArea fx:id="description_Modifier" layoutX="320.0" layoutY="160.0" prefHeight="100.0" prefWidth="200.0"
+                style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="150.0" layoutY="290.0" text="📂 Type de l'événement :" />
+      <ComboBox fx:id="type_Modifier" layoutX="320.0" layoutY="280.0" prefHeight="26.0" prefWidth="200.0"
+                style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <!-- Right Section (Skills & Dates) -->
+      <Text layoutX="550.0" layoutY="120.0" text="🎯 Compétences requises :" />
+      <ComboBox fx:id="SkillsSelection_Modifier" layoutX="720.0" layoutY="110.0" prefHeight="26.0" prefWidth="150.0"
+                style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+      <Text layoutX="550.0" layoutY="170.0" text="📜 Les compétences :" />
+      <ListView fx:id="SkillBox_Modifier" layoutX="720.0" layoutY="160.0" prefHeight="100.0" prefWidth="150.0"
+                style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="550.0" layoutY="290.0" text="📅 Date de Début :" />
+      <DatePicker fx:id="dateDebut_Modifier" layoutX="720.0" layoutY="280.0"
+                  style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="550.0" layoutY="340.0" text="📅 Date Fin :" />
+      <DatePicker fx:id="dateFin_Modifier" layoutX="720.0" layoutY="330.0"
+                  style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="550.0" layoutY="390.0" text="👥 Max Participants :" />
+      <TextField fx:id="maxParticipants_Modififer" layoutX="720.0" layoutY="380.0" prefHeight="26.0" prefWidth="150.0"
+                 style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <!-- Separator -->
+      <Line endX="0.0" endY="500.0" layoutX="480.0" layoutY="100.0" stroke="grey" />
+
+      <!-- Button -->
+      <Button fx:id="ModifierEventButton" layoutX="400.0" layoutY="460.0" onAction="#ModifierEventAction"
+              prefHeight="40.0" prefWidth="160.0" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;"
+              text="✔ Modifier" />
+
    </children>
 </AnchorPane>

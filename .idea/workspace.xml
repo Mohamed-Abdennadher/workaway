@@ -5,38 +5,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ModifierCandidature.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/afficherCandidaturer.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/afficherVisa.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ajouterCandidature.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ajouterVisa.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/decisionVisa.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/modifierVisa.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Candidature.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Visa.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/service/ServiceCandidature.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/service/ServiceVisa.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/afficherCandidature.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/afficherVisa.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/ajouterCandidature.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/ajouterVisa.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/decisionVisa.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/modifierCandidature.fxml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/modifierVisa.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM_[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM_[Changes]1/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM__Changes_.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AffichageEvents.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/AffichageEvents.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AffichageEvents.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/AffichageEvents.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AffichageFormations.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/AffichageFormations.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AjouterEvent.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/AjouterEvent.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AjouterFormation.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/AjouterFormation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ModifierEvent.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/ModifierEvent.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ModifierFormation.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/ModifierFormation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/AffichageEvents.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/AffichageEvents.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/AffichageFormations.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/AffichageFormations.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/AjouterEvent.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/AjouterEvent.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/AjouterFormation.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/AjouterFormation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/ModifierEvent.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/ModifierEvent.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/ModifierFormation.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/ModifierFormation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AffichageEvents.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controllers/AffichageEvents.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,7 +60,7 @@
     "Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "Merging main",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/Hamza/Desktop/Entreprise2 - Copie",
     "node.js.detected.package.eslint": "true",
