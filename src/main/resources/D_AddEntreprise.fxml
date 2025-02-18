@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="addEntreprisePage" alignment="CENTER" prefHeight="417.0" prefWidth="640.0" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AddEntrepriseController">
+<VBox fx:id="addEntreprisePage" alignment="CENTER" prefHeight="417.0" prefWidth="640.0" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AddEntrepriseController">
 
     <!-- Title -->
     <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="1/R Ajouter une Nouvelle Entreprise" />

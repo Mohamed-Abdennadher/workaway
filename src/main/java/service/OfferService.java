@@ -3,7 +3,7 @@ package service;
 
 import entities.Offre;
 import entities.Type_contrat;
-import tools.DataSource;
+import utils.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;

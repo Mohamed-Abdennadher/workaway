@@ -1,4 +1,4 @@
-package Controller;
+package controller;
 
 import entities.Offre;
 import javafx.fxml.FXML;

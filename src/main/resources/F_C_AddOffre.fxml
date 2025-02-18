@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="addOffrePage" alignment="CENTER" prefHeight="500.0" prefWidth="600.0" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.AddOffreController">
+<VBox fx:id="addOffrePage" alignment="CENTER" prefHeight="500.0" prefWidth="600.0" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AddOffreController">
 
     <!-- Title -->
     <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="R/ Ajouter une Nouvelle Offre" />

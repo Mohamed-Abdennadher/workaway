@@ -6,7 +6,7 @@
 <VBox fx:id="editEntreprisePage" alignment="CENTER" spacing="10" prefHeight="400.0" prefWidth="600.0"
       xmlns="http://javafx.com/javafx/20.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controller.EditEntrepriseController">
+      fx:controller="controller.EditEntrepriseController">
 
     <!-- Title -->
     <Label text="Modifier l'Entreprise" style="-fx-font-size: 20px; -fx-font-weight: bold;" />

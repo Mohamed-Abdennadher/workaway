@@ -1,10 +1,12 @@
-package Controller;
+package controller;
+
 
 import entities.Entreprise;
 import entities.Offre;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import service.EntrepriseService;
 import service.OfferService;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
@@ -16,7 +18,7 @@ import javafx.scene.layout.HBox;
 import java.io.IOException;
 import java.util.List;
 
-public class ConsulterOffresRepresentantController {
+public class AdminConsulterOffresController {
 
     @FXML
     private VBox offreContainer;
@@ -29,11 +31,12 @@ public class ConsulterOffresRepresentantController {
         this.entreprise = entreprise;
         if (entreprise != null) {
             System.out.println("✅ Entreprise Set: " + entreprise.getNom_entreprise());
-            loadOffres();
+            loadOffres();  // ✅ Ensure offers are loaded
         } else {
             System.out.println("❌ Entreprise is NULL!");
         }
     }
+
 
     // ✅ Load all offers related to the entreprise
     public void loadOffres() {
@@ -50,7 +53,7 @@ public class ConsulterOffresRepresentantController {
             HBox offreBox = new HBox(10);
             Label offreLabel = new Label("ID: " + offre.getId_offre() + " | Titre: " + offre.getTitre_offre());
 
-            Button detailsButton = new Button("Details");
+            Button detailsButton = new Button("Détails");
             detailsButton.setOnAction(event -> openOffreDetails(offre));
 
             offreBox.getChildren().addAll(offreLabel, detailsButton);
@@ -58,44 +61,41 @@ public class ConsulterOffresRepresentantController {
         }
     }
 
-    @FXML
-    private void handleRetour() {
+    // ✅ Ouvrir les détails d'une offre
+    private void openOffreDetails(Offre offre) {
         try {
-            System.out.println("✅ Returning to RepresentantPage...");
-
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/F_A_RepresentantPage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/B_D_OffreDetails.fxml"));
             Parent root = loader.load();
 
-            RepresentantPageController controller = loader.getController();
+            OffreDetailsController controller = loader.getController();
+            EntrepriseService entrepriseService = new EntrepriseService();
+            Entreprise entreprise = entrepriseService.getById(offre.getId_entreprise());
 
-            // ✅ Ensure entreprise is correctly passed back
-            if (controller != null && entreprise != null) {
-                controller.setEntrepriseDetails(entreprise);
-                System.out.println("✅ Returning with Entreprise: " + entreprise.getNom_entreprise());
-            } else {
-                System.out.println("❌ Entreprise is NULL when returning!");
-            }
+            // ✅ Pass the details to the controller
+            controller.setOffreDetails(offre, entreprise);
 
-            // ✅ Close current window before opening the new one
+            // ✅ Get the current stage and replace the scene
             Stage currentStage = (Stage) offreContainer.getScene().getWindow();
             currentStage.setScene(new Scene(root));
             currentStage.show();
+
         } catch (IOException e) {
             e.printStackTrace();
-            System.out.println("❌ Error: Could not return to F_A_RepresentantPage.fxml!");
         }
     }
 
 
-
-
-    private void openOffreDetails(Offre offre) {
+    // ✅ Return to Admin Page
+    @FXML
+    private void handleRetour() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/G_B_RepresentantOffreDetails.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/B_A_AdminPage.fxml"));
             Parent root = loader.load();
 
-            RepresentantOffreDetailsController controller = loader.getController();
-            controller.setOffreDetails(offre);
+            AdminPageController controller = loader.getController();
+            if (controller != null && entreprise != null) {
+                controller.setEntrepriseDetails(entreprise);
+            }
 
             Stage stage = (Stage) offreContainer.getScene().getWindow();
             stage.setScene(new Scene(root));

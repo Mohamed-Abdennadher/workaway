@@ -6,7 +6,7 @@
 <VBox fx:id="adminPage" alignment="CENTER" spacing="15" prefHeight="500.0" prefWidth="800.0"
       xmlns="http://javafx.com/javafx/20.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controller.AdminPageController">
+      fx:controller="controller.AdminPageController">
 
     <!-- Title -->
     <Label text="Liste des Entreprises et Offres ADMIN" style="-fx-font-size: 24px; -fx-font-weight: bold;" />

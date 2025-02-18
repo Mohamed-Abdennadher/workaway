@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="checkEntreprisePage" alignment="CENTER" prefHeight="250.0" prefWidth="400.0" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.CheckEntrepriseController">
+<VBox fx:id="checkEntreprisePage" alignment="CENTER" prefHeight="250.0" prefWidth="400.0" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CheckEntrepriseController">
 
     <!-- Title -->
     <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Vérifier l'Entreprise REP" />

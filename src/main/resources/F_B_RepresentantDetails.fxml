@@ -6,7 +6,7 @@
 <VBox fx:id="representantDetailsPage" alignment="CENTER" spacing="15" prefHeight="400.0" prefWidth="600.0"
       xmlns="http://javafx.com/javafx/20.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controller.RepresentantDetailsController">
+      fx:controller="controller.RepresentantDetailsController">
 
     <!-- Title -->
     <Label text="Détails de l'Entreprise (Représentant)" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
