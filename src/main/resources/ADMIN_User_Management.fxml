@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="ADMINUserManagementPane" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ADMINUserManagement">
+   <children>
+      <SplitPane dividerPositions="0.6177563150074296" layoutX="-2.0" layoutY="-1.0" prefHeight="700.0" prefWidth="900.0">
+        <items>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+               <children>
+                  <ListView fx:id="usersListView" editable="true" layoutX="23.0" layoutY="72.0" onMousePressed="#onUserInListClick" prefHeight="602.0" prefWidth="511.0" scaleShape="false" />
+                  <Label layoutX="23.0" layoutY="23.0" prefHeight="29.0" prefWidth="89.0" text="Users :" />
+                  <Label layoutX="343.0" layoutY="26.0" prefHeight="23.0" prefWidth="45.0" text="Active : " />
+                  <Label fx:id="activeOutput" layoutX="388.0" layoutY="23.0" prefHeight="29.0" prefWidth="81.0" textFill="#23db76">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Label>
+               </children>
+            </AnchorPane>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0">
+               <children>
+                  <Label fx:id="noUserSelectedLabel" layoutX="82.0" layoutY="321.0" prefHeight="55.0" prefWidth="176.0" text="Select a user to see full details..." />
+                  <Pane fx:id="userDetailsPane" prefHeight="700.0" prefWidth="340.0">
+                     <children>
+                        <Label layoutX="31.0" layoutY="93.0" prefHeight="29.0" prefWidth="99.0" text="name :" />
+                        <Label layoutX="31.0" layoutY="139.0" prefHeight="29.0" prefWidth="99.0" text="Surname :" />
+                        <Label layoutX="31.0" layoutY="186.0" prefHeight="29.0" prefWidth="99.0" text="age : " />
+                        <Label layoutX="31.0" layoutY="428.0" prefHeight="29.0" prefWidth="54.0" text="Email : " />
+                        <Label layoutX="31.0" layoutY="291.0" prefHeight="29.0" prefWidth="54.0" text="Bio :" />
+                        <Label layoutX="30.0" layoutY="239.0" prefHeight="29.0" prefWidth="99.0" text="phone_number :" />
+                        <Label layoutX="31.0" layoutY="34.0" prefHeight="29.0" prefWidth="54.0" text="Status :" />
+                        <Label fx:id="activeOutputUser" layoutX="98.0" layoutY="37.0" prefHeight="23.0" prefWidth="63.0" />
+                        <Label fx:id="nameOutput" layoutX="96.0" layoutY="96.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
+                        <Label fx:id="surnameOutput" layoutX="96.0" layoutY="142.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
+                        <Label fx:id="ageOutput" layoutX="96.0" layoutY="189.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
+                        <Label fx:id="phoneOutput" layoutX="130.0" layoutY="242.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
+                        <Label fx:id="bioOutput" layoutX="87.0" layoutY="294.0" prefHeight="106.0" prefWidth="218.0" text="Label" />
+                        <Label fx:id="emailOutput" layoutX="87.0" layoutY="431.0" prefHeight="23.0" prefWidth="176.0" text="Label" />
+                        <Pane fx:id="userDisabledPane" layoutX="87.0" layoutY="554.0">
+                           <children>
+                              <Label layoutX="9.0" prefHeight="29.0" prefWidth="149.0" text="This User Is disabled until :" textFill="#e91414" />
+                              <Label fx:id="disabledOutput" alignment="CENTER" contentDisplay="CENTER" layoutY="39.0" prefHeight="23.0" prefWidth="149.0" text="Label" textAlignment="CENTER" textFill="#d71c1c" />
+                              <Button fx:id="enableBTN" layoutX="20.0" layoutY="73.0" mnemonicParsing="false" onAction="#onEnableBTNClick" prefHeight="25.0" prefWidth="109.0" text="Enable" />
+                           </children>
+                        </Pane>
+                        <Pane fx:id="nonDisabledPane" layoutX="31.0" layoutY="486.0" prefHeight="138.0" prefWidth="274.0">
+                           <children>
+                              <DatePicker fx:id="disableDateInput" layoutX="125.0" prefHeight="29.0" prefWidth="149.0" />
+                              <RadioButton fx:id="disableInput" layoutX="65.0" layoutY="6.0" mnemonicParsing="false" onAction="#onDisableInputClick" />
+                              <Label fx:id="disabledText" prefHeight="29.0" prefWidth="54.0" text="Disable :" />
+                              <Button fx:id="disableBTN" layoutX="98.0" layoutY="90.0" mnemonicParsing="false" onAction="#onDisableBTNClick" text="disable" />
+                              <Label fx:id="dateInputError" layoutX="123.0" layoutY="39.0" prefHeight="17.0" prefWidth="149.0" text="Label" textFill="#ff3434" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </Pane>
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+   </children>
+</AnchorPane>
