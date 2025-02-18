@@ -1,5 +1,7 @@
 package entities;
 
+import enums.Type_contrat;
+
 import java.time.LocalDateTime;
 import java.util.Objects;
 

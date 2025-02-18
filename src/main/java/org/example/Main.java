@@ -1,7 +1,7 @@
 package org.example;
 
 import entities.Entreprise;
-import entities.Type_contrat;
+import enums.Type_contrat;
 import service.EntrepriseService;
 import entities.Offre;
 import service.OfferService;

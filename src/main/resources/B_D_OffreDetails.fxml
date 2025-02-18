@@ -6,7 +6,7 @@
 <VBox fx:id="offreDetailsPage" alignment="CENTER" spacing="10"
       xmlns="http://javafx.com/javafx/20.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controller.OffreDetailsController">
+      fx:controller="controllers.OffreDetailsController">
 
     <Label text="Détails de l'Offre" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
 

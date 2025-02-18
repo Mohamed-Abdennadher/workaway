@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 
 <VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controller.RepresentantOffreDetailsController">
+      fx:controller="controllers.RepresentantOffreDetailsController">
 
     <Label text="Détails de l'Offre" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
     <Label fx:id="labelTitre" text="Titre: " />

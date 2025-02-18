@@ -2,7 +2,8 @@ package service;
 
 
 import entities.Entreprise;
-import tools.DataSource;
+import utils.DataSource;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +17,7 @@ public class EntrepriseService implements IService <Entreprise>{
     @Override
     public void ajouter(Entreprise e) {
         try {
-            String req = "INSERT INTO entreprise (nom_entreprise, email_contact, tel_contact, secteur_activite, adresse, site_web, description, id_utilisateur) " +
+            String req = "INSERT INTO entreprises (nom_entreprise, email_contact, tel_contact, secteur_activite, adresse, site_web, description, id_utilisateur) " +
                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
             PreparedStatement pstmt = cnx.prepareStatement(req, Statement.RETURN_GENERATED_KEYS);
@@ -50,7 +51,7 @@ public class EntrepriseService implements IService <Entreprise>{
 
     @Override
     public void modifier(Entreprise entreprise) {
-        String requete = "UPDATE entreprise SET nom_entreprise=?, email_contact=?, tel_contact=?, secteur_activite=?, adresse=?, site_web=?, description=? WHERE id_entreprise=?";
+        String requete = "UPDATE entreprises SET nom_entreprise=?, email_contact=?, tel_contact=?, secteur_activite=?, adresse=?, site_web=?, description=? WHERE id_entreprise=?";
 
         try {
             // Log the query for debugging purposes
@@ -88,7 +89,7 @@ public class EntrepriseService implements IService <Entreprise>{
 
     @Override
     public void supprimer(int id) {
-        String requete = "DELETE FROM entreprise WHERE id_entreprise = ?";
+        String requete = "DELETE FROM entreprises WHERE id_entreprise = ?";
 
         try {
             // Prepare the statement
@@ -119,7 +120,7 @@ public class EntrepriseService implements IService <Entreprise>{
     public List<Entreprise> getAll() {
 
         List<Entreprise> Entreprises = new ArrayList<>();
-        String requete = "SELECT * FROM entreprise"; // Requête pour récupérer tous les entreprises
+        String requete = "SELECT * FROM entreprises"; // Requête pour récupérer tous les entreprises
 
         try (PreparedStatement pst = cnx.prepareStatement(requete);
              ResultSet rs = pst.executeQuery()) {
@@ -150,7 +151,7 @@ public class EntrepriseService implements IService <Entreprise>{
     }
     public Entreprise getById(int id) {
         Entreprise entreprise = null;
-        String requete = "SELECT * FROM entreprise WHERE id_entreprise = ?";
+        String requete = "SELECT * FROM entreprises WHERE id_entreprise = ?";
 
         try (PreparedStatement pst = cnx.prepareStatement(requete)) {
             pst.setInt(1, id);
