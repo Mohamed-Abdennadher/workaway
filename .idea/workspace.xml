@@ -4,11 +4,32 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="" />
     <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM__Changes_.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM__Changes_.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM__Changes_.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ModifierCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/afficherCandidaturer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/afficherVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ajouterCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ajouterVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/decisionVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/modifierVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Candidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Visa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/ServiceCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/ServiceVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/afficherCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/afficherVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/ajouterCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/ajouterVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/decisionVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/modifierCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/modifierVisa.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/Base_Window.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,72 +42,36 @@
   <component name="ProjectLevelVcsManager" settingsEditedManually="true">
     <ConfirmationsSetting value="2" id="Add" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.MainFX.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workaway_Project [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Hamza/Desktop/Entreprise2 - Copie&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.MainFX.executor": "Run",
     "Maven.Workaway_Project [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
     "Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/Hamza/Desktop/Entreprise2 - Copie",
+    "last_opened_file_path": "C:/Users/PC/Desktop/documentation",
     "node.js.selected.package.tslint": "(autodetect)",
-    "project.structure.last.edited": "Project",
+    "project.structure.last.edited": "SDKs",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.2"
   }
-}</component>
-  <component name="RunManager">
-    <configuration name="MainFX" type="Application" factoryName="Application">
-      <option name="MAIN_CLASS_NAME" value="org.example.MainFX" />
-      <module name="Entreprise" />
-      <option name="VM_PARAMETERS" value="--module-path &quot;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-base\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-controls\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-fxml\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-graphics\23.0.1&quot; --add-modules javafx.controls,javafx.fxml " />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\PC\Desktop\projet\workaway\src\main\resources" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="MainFX" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="org.example.MainFX" />
-      <module name="Entreprise" />
-      <option name="VM_PARAMETERS" value="--module-path &quot;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-base\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-controls\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-fxml\20.0.1;C:\Users\Hamza\.m2\repository\org\openjfx\javafx-graphics\23.0.1&quot; --add-modules javafx.controls,javafx.fxml " />
+      <module name="Workaway_Project" />
+      <option name="VM_PARAMETERS" value="--module-path &quot;C:\Program Files\javafx-sdk-23.0.2\lib&quot; --add-modules javafx.controls,javafx.fxml " />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
   </component>
-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
-    <task active="true" id="Default" summary="Default task">
-      <changelist id="5e4f6a85-5164-490b-b09e-04045aa01a80" name="Changes" comment="" />
-      <created>1739120585718</created>
-      <option name="number" value="Default" />
-      <option name="presentableId" value="Default" />
-      <updated>1739120585718</updated>
-      <workItem from="1739120586828" duration="422000" />
-    </task>
     <servers />
-  </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <option name="LAST_COMMIT_MESSAGE" value="" />

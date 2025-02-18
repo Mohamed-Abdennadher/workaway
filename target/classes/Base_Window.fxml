@@ -14,7 +14,8 @@
             <Circle fill="DODGERBLUE" layoutX="137.0" layoutY="137.0" radius="68.0" stroke="BLACK" strokeType="INSIDE" />
             <Button fx:id="gestionEtrepriseBTN" layoutX="39.0" layoutY="640.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="26.0" prefWidth="197.0" text="Gestion Entreprises &amp; Offres" />
             <Button fx:id="userNavBTN" layoutX="62.0" layoutY="285.0" mnemonicParsing="false" onAction="#onUserNavBTNClick" prefHeight="26.0" prefWidth="151.0" text="Utilisateurs" />
-            <Button fx:id="ButtonDoc_01" layoutX="58.0" layoutY="410.0" mnemonicParsing="false" onAction="#GoDoc_0" prefHeight="26.0" prefWidth="148.0" text="Vos Documents" />
+            <Button fx:id="ButtonVisa" layoutX="64.0" layoutY="451.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="26.0" prefWidth="148.0" text="Vos document" />
+            <Button fx:id="buttonCV" layoutX="64.0" layoutY="407.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="26.0" prefWidth="148.0" text="Vos document" />
          </children></AnchorPane>
    </children>
 </AnchorPane>

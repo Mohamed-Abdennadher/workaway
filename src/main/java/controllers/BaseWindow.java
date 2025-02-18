@@ -16,6 +16,10 @@ import java.io.IOException;
 public class BaseWindow {
 
     @javafx.fxml.FXML
+    public Button buttonCV;
+    @javafx.fxml.FXML
+    public Button ButtonVisa;
+    @javafx.fxml.FXML
     private AnchorPane mainRouter;
     @javafx.fxml.FXML
     private Button ButtonEvent_0;
@@ -64,4 +68,12 @@ public class BaseWindow {
         }
     }
 
+    @FXML
+    public void Go_visa(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter,"/ajouterVisa.fxml");
+    }
+
+    public void Go_cv(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter,"/ajouterCandidature.fxml");
+    }
 }
