@@ -1,9 +1,14 @@
 package controllers;
 
+import entities.UserSession;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import utils.UI.SceneSwitch;
 import javafx.fxml.FXML;
@@ -25,9 +30,19 @@ public class BaseWindow {
     private Button userNavBTN;
     @javafx.fxml.FXML
     private Button gestionEtrepriseBTN;
+    @FXML
+    private Label profileName;
+    @FXML
+    private Label profileSurname;
+    @FXML
+    private HBox profileCont;
+    @FXML
+    private ImageView profilePicCont;
 
     public void initialize(){
         SceneSwitch.addScene(mainRouter,"/ADMIN_User_Management.fxml");
+        profileName.setText(UserSession.getInstance().getUser().getName());
+        profileSurname.setText(UserSession.getInstance().getUser().getSurname());
     }
 
 
@@ -64,4 +79,8 @@ public class BaseWindow {
         }
     }
 
+    @FXML
+    public void onProfileContClick(Event event) throws IOException {
+        SceneSwitch.switchScene(mainRouter,"/Profile_Details.fxml");
+    }
 }

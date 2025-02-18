@@ -22,9 +22,6 @@ public class Login {
 
     AuthService auth= AuthService.getInstance();
 
-    @javafx.fxml.FXML
-    private Button SignUp_btn;
-
     private AnchorPane Login_pane;
     @javafx.fxml.FXML
     private AnchorPane loginAnchorPane;
@@ -32,8 +29,8 @@ public class Login {
     private Label emailError;
     @javafx.fxml.FXML
     private CheckBox rememberMeInput;
-
-
+    @javafx.fxml.FXML
+    private Hyperlink SignUp_btn;
 
 
     @javafx.fxml.FXML
