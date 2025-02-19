@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="representantPage" alignment="CENTER" spacing="20" prefHeight="646.0" prefWidth="900.0"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+      xmlns="http://javafx.com/javafx/20.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.entrepriseManagement.representative.RepresentantPageController">
+
+    <!-- Title -->
+    <Label text="Bienvenue"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+    <!-- Entreprise Name -->
+    <Label fx:id="labelNomEntreprise" text="Nom de l'Entreprise"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #7749b0;" />
+
+    <!-- Buttons -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Détails Entreprise" onAction="#handleDetails" styleClass="button-details" />
+        <Button text="Ajouter Offre" onAction="#handleAddOffre" styleClass="button-ajouter" />
+        <Button fx:id="consulterOffreButton" text="Consulter votre offre" onAction="#handleConsulterOffres" styleClass="button-consulter" />
+        <Button text="Déconnexion" onAction="#handleLogout" styleClass="button-logout" />
+    </HBox>
+
+</VBox>

@@ -1,8 +1,11 @@
 package entities;
 
+import enums.Role;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 public class User {
     private String id = null ;
@@ -18,8 +21,17 @@ public class User {
     private byte[] profile_photo  = null ;
     private byte[] cv  = null ;
     private String bio = null;
-    private List<User> following  = null ;
-    private List<User> representing =null ;//users because entreprise not yet on me (entreprise is better)
+    private List<Entreprise> following  = null ;
+    private List<Entreprise> representing =null ;
+    private Set<Role> roles;
+
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
+    }
 
     public User (){}
 
@@ -50,18 +62,18 @@ public class User {
     //getters - setters
 
 
-    public List<User> getRepresenting() { //users because entreprise not yet on me
+    public List<Entreprise> getRepresenting() { //users because entreprise not yet on me
         return representing;
     }
 
-    public void setRepresenting(List<User> representing) {
+    public void setRepresenting(List<Entreprise> representing) {
         this.representing = representing;
     }
 
-    public List<User> getFollowing() {
+    public List<Entreprise> getFollowing() {
         return following;
     }
-    public void setFollowing(List<User> following) {
+    public void setFollowing(List<Entreprise> following) {
         this.following = following;
     }
     public String getId() {
@@ -176,7 +188,10 @@ public class User {
                 ", email='" + email + '\'' +
                 ", age=" + age +
                 ", password='" + password + '\'' +
-                ", phone_number=" + phone_number +
+                ", phone_number=" + phone_number +'\''+
+                ", user_Roles=" + roles +'\''+
+                ", following=" + following +'\''+
+                ", representing=" + representing +'\''+
                 '}';
     }
 

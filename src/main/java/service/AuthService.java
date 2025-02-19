@@ -33,7 +33,8 @@ public class AuthService {
         if (session != null) {
             userSession.updateSession(session);
             userSessionManager.activateSession(userSession);
-            System.out.println("seesion recovered");
+            System.out.println("session recovered");
+            System.out.println(userSession);
             return userSession;
         }
         else return null;
@@ -55,8 +56,8 @@ public class AuthService {
             userSession.setMac_address(UserDevice.MAC);
             userSession.setLang(Language.En);
             if(rememberMe){
-                userSession.setRemember_me(rememberMe);
-                userSession.setExpiration_time(LocalDateTime.now().plusDays(30)); //desactivation apres 1 mois
+                userSession.setRemember_me(true);
+                userSession.setExpiration_time(LocalDateTime.now().plusDays(30)); //deactivation apres 1 month
             }
             userSessionManager.insert(userSession);
             userSessionManager.activateSession(userSession);

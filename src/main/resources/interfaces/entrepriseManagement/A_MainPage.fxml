@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="mainPage" alignment="CENTER" spacing="20" prefHeight="646.0" prefWidth="900.0"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+      xmlns="http://javafx.com/javafx/20.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.entrepriseManagement.MainPageController">
+
+    <!-- Title -->
+    <Label text="Hello World !"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+    <VBox spacing="20" alignment="CENTER">
+        <!-- Buttons for navigation -->
+        <Button onAction="#goToAdminPage" text="Admin"
+                style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;
+                       -fx-background-color: linear-gradient(to bottom, #5c24a1, #411091);
+                       -fx-border-radius: 10px; -fx-padding: 10px 20px;" />
+
+        <Button onAction="#goToUtilisateurPage" text="Utilisateur"
+                style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;
+                       -fx-background-color: linear-gradient(to bottom, #7749b0, #5c24a1);
+                       -fx-border-radius: 10px; -fx-padding: 10px 20px;" />
+
+        <Button onAction="#handleNouvelleRepresentant" text="Ajouter Entreprise"
+                style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;
+                       -fx-background-color: linear-gradient(to bottom, #c9b6e0, #ae92d0);
+                       -fx-border-radius: 10px; -fx-padding: 10px 20px;" />
+
+        <Button onAction="#handleAncienRepresentant" text="Consulter Entreprise"
+                style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;
+                       -fx-background-color: linear-gradient(to bottom, #926dc0, #7749b0);
+                       -fx-border-radius: 10px; -fx-padding: 10px 20px;" />
+    </VBox>
+
+</VBox>

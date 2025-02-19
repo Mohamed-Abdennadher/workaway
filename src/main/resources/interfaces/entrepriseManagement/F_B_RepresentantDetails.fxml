@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="representantDetailsPage" alignment="CENTER" spacing="20" prefHeight="646.0" prefWidth="900.0"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+      xmlns="http://javafx.com/javafx/20.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.entrepriseManagement.representative.RepresentantDetailsController">
+
+    <!-- Title -->
+    <Label text="Détails de l'Entreprise (Représentant)"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+    <!-- Entreprise Details -->
+    <VBox spacing="10" alignment="CENTER">
+        <Label fx:id="labelNomEntreprise" text="Nom: " styleClass="label" />
+        <Label fx:id="labelEmail" text="Email: " styleClass="label" />
+        <Label fx:id="labelTelephone" text="Téléphone: " styleClass="label" />
+        <Label fx:id="labelSecteur" text="Secteur: " styleClass="label" />
+        <Label fx:id="labelAdresse" text="Adresse: " styleClass="label" />
+        <Label fx:id="labelSiteWeb" text="Site Web: " styleClass="label" />
+    </VBox>
+
+    <!-- Buttons -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button text="Modifier" onAction="#handleModifier" styleClass="button-modifier" />
+        <Button text="Supprimer" onAction="#handleSupprimer" styleClass="button-supprimer" />
+        <Button text="Retour" onAction="#goBack" styleClass="button-retour" />
+    </HBox>
+
+</VBox>

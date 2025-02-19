@@ -1,6 +1,7 @@
 package utils;
 
 import java.net.NetworkInterface;
+import java.util.Base64;
 import java.util.Enumeration;
 import java.util.Formatter;
 import java.io.IOException;
@@ -20,23 +21,15 @@ public class UserDevice {
             while (networkInterfaces.hasMoreElements()) {
                 NetworkInterface networkInterface = networkInterfaces.nextElement();
 
-                // Check if the network interface is up (connected)
+                // Check if the network interface is up
                 if (networkInterface.isUp()) {
                     byte[] macAddress = networkInterface.getHardwareAddress();
 
-                    // If a valid MAC address is found, format and return it
+                    // valid mac
                     if (macAddress != null) {
                         StringBuilder sb = new StringBuilder();
-                        Formatter formatter = new Formatter(sb);
-
-                        // Format the MAC address as a string
-                        for (byte b : macAddress) {
-                            formatter.format("%02X:", b);
-                        }
-
-                        // Remove trailing colon
-                        sb.setLength(sb.length() - 1);
-                        return sb.toString();
+                        String encodedMacAddress = Base64.getEncoder().encodeToString(macAddress); //base64 hashing
+                        return encodedMacAddress;
                     }
                 }
             }

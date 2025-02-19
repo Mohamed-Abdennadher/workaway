@@ -1,13 +1,14 @@
 package service;
 
+import entities.Entreprise;
 import entities.User;
+import entities.UserSession;
+import enums.Role;
 import utils.DataSource;
 
 import java.sql.*;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 
 //Singleton
@@ -147,7 +148,6 @@ public class UserServise implements CrudInterface<User> {
                 user.setPassword(rs.getString("password"));
                 user.setVerified(rs.getBoolean("verified"));
                 user.setDisabled(rs.getBoolean("disabled"));
-
                 if (rs.getTimestamp("time_disabled")!=null) {
                     user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
                 }
@@ -155,7 +155,7 @@ public class UserServise implements CrudInterface<User> {
                 user.setProfilePhoto(rs.getBytes("profile_photo"));
                 user.setCv(rs.getBytes("cv"));
                 user.setBio(rs.getString("bio"));
-                user.setFollowing(readFollowing(user.getId()));
+                user.setRoles(getRolesByUserId(user.getId()));
 
                 users.add(user);
             }
@@ -189,7 +189,7 @@ public class UserServise implements CrudInterface<User> {
                     user.setProfilePhoto(rs.getBytes("profile_photo"));
                     user.setCv(rs.getBytes("cv"));
                     user.setBio(rs.getString("bio"));
-                    user.setFollowing(readFollowing(user.getId()));
+                    user.setRoles(getRolesByUserId(user.getId()));
                 }
             }
         } catch (SQLException e) {
@@ -224,7 +224,14 @@ public class UserServise implements CrudInterface<User> {
                     user.setProfilePhoto(rs.getBytes("profile_photo"));
                     user.setCv(rs.getBytes("cv"));
                     user.setBio(rs.getString("bio"));
-                    user.setFollowing(readFollowing(user.getId()));
+                    user.setRoles(getRolesByUserId(user.getId()));
+
+                    if(user.getRoles().contains(Role.USER)){
+                        user.setFollowing(readFollowing(user.getId()));
+                    }
+                    if(user.getRoles().contains(Role.REPRESENTATIVE)){
+                        user.setRepresenting(readReprisenting(user.getId()));
+                    }
                 }
             }
         } catch (SQLException e) {
@@ -234,24 +241,56 @@ public class UserServise implements CrudInterface<User> {
     }
 
     //lazy fetching //getting only ids and names
-    public List<User> readFollowing(String id) {
-        List<User> followedUsers = new ArrayList<>() ;
-        String req = "SELECT id, name FROM users as followers join follow on follow.id_entreprise = followers.id where follow.id_user = ?";
+    public List<Entreprise> readFollowing(String id) {
+        List<Entreprise> followedEntreprises = new ArrayList<>() ;
+        String req = "SELECT * FROM entreprises as following join follow on follow.id_entreprise = following.id_entreprise where follow.id_user=?";        try {
+            PreparedStatement stm = cnx.prepareStatement(req);
+            stm.setString(1, id);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()){
+                Entreprise entreprise = new Entreprise();
+                entreprise.setId_entreprise(rs.getInt("id_entreprise"));
+                entreprise.setNom_entreprise(rs.getString("nom_entreprise"));
+                entreprise.setEmail_contact(rs.getString("email_contact"));
+                entreprise.setTel_contact(rs.getString("tel_contact"));
+                entreprise.setSecteur_activite(rs.getString("secteur_activite"));
+                entreprise.setAdresse(rs.getString("adresse"));
+                entreprise.setSite_web(rs.getString("site_web"));
+                entreprise.setDescription(rs.getString("description"));
+                followedEntreprises.add(entreprise);
+            }
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        return !followedEntreprises.isEmpty()? followedEntreprises : null ;
+    }
+
+    public List<Entreprise> readReprisenting(String id) {
+        List<Entreprise> representedEntreprises = new ArrayList<>() ;
+        String req = "SELECT representing.id_entreprise, representing.nom_entreprise, representing.email_contact, representing.tel_contact, representing.secteur_activite, representing.adresse, representing.site_web, representing.description FROM entreprises as representing join represents on represents.id_entreprise = representing.id_entreprise where represents.id_user=?";
+        ;
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, id);
             ResultSet rs = stm.executeQuery();
             while (rs.next()){
-                User followed = new User();
-                followed.setId(rs.getString("id"));
-                followed.setName(rs.getString("name"));
-                followedUsers.add(followed);
+                Entreprise entreprise= new Entreprise();
+                entreprise.setId_entreprise(rs.getInt("id_entreprise"));
+                entreprise.setNom_entreprise(rs.getString("nom_entreprise"));
+                entreprise.setEmail_contact(rs.getString("email_contact"));
+                entreprise.setTel_contact(rs.getString("tel_contact"));
+                entreprise.setSecteur_activite(rs.getString("secteur_activite"));
+                entreprise.setAdresse(rs.getString("adresse"));
+                entreprise.setSite_web(rs.getString("site_web"));
+                entreprise.setDescription(rs.getString("description"));
+                representedEntreprises.add(entreprise);
             }
         }catch(SQLException e){
             e.printStackTrace();
         }
-        return !followedUsers.isEmpty()? followedUsers : null ;
+        return !representedEntreprises.isEmpty()? representedEntreprises : null ;
     }
+
 
     public boolean follow(User follower , User ent){
         String req = "INSERT INTO follow values(?,?)";
@@ -266,6 +305,10 @@ public class UserServise implements CrudInterface<User> {
             return false;
         }
     }
+
+
+
+
 
     public boolean unfollow(User follower , User ent){
         String req = "DELETE FROM follow WHERE id_user=? AND id_entreprise=?";
@@ -328,6 +371,29 @@ public class UserServise implements CrudInterface<User> {
         }
         return user.isDisabled();
     }
+
+
+    public Set<Role> getRolesByUserId(String userId) throws SQLException {
+        Set<Role> roles = new HashSet<>();
+        String sql = "SELECT r.role_name FROM roles r " +
+                "JOIN user_roles ur ON r.role_id = ur.role_id " +
+                "WHERE ur.user_id = ?";
+
+        try (PreparedStatement stm = cnx.prepareStatement(sql)) {
+            stm.setString(1, userId);
+            try (ResultSet rs = stm.executeQuery()) {
+                while (rs.next()) {
+                    Role roleName = Role.valueOf(rs.getString("role_name"));
+                    roles.add(roleName);
+                }
+            }
+        }
+        System.out.println(roles);
+        return roles;
+    }
+
+
+
 
 
 

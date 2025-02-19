@@ -5,9 +5,150 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/ProfileManagement.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/enums/Role.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/B_B_EntrepriseDetails.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/B_B_EntrepriseDetails.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/B_B_EntrepriseDetails.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/B_B_EntrepriseDetails.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ADMINUserManagement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/admin/ADMINUserManagement.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AddEntrepriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/user/AddEntrepriseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AddOffreController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/representative/AddOffreController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AdminConsulterOffresController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/admin/AdminConsulterOffresController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AdminOffreDetailsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/admin/AdminOffreDetailsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AdminPageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/admin/AdminPageController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AffichageEvents.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/eventManagement/user/AffichageEvents.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AffichageFormations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/formationManagement/user/AffichageFormations.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AjouterEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/eventManagement/admin/AjouterEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AjouterFormation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/formationManagement/admin/AjouterFormation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/CheckEntrepriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/user/CheckEntrepriseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ConsulterOffresRepresentantController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/representative/ConsulterOffresRepresentantController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/EditEntrepriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/admin/EditEntrepriseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/EntrepriseDetailsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/user/EntrepriseDetailsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/Login.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/MainPageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/MainPageController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ModifierCandidature.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/candidatureManagement/representative/ModifierCandidature.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ModifierEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/eventManagement/admin/ModifierEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ModifierFormation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/formationManagement/admin/ModifierFormation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ModifierOffreController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/admin/ModifierOffreController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/OffreDetailsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/user/OffreDetailsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/Parent_Login_SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/Parent_Login_SignUp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ProfileDetails.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/ProfileDetails.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/RepresentantDetailsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/representative/RepresentantDetailsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/RepresentantEditEntrepriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/representative/RepresentantEditEntrepriseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/RepresentantModifierOffreController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/representative/RepresentantModifierOffreController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/RepresentantOffreDetailsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/representative/RepresentantOffreDetailsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/RepresentantPageController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/representative/RepresentantPageController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/SignUp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/UserManagement.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/UtilisateurOffreDetailsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/user/UtilisateurOffreDetailsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/UtilisateurOffresController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/user/UtilisateurOffresController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/afficherCandidaturer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/candidatureManagement/representative/afficherCandidaturer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/afficherVisa.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/visaManagement/user/afficherVisa.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ajouterCandidature.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/candidatureManagement/representative/ajouterCandidature.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ajouterVisa.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/visaManagement/user/ajouterVisa.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/decisionVisa.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/visaManagement/admin/decisionVisa.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/modifierVisa.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/visaManagement/user/modifierVisa.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entities/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entities/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserServise.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserServise.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UserDevice.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UserDevice.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ADMIN_User_Management.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/ADMIN_User_Management.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/A_MainPage.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/A_MainPage.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AffichageEvents.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/eventManagement/AffichageEvents.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AffichageFormations.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/formationManagement/AffichageFormations.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AjouterEvent.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/eventManagement/AjouterEvent.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AjouterFormation.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/formationManagement/AjouterFormation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/B_A_AdminPage.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/B_A_AdminPage.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/B_B_EntrepriseDetails.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/B_B_EntrepriseDetails.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/B_C_AdminConsulterOffres.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/B_C_AdminConsulterOffres.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/B_D_OffreDetails.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/B_D_OffreDetails.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/C_A_EditEntreprise.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/C_A_EditEntreprise.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/C_B_ModifierOffre.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/C_B_ModifierOffre.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/D_AddEntreprise.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/D_AddEntreprise.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/E_CheckEntreprise.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/E_CheckEntreprise.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/F_A_RepresentantPage.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/F_A_RepresentantPage.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/F_B_RepresentantDetails.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/F_B_RepresentantDetails.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/F_C_AddOffre.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/F_C_AddOffre.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/F_D_ConsulterOffresRepresentant.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/F_D_ConsulterOffresRepresentant.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/G_A_RepresentantEditEntreprise.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/entrepriseManagement/G_A_RepresentantEditEntreprise.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/G_B_RepresentantOffreDetails.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/G_B_RepresentantOffreDetails.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/H_B_RepresentantModifierOffre.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/H_B_RepresentantModifierOffre.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/I_A_UtilisateurOffres.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/I_A_UtilisateurOffres.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/I_B_UtilisateurOffreDetails.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/offreManagement/I_B_UtilisateurOffreDetails.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Login.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ModifierEvent.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/eventManagement/ModifierEvent.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ModifierFormation.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/formationManagement/ModifierFormation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Parent_Login_SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Parent_Login_SignUp.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Profile_Details.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/Profile_Details.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/SignUp.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/User_Management.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/User_Management.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/afficherCandidature.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/candidatureManagement/afficherCandidature.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/afficherVisa.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/visaManagement/afficherVisa.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ajouterCandidature.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/candidatureManagement/ajouterCandidature.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ajouterVisa.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/visaManagement/ajouterVisa.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/decisionVisa.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/visaManagement/decisionVisa.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/modifierCandidature.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/candidatureManagement/modifierCandidature.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/modifierVisa.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/visaManagement/modifierVisa.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/Parent_Login_SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/Parent_Login_SignUp.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ADMINUserManagement$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ADMINUserManagement.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AddEntrepriseController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AddOffreController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AdminConsulterOffresController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AdminOffreDetailsController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AdminPageController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AffichageEvents$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AffichageEvents$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AffichageEvents.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AffichageFormations$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AffichageFormations.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AjouterEvent$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AjouterEvent$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AjouterEvent$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AjouterEvent.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/AjouterFormation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/CheckEntrepriseController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ConsulterOffresRepresentantController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/EditEntrepriseController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/EntrepriseDetailsController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/Login.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/MainPageController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ModifierCandidature.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ModifierEvent$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ModifierEvent$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ModifierEvent$3.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ModifierEvent.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ModifierFormation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ModifierOffreController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/OffreDetailsController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/Parent_Login_SignUp.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ProfileDetails.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/RepresentantDetailsController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/RepresentantEditEntrepriseController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/RepresentantModifierOffreController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/RepresentantOffreDetailsController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/RepresentantPageController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/SignUp.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/UserManagement.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/UtilisateurOffreDetailsController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/UtilisateurOffresController.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/afficherCandidaturer$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/afficherCandidaturer$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/afficherCandidaturer.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/afficherVisa.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ajouterCandidature.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/ajouterVisa.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/decisionVisa.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/controllers/modifierVisa.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/entities/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/entities/User.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/MainFX.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/MainFX.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/service/AuthService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/service/AuthService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/service/UserServise.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/service/UserServise.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/utils/UserDevice.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/utils/UserDevice.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,8 +158,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
         <option value="FxmlFile" />
+        <option value="Class" />
+        <option value="Enum" />
       </list>
     </option>
   </component>
@@ -64,8 +206,11 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\assets\images" />
-      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\assets\images\icons" />
+      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\interfaces\entrepriseManagement" />
+      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\interfaces\visaManagement" />
+      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\interfaces\candidatureManagement" />
+      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\interfaces\formationManagement" />
+      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\interfaces\offreManagement" />
     </key>
   </component>
   <component name="RunManager">

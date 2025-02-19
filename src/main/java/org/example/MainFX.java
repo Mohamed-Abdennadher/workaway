@@ -25,7 +25,7 @@ public class MainFX extends Application {
                 loader = new FXMLLoader(getClass().getResource("/Base_Window.fxml"));
                 primaryStage.setTitle("Workaway");
             }else{
-                loader = new FXMLLoader(getClass().getResource("/Parent_Login_SignUp.fxml"));
+                loader = new FXMLLoader(getClass().getResource("/interfaces/auth/Parent_Login_SignUp.fxml"));
                 primaryStage.setTitle("Login");
             }
             Parent root = loader.load();
