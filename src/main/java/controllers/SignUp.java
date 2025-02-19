@@ -1,5 +1,5 @@
 package controllers;
-import entity.User;
+import entities.User;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
@@ -52,6 +52,11 @@ public class SignUp {
     private Button registerBTN;
     @javafx.fxml.FXML
     private Hyperlink loginBTN;
+
+    public void setValid(boolean valid) {
+        this.valid = valid;
+        System.out.println(valid);
+    }
 
     @javafx.fxml.FXML
     public void onRegisterClick(ActionEvent actionEvent) {

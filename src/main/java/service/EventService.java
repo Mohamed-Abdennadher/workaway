@@ -2,7 +2,7 @@
 
     import entities.Evenement;
     import entities.Skill;
-    import entities.TypeEvenement;
+    import enums.TypeEvenement;
     import utils.DataSource;
 
     import java.sql.*;

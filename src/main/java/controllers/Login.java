@@ -1,7 +1,7 @@
 package controllers;
 
 
-import entity.UserSession;
+import entities.UserSession;
 import javafx.event.ActionEvent;
 
 import javafx.scene.control.*;
@@ -22,9 +22,6 @@ public class Login {
 
     AuthService auth= AuthService.getInstance();
 
-    @javafx.fxml.FXML
-    private Button SignUp_btn;
-
     private AnchorPane Login_pane;
     @javafx.fxml.FXML
     private AnchorPane loginAnchorPane;
@@ -32,8 +29,8 @@ public class Login {
     private Label emailError;
     @javafx.fxml.FXML
     private CheckBox rememberMeInput;
-
-
+    @javafx.fxml.FXML
+    private Hyperlink SignUp_btn;
 
 
     @javafx.fxml.FXML
@@ -57,7 +54,8 @@ public class Login {
     @javafx.fxml.FXML
     public void RouteSignUp(ActionEvent actionEvent) {
         try{
-            SceneSwitch.switchScene((AnchorPane) loginAnchorPane.getParent(),"/SignUp.fxml");
+            SignUp pass =  SceneSwitch.switchScene((AnchorPane) loginAnchorPane.getParent(),"/SignUp.fxml");
+            pass.setValid(true);
         }catch (IOException e){
             e.getMessage();
         }

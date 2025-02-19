@@ -8,4 +8,5 @@ public interface IService <T>{
     public void supprimer(int id);
     public T getOne(T t);
     public List<T> getAll();
+
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.ConsulterOffresRepresentantController"
+            prefHeight="646.0" prefWidth="900.0"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
+
+    <VBox alignment="CENTER" spacing="20" prefHeight="646.0" prefWidth="900.0">
+        <!-- Title -->
+        <Label text="Offres de l'Entreprise"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+        <!-- Container for Job Offers -->
+        <VBox fx:id="offreContainer" spacing="10" prefWidth="800.0"
+              style="-fx-background-color: white; -fx-border-color: #5c24a1;
+                     -fx-border-radius: 10px; -fx-padding: 10px;" />
+
+        <!-- Return Button -->
+        <Button text="Retour" onAction="#handleRetour" styleClass="button-retour" />
+    </VBox>
+
+</AnchorPane>

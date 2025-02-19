@@ -45,7 +45,7 @@
       <Line endX="-3.0517578125E-5" endY="250.0" layoutX="480.0" layoutY="100.0" stroke="grey" />
 
       <!-- Buttons -->
-      <Button fx:id="ValiderFormationButton" layoutX="400.0" layoutY="300.0" onAction="#ValiderFormationAction"
+      <Button fx:id="ValiderFormationButton" layoutX="400.0" layoutY="300.0" onAction="#ValiderEventAction"
               prefHeight="40.0" prefWidth="160.0"
               style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;"
               text="✔ Valider" />

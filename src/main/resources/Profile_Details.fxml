@@ -5,56 +5,81 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="750.0" prefWidth="900.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #d0b3f0);" stylesheets="/css/style.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ProfileDetails">
-
+<AnchorPane fx:id="SignUpAnchorPane" prefHeight="900.0" prefWidth="700.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ProfileDetails">
    <children>
-      <!-- Conteneur principal -->
-      <AnchorPane fx:id="profileContainer" layoutX="180.0" layoutY="20.0" prefHeight="700.0" prefWidth="600.0" style="-fx-background-color: white; -fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 20px;">
-
-         <!-- Titre -->
-         <Label layoutX="250.0" layoutY="30.0" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="👤 Profile" />
-
-         <!-- Ligne de séparation -->
-         <Line endX="500.0" layoutX="50.0" layoutY="70.0" stroke="#c29ef3" />
-
-         <!-- Image de Profil -->
-         <ImageView fx:id="imageInput" fitHeight="100.0" fitWidth="100.0" layoutX="250.0" layoutY="80.0" pickOnBounds="true" preserveRatio="true" style="-fx-border-radius: 50px;" />
-
-         <!-- Labels et Champs -->
-         <Label layoutX="80.0" layoutY="200.0" styleClass="profile-label" text="Name :" />
-         <TextField fx:id="nameInput" layoutX="230.0" layoutY="195.0" prefWidth="300.0" />
-
-         <Label layoutX="80.0" layoutY="250.0" styleClass="profile-label" text="Surname :" />
-         <TextField fx:id="surnameInput" layoutX="230.0" layoutY="245.0" prefWidth="300.0" />
-
-         <Label layoutX="80.0" layoutY="300.0" styleClass="profile-label" text="Age :" />
-         <TextField fx:id="ageInput" layoutX="230.0" layoutY="294.0" prefWidth="300.0" />
-
-         <Label layoutX="80.0" layoutY="350.0" styleClass="profile-label" text="Phone Number :" />
-         <TextField fx:id="phoneNumberInput" layoutX="230.0" layoutY="345.0" prefWidth="300.0" />
-
-         <Label layoutX="80.0" layoutY="400.0" styleClass="profile-label" text="Bio :" />
-         <TextArea fx:id="bioInput" layoutX="230.0" layoutY="395.0" prefHeight="70.0" prefWidth="300.0" style="-fx-border-color: #7749b0;" />
-
-         <Label layoutX="80.0" layoutY="490.0" styleClass="profile-label" text="Email :" />
-         <TextField fx:id="emailInput" editable="false" layoutX="230.0" layoutY="485.0" prefWidth="300.0" style="-fx-background-color: #f0f0f0;" />
-
-         <!-- Messages d'erreur -->
-         <Label fx:id="nameError" layoutX="230.0" layoutY="220.0" styleClass="error-label" textFill="red" />
-         <Label fx:id="surnameError" layoutX="230.0" layoutY="270.0" styleClass="error-label" textFill="red" />
-         <Label fx:id="ageError" layoutX="230.0" layoutY="320.0" styleClass="error-label" textFill="red" />
-         <Label fx:id="phoneNumberError" layoutX="230.0" layoutY="370.0" styleClass="error-label" textFill="red" />
-         <Label fx:id="emailError" layoutX="230.0" layoutY="510.0" styleClass="error-label" textFill="red" />
-
-         <!-- Bouton Mettre à jour -->
-         <Button fx:id="updateAccountBTN" layoutX="273.0" layoutY="560.0" onAction="#onUpdateAccountBTNClicked" styleClass="button-update" text="✔ Update" />
-
-         <!-- Bouton Supprimer le Compte -->
-         <Hyperlink fx:id="removeAccountBTN" layoutX="255.0" layoutY="600.0" onAction="#onRemoveAccountBTNClicked" styleClass="button-remove" text="🗑 Remove Account" />
-      </AnchorPane>
+      <Label layoutX="201.0" layoutY="218.0" prefHeight="29.0" prefWidth="99.0" text="name :">
+         <font>
+            <Font name="Arial" size="15.0" />
+         </font></Label>
+      <Label layoutX="201.0" layoutY="264.0" prefHeight="29.0" prefWidth="99.0" text="Surname :">
+         <font>
+            <Font name="Arial" size="15.0" />
+         </font></Label>
+      <Label layoutX="201.0" layoutY="311.0" prefHeight="29.0" prefWidth="99.0" text="age : ">
+         <font>
+            <Font name="Arial" size="15.0" />
+         </font></Label>
+      <Label layoutX="201.0" layoutY="572.0" prefHeight="29.0" prefWidth="99.0" text="Email : ">
+         <font>
+            <Font name="Arial" size="15.0" />
+         </font></Label>
+      <TextField fx:id="nameInput" layoutX="374.0" layoutY="220.0" onKeyReleased="#validateName" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
+      <TextField fx:id="surnameInput" layoutX="374.0" layoutY="266.0" onKeyReleased="#validateSurname" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
+      <TextField fx:id="emailInput" layoutX="374.0" layoutY="574.0" onKeyReleased="#validateEmail" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
+      <Label layoutX="201.0" layoutY="428.0" prefHeight="29.0" prefWidth="99.0" text="Bio :">
+         <font>
+            <Font name="Arial" size="15.0" />
+         </font></Label>
+      <Label alignment="CENTER" layoutX="201.0" layoutY="91.0" prefHeight="29.0" prefWidth="99.0" text="Profile" textAlignment="CENTER" textFill="#8520b7">
+         <font>
+            <Font name="Arial" size="31.0" />
+         </font>
+      </Label>
+      <TextArea fx:id="bioInput" layoutX="374.0" layoutY="428.0" prefHeight="127.0" prefWidth="149.0" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
+      <Label fx:id="nameError" layoutX="374.0" layoutY="247.0" prefHeight="17.0" prefWidth="149.0" textFill="#bc2222">
+         <font>
+            <Font size="9.0" />
+         </font>
+      </Label>
+      <Label fx:id="surnameError" layoutX="374.0" layoutY="293.0" prefHeight="17.0" prefWidth="149.0" textFill="#bc2222">
+         <font>
+            <Font size="9.0" />
+         </font>
+      </Label>
+      <Label fx:id="ageError" layoutX="374.0" layoutY="340.0" prefHeight="17.0" prefWidth="149.0" textFill="#bc2222">
+         <font>
+            <Font size="9.0" />
+         </font>
+      </Label>
+      <Label fx:id="emailError" layoutX="374.0" layoutY="601.0" prefHeight="17.0" prefWidth="149.0" textFill="#bc2222">
+         <font>
+            <Font size="9.0" />
+         </font>
+      </Label>
+      <Label layoutX="200.0" layoutY="364.0" prefHeight="29.0" prefWidth="122.0" text="phone_number :">
+         <font>
+            <Font name="Arial" size="15.0" />
+         </font></Label>
+      <TextField fx:id="phoneNumberInput" layoutX="374.0" layoutY="371.0" onKeyReleased="#validatePhoneNumber" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
+      <Label fx:id="phoneNumberError" layoutX="374.0" layoutY="398.0" prefHeight="17.0" prefWidth="149.0" textFill="#bc2222">
+         <font>
+            <Font size="9.0" />
+         </font>
+      </Label>
+      <TextField fx:id="ageInput" layoutX="374.0" layoutY="313.0" onKeyReleased="#validateAge" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
+      <Hyperlink fx:id="removeAccountBTN" layoutX="200.0" layoutY="686.0" onAction="#onRemoveAccountBTNClicked" prefHeight="24.0" prefWidth="99.0" text="Remove account" textFill="RED" />
+      <Button fx:id="updateAccountBTN" layoutX="407.0" layoutY="680.0" mnemonicParsing="false" onAction="#onUpdateAccountBTNClicked" prefHeight="35.0" prefWidth="116.0" style="-fx-background-color: #865fc8;" text="Update" textFill="WHITE">
+         <font>
+            <Font name="Arial" size="14.0" />
+         </font></Button>
+      <ImageView fx:id="imageInput" fitHeight="85.0" fitWidth="99.0" layoutX="424.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@assets/images/profilePic.png" />
+         </image></ImageView>
    </children>
 </AnchorPane>

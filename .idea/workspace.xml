@@ -4,13 +4,255 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="38197065-efea-4666-9aa4-ac82b1bb23ad" name="Changes" comment="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;">
+    <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/lib.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ADMINUserManagement.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/AddEntrepriseController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/AddOffreController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/AdminConsulterOffresController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/AdminOffreDetailsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/AdminPageController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/CheckEntrepriseController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ConsulterOffresRepresentantController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/EditEntrepriseController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/EntrepriseDetailsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/MainPageController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ModifierCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ModifierOffreController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/OffreDetailsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/RepresentantDetailsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/RepresentantEditEntrepriseController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/RepresentantModifierOffreController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/RepresentantOffreDetailsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/RepresentantPageController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/UtilisateurOffreDetailsController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/UtilisateurOffresController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/afficherCandidaturer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/afficherVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ajouterCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/ajouterVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/decisionVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/modifierVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Candidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Entreprise.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Offre.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/Visa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/enums/Type_contrat.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/EntrepriseService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/OfferService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/ServiceCandidature.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/ServiceVisa.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/utils/ImageConverter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/ADMIN_User_Management.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/A_MainPage.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/B_A_AdminPage.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/B_B_EntrepriseDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/B_C_AdminConsulterOffres.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/B_D_OffreDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/C_A_EditEntreprise.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/C_B_ModifierOffre.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/D_AddEntreprise.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/E_CheckEntreprise.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/F_A_RepresentantPage.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/F_B_RepresentantDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/F_C_AddOffre.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/F_D_ConsulterOffresRepresentant.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/G_A_RepresentantEditEntreprise.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/G_B_RepresentantOffreDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/H_B_RepresentantModifierOffre.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/I_A_UtilisateurOffres.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/I_B_UtilisateurOffreDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/afficherCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/afficherVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/ajouterCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/ajouterVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/login_bg.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/profilePic.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/decisionVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/modifierCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/modifierVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/ADMIN_User_Management.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/A_MainPage.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/AffichageEvents.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/AffichageFormations.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/AjouterEvent.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/AjouterFormation.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/B_A_AdminPage.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/B_B_EntrepriseDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/B_C_AdminConsulterOffres.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/B_D_OffreDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/Base_Window.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/C_A_EditEntreprise.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/C_B_ModifierOffre.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/D_AddEntreprise.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/E_CheckEntreprise.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/F_A_RepresentantPage.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/F_B_RepresentantDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/F_C_AddOffre.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/F_D_ConsulterOffresRepresentant.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/G_A_RepresentantEditEntreprise.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/G_B_RepresentantOffreDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/H_B_RepresentantModifierOffre.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/I_A_UtilisateurOffres.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/I_B_UtilisateurOffreDetails.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/Login.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/Main.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/ModifierEvent.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/ModifierFormation.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/Parent_Login_SignUp.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/Profile_Details.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/SignUp.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/User_Management.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/afficherCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/afficherVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/ajouterCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/ajouterVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/assets/images/login_bg.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/assets/images/profilePic.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ADMINUserManagement$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ADMINUserManagement.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AddEntrepriseController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AddOffreController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AdminConsulterOffresController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AdminOffreDetailsController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AdminPageController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AffichageEvents$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AffichageEvents$2.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AffichageEvents.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AffichageFormations$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AffichageFormations.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AjouterEvent$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AjouterEvent$2.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AjouterEvent$3.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AjouterEvent.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/AjouterFormation.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/CheckEntrepriseController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ConsulterOffresRepresentantController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/EditEntrepriseController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/EntrepriseDetailsController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/Login.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/MainPageController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ModifierCandidature.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ModifierEvent$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ModifierEvent$2.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ModifierEvent$3.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ModifierEvent.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ModifierFormation.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ModifierOffreController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/OffreDetailsController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/Parent_Login_SignUp.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ProfileDetails.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/RepresentantDetailsController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/RepresentantEditEntrepriseController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/RepresentantModifierOffreController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/RepresentantOffreDetailsController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/RepresentantPageController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/SignUp.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/UserManagement.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/UtilisateurOffreDetailsController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/UtilisateurOffresController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/afficherCandidaturer$1.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/afficherCandidaturer$2.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/afficherCandidaturer.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/afficherVisa.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ajouterCandidature.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/ajouterVisa.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/decisionVisa.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/controllers/modifierVisa.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/css/style.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/decisionVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/Candidature.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/Entreprise.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/Evenement.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/Formation.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/Offre.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/Skill.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/TypeEvenement.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/User.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/UserSession.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entities/Visa.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entity/User.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/entity/UserSession.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/enums/Language.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/enums/TypeEvenement.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/enums/Type_contrat.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/modifierCandidature.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/modifierVisa.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/Main.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/org/example/MainFX.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/AuthService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/CrudInterface.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/EntrepriseService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/EventService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/FormationService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/IService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/OfferService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/ServiceCandidature.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/ServiceVisa.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/UserServise.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/service/UserSessionManager.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/tests/MainFx.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/utils/DataSource.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/utils/FormValidation.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/utils/ImageConverter.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/utils/UI/ConfirmationDialog.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/utils/UI/SceneSwitch.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/utils/UserDevice.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-cli/inputFiles.lst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM_[Changes]1/shelved.patch" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-cli/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_10_PM__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM_[Changes]/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_2_9_2025_8_15_PM__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/AjouterEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/Controllers/AjouterEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/assets/login_bg.jpg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/AffichageEvents.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/AffichageEvents.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/AffichageFormations.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/AffichageFormations.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/AjouterEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/AjouterEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/AjouterFormation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/AjouterFormation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/ModifierEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/ModifierEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Controllers/ModifierFormation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/ModifierFormation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/Main.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/Login.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ProfileDetails.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/ProfileDetails.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/SignUp.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entities/Evenement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entities/Evenement.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entities/TypeEvenement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/enums/TypeEvenement.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entities/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/entity/UserSession.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/entities/UserSession.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/EventService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/EventService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/service/FormationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/FormationService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/tests/MainFx.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/tests/MainFx.java" afterDir="false" />
-    <list default="true" id="5e4f6a85-5164-490b-b09e-04045aa01a80" name="Changes" comment="connection to shared database">
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/IService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/IService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserServise.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserServise.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserSessionManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserSessionManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/tests/MainFx.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UI/ConfirmationDialog.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UI/ConfirmationDialog.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AffichageEvents.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/AffichageEvents.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AffichageFormations.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/AffichageFormations.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/AjouterFormation.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/AjouterFormation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Login.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ModifierEvent.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/ModifierEvent.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/ModifierFormation.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/ModifierFormation.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Parent_Login_SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Parent_Login_SignUp.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Profile_Details.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Profile_Details.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/SignUp.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/css/style.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,40 +262,25 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
-        <option value="Enum" />
-        <option value="JavaFXApplication" />
-        <option value="FxmlFile" />
         <option value="Class" />
+        <option value="FxmlFile" />
       </list>
     </option>
-  </component>
-  <component name="FileTemplateManagerImpl">
-    <option name="RECENT_TEMPLATES">
-      <list>
-        <option value="Enum" />
-        <option value="Interface" />
-        <option value="JavaFXApplication" />
-        <option value="FxmlFile" />
-        <option value="Class" />
-      </list>
-    </option>
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-  </component>
-  <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 6
-}</component>
-  <component name="ProjectId" id="2soSklXqrf29oLfRWW3ICl1Fr1n" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
-    <ConfirmationsSetting value="2" id="Add" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="MavenRunner">
+    <option name="jreName" value="23" />
+  </component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 4
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
 }</component>
-  <component name="ProjectId" id="2si5xBt5GNMUCtqY9CvOgDiLGY2" />
+  <component name="ProjectId" id="2tDyJ5WwA4xJYAxmnwjL86Yw91C" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -61,101 +288,40 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
     &quot;Application.MainFX.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Event_Formation [org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Event_Formation [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Event_Formation [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workshop3A17 [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workshop3A17 [org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workshop3A17 [org.apache.maven.plugins:maven-compiler-plugin:3.11.0:help].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workshop3A17 [org.apache.maven.plugins:maven-jar-plugin:3.3.0:help].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workshop3A17 [org.apache.maven.plugins:maven-jar-plugin:3.3.0:jar].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workshop3A17 [org.apache.maven.plugins:maven-jar-plugin:3.3.0:test-jar].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workshop3A17 [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workshop3A17 [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.workaway [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.workaway [org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.workaway [org.apache.maven.plugins:maven-compiler-plugin:3.11.0:testCompile].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.workaway [org.apache.maven.plugins:maven-deploy-plugin:3.1.1:deploy].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.workaway [org.apache.maven.plugins:maven-install-plugin:3.1.1:help].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.workaway [org.apache.maven.plugins:maven-install-plugin:3.1.1:install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.workaway [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.workaway [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workaway_Project [clean,install,-U].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workaway_Project [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workaway_Project [javafx:run,-X].executor&quot;: &quot;Run&quot;,
     &quot;Maven.Workaway_Project [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workaway_Project [org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:jlink].executor&quot;: &quot;Run&quot;,
     &quot;Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;GestionEvent&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Merging main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Mohamed/Desktop/fac/3eme TIC/PIDev/Workaway_Project&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/abdel/Desktop/JavaProject/workaway&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Hamza/Desktop/Entreprise2 - Copie&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.ide.settings.new.ui&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/abdel/Desktop/Gestion Event et formation/Event_Formation/src/main/java/org/example/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Libraries&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15234375&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.javacompiler&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.runner&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
   <component name="RecentsManager">
-    <key name="CreateClassDialog.RecentsKey">
-      <recent name="entities" />
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\assets\images" />
+      <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\assets\images\icons" />
     </key>
   </component>
   <component name="RunManager">
-    <configuration name="MainFX" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="ALTERNATIVE_JRE_PATH" value="23" />
-      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+    <configuration name="MainFX" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="org.example.MainFX" />
-      <module name="Event_Formation" />
-      <option name="VM_PARAMETERS" value="--module-path &quot;C:\Program Files\Java\javafx-sdk-23\lib&quot; --add-modules javafx.controls,javafx.fxml " />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="org.example.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
+      <module name="Workaway_Project" />
+      <option name="VM_PARAMETERS" value="--module-path &quot;C:\Program Files\javafx-sdk-23.0.2\lib&quot; --add-modules javafx.controls,javafx.fxml " />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="JetRunConfigurationType">
-      <module name="workaway" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
-      <module name="workaway" />
-      <option name="filePath" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="Application.MainFX" />
-      </list>
-    </recent_temporary>
-  </component>
-  <component name="RunAnythingCache">
-    <option name="myCommands">
-      <command value="mvn javafx:run -X" />
-      <command value="mvn clean install -U " />
-    </option>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -168,143 +334,20 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="38197065-efea-4666-9aa4-ac82b1bb23ad" name="Changes" comment="" />
-      <created>1738925803144</created>
+      <changelist id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="" />
+      <created>1739900868573</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1739120585718</updated>
-      <workItem from="1739120586828" duration="422000" />
-      <workItem from="1739551803454" duration="7442000" />
-      <workItem from="1739572231470" duration="6109000" />
-      <workItem from="1739578387520" duration="345000" />
-      <workItem from="1739578839122" duration="56762000" />
-      <updated>1738925803144</updated>
-      <workItem from="1738925804164" duration="5435000" />
-      <workItem from="1739098029078" duration="6027000" />
-      <workItem from="1739109219752" duration="5268000" />
-      <workItem from="1739175724501" duration="12174000" />
-      <workItem from="1739301167959" duration="1543000" />
-      <workItem from="1739350021838" duration="1142000" />
-      <workItem from="1739351189128" duration="4122000" />
-      <workItem from="1739530279328" duration="9376000" />
-      <workItem from="1739540605509" duration="5129000" />
-      <workItem from="1739546477463" duration="282000" />
-      <workItem from="1739546774460" duration="1713000" />
-      <workItem from="1739548888552" duration="1867000" />
-      <workItem from="1739560458855" duration="232000" />
-      <workItem from="1739560714112" duration="2740000" />
-      <workItem from="1739564288389" duration="572000" />
-      <workItem from="1739564879796" duration="835000" />
-      <workItem from="1739565728537" duration="82000" />
-      <workItem from="1739565845594" duration="1115000" />
-      <workItem from="1739566983553" duration="145000" />
-      <workItem from="1739567200030" duration="944000" />
-      <workItem from="1739568200229" duration="4029000" />
-      <workItem from="1739611789439" duration="2721000" />
-      <workItem from="1739618080267" duration="1070000" />
-      <workItem from="1739619198072" duration="506000" />
-      <workItem from="1739620036622" duration="3582000" />
-      <workItem from="1739623657086" duration="143000" />
-      <workItem from="1739623808374" duration="7739000" />
-      <workItem from="1739637244404" duration="173000" />
-      <workItem from="1739637429660" duration="12292000" />
-      <workItem from="1739656701889" duration="3848000" />
-      <workItem from="1739703068151" duration="7310000" />
-      <workItem from="1739723708868" duration="4909000" />
+      <updated>1739900868573</updated>
+      <workItem from="1739900869559" duration="7753000" />
+      <workItem from="1739922737794" duration="1323000" />
     </task>
-    <task id="LOCAL-00001" summary="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;">
-      <option name="closed" value="true" />
-      <created>1739711033291</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1739711033291</updated>
-    </task>
-    <task id="LOCAL-00002" summary="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;">
-      <option name="closed" value="true" />
-      <created>1739711516749</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1739711516749</updated>
-    </task>
-    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="RECENT_FILTERS">
-      <map>
-        <entry key="User">
-          <value>
-            <list>
-              <RecentGroup>
-                <option name="FILTER_VALUES">
-                  <option value="*" />
-                </option>
-              </RecentGroup>
-            </list>
-          </value>
-        </entry>
-      </map>
-    </option>
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State>
-              <option name="FILTERS">
-                <map>
-                  <entry key="user">
-                    <value>
-                      <list>
-                        <option value="*" />
-                      </list>
-                    </value>
-                  </entry>
-                </map>
-              </option>
-            </State>
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
   <component name="VcsManagerConfiguration">
     <option name="ADD_EXTERNAL_FILES_SILENTLY" value="true" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <breakpoint enabled="true" type="java-exception">
-          <properties class="java.sql.SQLSyntaxErrorException" package="java.sql" />
-          <option name="timeStamp" value="1" />
-        </breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
-  <component name="VcsManagerConfiguration">
-    <MESSAGE value="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;" />
-    <option name="LAST_COMMIT_MESSAGE" value="&quot;Feat : Ajout des interfaces basic de la gestion d'evenement ave le CRUD&quot;" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/org/example/Main.java</url>
-          <line>13</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
-  </component>
-  <component name="XSLT-Support.FileAssociations.UIState">
-    <expand />
-    <select />
   </component>
 </project>
