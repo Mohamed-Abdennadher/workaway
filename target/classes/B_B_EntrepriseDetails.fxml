@@ -7,7 +7,7 @@
       style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
       xmlns="http://javafx.com/javafx/20.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controller.EntrepriseDetailsController">
+      fx:controller="controllers.EntrepriseDetailsController">
 
     <!-- Title -->
     <Label text="Détails de l'Entreprise ADMIN"
