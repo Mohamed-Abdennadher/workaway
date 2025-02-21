@@ -74,7 +74,7 @@ public class AuthService {
 
 
     public boolean logOff() throws RuntimeException {
-        if (userSession != null) {
+        if (userSession.getMac_address() != null) {
             if (!userSession.isRemember_me()) {
                 return userSessionManager.delete(userSession);
             } else {
