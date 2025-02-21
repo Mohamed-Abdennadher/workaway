@@ -3,6 +3,7 @@ controllers\entrepriseManagement\admin\AdminPageController.class
 service\AuthService.class
 controllers\eventManagement\user\AffichageEvents.class
 org\example\MainFX.class
+controllers\eventManagement\user\ListeInvitees.class
 service\CrudInterface.class
 controllers\offreManagement\representative\RepresentantModifierOffreController.class
 service\ServiceVisa.class
@@ -23,9 +24,11 @@ controllers\eventManagement\admin\AjouterEvent$2.class
 service\ServiceCandidature.class
 utils\UI\ConfirmationDialog.class
 controllers\entrepriseManagement\representative\RepresentantDetailsController.class
+controllers\eventManagement\user\ListeInvitees$2.class
 entities\Formation.class
 controllers\eventManagement\admin\AjouterEvent$3.class
 controllers\visaManagement\admin\decisionVisa.class
+controllers\eventManagement\user\ListeInvitees$1.class
 service\EntrepriseService.class
 service\UserSessionManager.class
 controllers\userManagement\user\ProfileDetails.class

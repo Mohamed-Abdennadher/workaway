@@ -9,6 +9,7 @@
       <change afterPath="$PROJECT_DIR$/src/main/java/enums/Role.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+<<<<<<< Updated upstream
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/ADMINUserManagement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/admin/ADMINUserManagement.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AddEntrepriseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/entrepriseManagement/user/AddEntrepriseController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/AddOffreController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/offreManagement/representative/AddOffreController.java" afterDir="false" />
@@ -149,6 +150,8 @@
       <change beforePath="$PROJECT_DIR$/target/classes/utils/UserDevice.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/utils/UserDevice.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+=======
+>>>>>>> Stashed changes
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -242,7 +245,8 @@
       <workItem from="1739900869559" duration="7753000" />
       <workItem from="1739922737794" duration="3437000" />
       <workItem from="1739954442822" duration="1299000" />
-      <workItem from="1739955848604" duration="3287000" />
+      <workItem from="1739955848604" duration="4291000" />
+      <workItem from="1740139623198" duration="377000" />
     </task>
     <servers />
   </component>

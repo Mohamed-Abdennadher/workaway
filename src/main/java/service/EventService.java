@@ -214,5 +214,64 @@
 
 
 
+        public void ajouterParticipant(int eventId, String userId) {
+            String checkQuery = "SELECT * FROM userevenement_event WHERE id_event = ? AND id_user = ?";
+            String insertQuery = "INSERT INTO userevenement_event (id_event, id_user) VALUES (?, ?)";
+            String updateQuery = "UPDATE evenement SET currentParticipants = currentParticipants + 1 WHERE idEvent = ?";
+
+            try (
+                    PreparedStatement checkStmt = cnx.prepareStatement(checkQuery);
+                    PreparedStatement insertStmt = cnx.prepareStatement(insertQuery);
+                    PreparedStatement updateStmt = cnx.prepareStatement(updateQuery) // ✅ Correction ici (fermeture correcte)
+            ) {
+                // Vérifier si l'utilisateur est déjà inscrit
+                checkStmt.setInt(1, eventId);
+                checkStmt.setString(2, userId);
+                ResultSet rs = checkStmt.executeQuery();
+
+                if (rs.next()) {
+                    System.out.println("Utilisateur déjà inscrit à cet événement.");
+                    return;
+                }
+
+                // Ajouter l'utilisateur à l'événement
+                insertStmt.setInt(1, eventId);
+                insertStmt.setString(2, userId);
+                insertStmt.executeUpdate();
+
+                // Mettre à jour le nombre actuel de participants
+                updateStmt.setInt(1, eventId);
+                updateStmt.executeUpdate();
+
+                System.out.println("L'utilisateur a rejoint l'événement avec succès !");
+            } catch (SQLException e) {
+                System.out.println("Erreur lors de l'ajout du participant : " + e.getMessage());
+            }
+        }
+
+
+
+        public boolean estDejaInscrit(int eventId, String userId) {
+            String checkQuery = "SELECT COUNT(*) FROM userevenement_event WHERE id_event = ? AND id_user = ?";
+
+            try (PreparedStatement checkStmt = cnx.prepareStatement(checkQuery)) {
+                checkStmt.setInt(1, eventId);
+                checkStmt.setString(2, userId);
+                ResultSet rs = checkStmt.executeQuery();
+
+                if (rs.next()) {
+                    return rs.getInt(1) > 0; // Retourne true si l'utilisateur est déjà inscrit
+                }
+            } catch (SQLException e) {
+                System.out.println("Erreur lors de la vérification d'inscription : " + e.getMessage());
+            }
+            return false;
+        }
+
+
+
+
+
+
 
     }

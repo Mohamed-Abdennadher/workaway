@@ -95,4 +95,6 @@ public class BaseWindow {
     public void Go_cv(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
     }
+
+
 }

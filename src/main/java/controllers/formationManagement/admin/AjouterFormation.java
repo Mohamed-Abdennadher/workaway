@@ -9,6 +9,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.FormationService;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -23,8 +24,6 @@ public class AjouterFormation {
     private TextField nomFormation;
     @javafx.fxml.FXML
     private DatePicker dateDebutF;
-    @javafx.fxml.FXML
-    private Button ValiderFormationButton;
     @javafx.fxml.FXML
     private DatePicker dateFinF;
     @javafx.fxml.FXML
@@ -89,19 +88,9 @@ public class AjouterFormation {
         clearFields();
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/formationManagement/AffichageFormations.fxml"));
-            Parent root = loader.load();
+            SceneSwitch.switchScene(AjoutFormationPage, "/interfaces/formationManagement/user/Affichageformations.fxml");
 
 
-            // Create a new scene
-            Scene scene = new Scene(root);
-
-            // Get the current stage
-            Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-
-            // Set the new scene on the current stage
-            currentStage.setScene(scene);
-            currentStage.show();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
