@@ -388,7 +388,6 @@ public class UserServise implements CrudInterface<User> {
                 }
             }
         }
-        System.out.println(roles);
         return roles;
     }
 

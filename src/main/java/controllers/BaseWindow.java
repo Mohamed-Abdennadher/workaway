@@ -1,5 +1,6 @@
 package controllers;
 
+import entities.User;
 import entities.UserSession;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
@@ -9,16 +10,21 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import utils.UI.SceneSwitch;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.Node;
+import utils.UserDevice;
 
 
 import java.io.IOException;
 public class BaseWindow {
+
+    public static double width = UserDevice.screenWidth*0.75;
+    public static double height = UserDevice.screenHeight*0.8;
 
     @javafx.fxml.FXML
     public Button buttonCV;
@@ -47,6 +53,8 @@ public class BaseWindow {
         SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
         profileName.setText(UserSession.getInstance().getUser().getName());
         profileSurname.setText(UserSession.getInstance().getUser().getSurname());
+        Circle clip = new Circle(25, 25, 25); // CenterX, CenterY, Radius
+        profilePicCont.setClip(clip);
     }
 
 

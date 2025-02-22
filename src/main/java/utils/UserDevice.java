@@ -1,5 +1,8 @@
 package utils;
 
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
+
 import java.net.NetworkInterface;
 import java.util.Base64;
 import java.util.Enumeration;
@@ -10,9 +13,13 @@ import java.io.IOException;
 public class UserDevice {
 
     public static final String MAC = getMacAddress();
+    public static final Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+    public static final double screenWidth = screenBounds.getWidth();
+    public static final double screenHeight = screenBounds.getHeight();
 
 
-    public static String getMacAddress(){
+
+    private static String getMacAddress(){
         try {
             // Get all network interfaces on the system
             Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
@@ -40,5 +47,7 @@ public class UserDevice {
         // Return null if no active MAC address is found
         return null;
     }
+
+
 
 }

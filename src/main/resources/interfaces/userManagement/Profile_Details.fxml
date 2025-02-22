@@ -8,9 +8,11 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="SignUpAnchorPane" prefHeight="900.0" prefWidth="700.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.userManagement.user.ProfileDetails">
+<AnchorPane fx:id="profilePane" prefHeight="900.0" prefWidth="766.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.userManagement.user.ProfileDetails">
    <children>
       <Label layoutX="201.0" layoutY="218.0" prefHeight="29.0" prefWidth="99.0" text="name :">
          <font>
@@ -77,9 +79,24 @@
          <font>
             <Font name="Arial" size="14.0" />
          </font></Button>
-      <ImageView fx:id="imageInput" fitHeight="85.0" fitWidth="99.0" layoutX="424.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../assets/images/profilePic.png" />
-         </image></ImageView>
+      <StackPane layoutX="453.0" layoutY="74.0">
+         <children>
+            <ImageView fx:id="imageInput" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../assets/images/profilePic.png" />
+               </image>
+            </ImageView>
+            <StackPane fx:id="cameraInput" onMousePressed="#onCameraInputClick">
+               <children>
+                  <Circle fill="#000000bf" radius="35.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                  <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../assets/icons/camera.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </StackPane>
+         </children>
+      </StackPane>
    </children>
 </AnchorPane>

@@ -7,22 +7,26 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.example.MainFX;
-import service.AuthService;
-import service.UserServise;
+
 import java.io.IOException;
-import java.util.Objects;
 
 public class SceneSwitch {
 
-    public static <T> T switchScene(AnchorPane router, String fxml) throws IOException {
+    public static <T> T switchScene(Pane router, String fxml) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainFX.class.getResource(fxml));
-        AnchorPane nextAnchorPane = loader.load();
+        Pane nextAnchorPane = loader.load();
         ObservableList<Node> childrenList = router.getChildren();
         childrenList.clear();
         childrenList.add(nextAnchorPane);
+
+        AnchorPane.setTopAnchor(nextAnchorPane, 0.0);
+        AnchorPane.setBottomAnchor(nextAnchorPane, 0.0);
+        AnchorPane.setLeftAnchor(nextAnchorPane, 0.0);
+        AnchorPane.setRightAnchor(nextAnchorPane, 0.0);
 
         return loader.getController();  // Correctly return the controller
 
@@ -33,7 +37,9 @@ public class SceneSwitch {
         stage.close();
     }
 
-    public static void openWindow(String fxmlFile, String title) {
+
+
+    public static Stage setWindow(String fxmlFile, String title, double width, double height ) throws IOException {
         try {
             // Load the FXML file
             FXMLLoader loader = new FXMLLoader(SceneSwitch.class.getResource(fxmlFile));
@@ -41,25 +47,21 @@ public class SceneSwitch {
             // Create a new Stage (window)
             Stage stage = new Stage();
             stage.setTitle(title); // Set window title
-            stage.setScene(new Scene(root)); // Set the scene
-            stage.setOnCloseRequest(event -> {
-                System.out.println("closing window");
-                event.consume(); // Prevent default close action
-                System.out.println(UserServise.getInstance());
-                AuthService.getInstance().logOff();
-                stage.close();
-            });
-            stage.show(); // Show the new window
+            stage.setScene(new Scene(root,width,height)); // Set the scene
+            return stage;
         } catch (IOException e) {
             e.printStackTrace();
         }
+        return null;
     }
 
-    public static void addScene(AnchorPane parentPane, String fxmlFile) {
+
+
+    public static void addScene(Pane parentPane, String fxmlFile) {
         try {
             // Load the new AnchorPane from FXML
             FXMLLoader loader = new FXMLLoader(SceneSwitch.class.getResource(fxmlFile));
-            AnchorPane newPane = loader.load();
+            Pane newPane = loader.load();
 
             // Add the new AnchorPane as a child
             parentPane.getChildren().add(newPane);

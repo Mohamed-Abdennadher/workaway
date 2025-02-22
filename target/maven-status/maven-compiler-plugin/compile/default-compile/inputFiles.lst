@@ -15,6 +15,7 @@ C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\offreManagement
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\entities\Visa.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\entities\UserSession.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\visaManagement\admin\decisionVisa.java
+C:\Users\Mohamed\Desktop\test\workaway\src\main\java\utils\KeepAlive.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\utils\UI\SceneSwitch.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\org\example\MainFX.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\offreManagement\user\OffreDetailsController.java
@@ -30,6 +31,7 @@ C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\visaManagement\
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\offreManagement\user\UtilisateurOffresController.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\offreManagement\user\UtilisateurOffreDetailsController.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\entities\Candidature.java
+C:\Users\Mohamed\Desktop\test\workaway\src\main\java\utils\UI\LoadingIndicator.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\service\FormationService.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\utils\ImageConverter.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\eventManagement\admin\ModifierEvent.java
@@ -37,10 +39,12 @@ C:\Users\Mohamed\Desktop\test\workaway\src\main\java\service\EventService.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\entrepriseManagement\MainPageController.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\utils\FormValidation.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\entrepriseManagement\user\AddEntrepriseController.java
+C:\Users\Mohamed\Desktop\test\workaway\src\main\java\utils\UI\UserListViewCellDesign.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\service\AuthService.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\service\CrudInterface.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\entrepriseManagement\representative\RepresentantPageController.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\offreManagement\representative\ConsulterOffresRepresentantController.java
+C:\Users\Mohamed\Desktop\test\workaway\src\main\java\utils\UI\NodeAnimation.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\auth\Login.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\service\IService.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\offreManagement\representative\RepresentantOffreDetailsController.java
@@ -59,6 +63,7 @@ C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\auth\Parent_Log
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\formationManagement\admin\ModifierFormation.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\entities\Offre.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\service\EntrepriseService.java
+C:\Users\Mohamed\Desktop\test\workaway\src\main\java\utils\UI\ImageConverter.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\service\UserServise.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\candidatureManagement\representative\afficherCandidaturer.java
 C:\Users\Mohamed\Desktop\test\workaway\src\main\java\controllers\auth\SignUp.java

@@ -4,13 +4,28 @@ import entities.User;
 import entities.UserSession;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseDragEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Circle;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import service.UserServise;
 import utils.FormValidation;
+import utils.UI.ImageConverter;
+import utils.UI.NodeAnimation;
 import utils.UI.SceneSwitch;
 import utils.UI.ConfirmationDialog;
+import utils.UserDevice;
+
+import javax.imageio.ImageIO;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 
 
 public class ProfileDetails {
@@ -36,8 +51,6 @@ public class ProfileDetails {
     @javafx.fxml.FXML
     private ImageView imageInput;
     @javafx.fxml.FXML
-    private AnchorPane SignUpAnchorPane;
-    @javafx.fxml.FXML
     private TextField nameInput;
     @javafx.fxml.FXML
     private TextField emailInput;
@@ -49,9 +62,14 @@ public class ProfileDetails {
     private TextField surnameInput;
     @javafx.fxml.FXML
     private TextField phoneNumberInput;
+    @javafx.fxml.FXML
+    private StackPane cameraInput;
+    @javafx.fxml.FXML
+    private AnchorPane profilePane;
 
 
     public void initialize() {
+        cameraInput.setOpacity(0);
         System.out.println(user);
         // This runs when the FXML file is loaded
         nameInput.setText(user.getName());
@@ -60,7 +78,14 @@ public class ProfileDetails {
         phoneNumberInput.setText(user.getPhoneNumber());
         ageInput.setText(String.valueOf(user.getAge()));
         emailInput.setText(user.getEmail());
-        System.out.println("Controller initialized!");
+        if (user.getProfilePhoto()!= null) {
+            imageInput.setImage(ImageConverter.convertToImage(user.getProfilePhoto()));
+        }else{
+            imageInput.setImage(new Image("/assets/images/profilePic.png"));
+        }
+//        Circle clip = new Circle(35, 35, 35); // CenterX, CenterY, Radius
+//        imageInput.setClip(clip);
+        NodeAnimation.FadeEffect(cameraInput);
     }
 
 
@@ -136,7 +161,7 @@ public class ProfileDetails {
         if (confirm){
             try{
                 UserServise.getInstance().delete(user);
-                SceneSwitch.openWindow("/interfaces/auth/Login.fxml","Login");
+                SceneSwitch.setWindow("/interfaces/auth/Login.fxml","Login", UserDevice.screenWidth*0.6,UserDevice.screenHeight*0.8);
                 SceneSwitch.closeWindow(removeAccountBTN.getScene().getWindow());
 
             }catch (Exception e) {
@@ -177,6 +202,24 @@ public class ProfileDetails {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeaderText("form not valid");
             alert.show();
+        }
+    }
+
+    @javafx.fxml.FXML
+    public void onCameraInputClick(MouseEvent mouseEvent) throws IOException {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select an Image");
+
+        // Set image file filters
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+        );
+
+        File selectedFile = fileChooser.showOpenDialog((Stage)profilePane.getParent().getScene().getWindow());
+        if (selectedFile != null) {
+            user.setProfilePhoto(ImageConverter.convertToBytes(selectedFile));
+            Image profilePic = new Image(new FileInputStream(selectedFile));
+            imageInput.setImage(profilePic);
         }
     }
 }

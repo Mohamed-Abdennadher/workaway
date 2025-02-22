@@ -5,6 +5,7 @@ controllers\eventManagement\user\AffichageEvents.class
 org\example\MainFX.class
 service\CrudInterface.class
 controllers\offreManagement\representative\RepresentantModifierOffreController.class
+utils\UI\ImageConverter.class
 service\ServiceVisa.class
 controllers\formationManagement\user\AffichageFormations$1.class
 controllers\eventManagement\admin\ModifierEvent.class
@@ -30,7 +31,9 @@ service\EntrepriseService.class
 service\UserSessionManager.class
 controllers\userManagement\user\ProfileDetails.class
 service\OfferService.class
+utils\KeepAlive$1.class
 controllers\BaseWindow.class
+utils\KeepAlive.class
 controllers\eventManagement\admin\ModifierEvent$1.class
 enums\Role.class
 service\EventService.class
@@ -38,6 +41,7 @@ controllers\auth\SignUp.class
 controllers\eventManagement\user\AffichageEvents$2.class
 enums\Type_contrat.class
 controllers\auth\Parent_Login_SignUp.class
+utils\UI\UserListViewCellDesign.class
 org\example\Main.class
 controllers\offreManagement\representative\ConsulterOffresRepresentantController.class
 controllers\candidatureManagement\representative\ModifierCandidature.class
@@ -54,6 +58,7 @@ controllers\entrepriseManagement\user\AddEntrepriseController.class
 entities\Skill.class
 controllers\candidatureManagement\representative\afficherCandidaturer$1.class
 controllers\formationManagement\user\AffichageFormations.class
+utils\UI\LoadingIndicator.class
 controllers\entrepriseManagement\user\EntrepriseDetailsController.class
 utils\UserDevice.class
 utils\DataSource.class
@@ -69,10 +74,10 @@ controllers\visaManagement\user\modifierVisa.class
 entities\User.class
 utils\FormValidation.class
 utils\ImageConverter.class
-controllers\userManagement\admin\ADMINUserManagement$1.class
 controllers\offreManagement\representative\RepresentantOffreDetailsController.class
 service\UserServise.class
 controllers\formationManagement\admin\ModifierFormation.class
+utils\UI\NodeAnimation.class
 controllers\offreManagement\representative\AddOffreController.class
 controllers\userManagement\admin\ADMINUserManagement.class
 controllers\visaManagement\user\ajouterVisa.class

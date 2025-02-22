@@ -1,0 +1,23 @@
+.list-view {
+    -fx-background-color: #f4f4f4;
+    -fx-border-color: #d3d3d3;
+    -fx-border-radius: 10px;
+    -fx-padding: 5px;
+}
+
+.list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-padding: 10px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.list-cell:hover {
+    -fx-background-color: #e8e8e8;
+}
+
+.list-cell:selected {
+    -fx-background-color: #0078D7;
+    -fx-text-fill: white;
+}

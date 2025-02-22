@@ -2,63 +2,124 @@ package controllers.auth;
 import entities.User;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
 import service.AuthService;
 import utils.FormValidation;
 import utils.UI.SceneSwitch;
+import utils.UserDevice;
+
 import java.io.IOException;
 
 public class SignUp {
 
     AuthService authService = AuthService.getInstance();
-    @javafx.fxml.FXML
-    private TextArea bioInput;
-    @javafx.fxml.FXML
-    private TextField surnameInput;
-    @javafx.fxml.FXML
-    private TextField nameInput;
-    @javafx.fxml.FXML
-    private TextField emailInput;
-    @javafx.fxml.FXML
-    private PasswordField confirmPasswordInput;
-    @javafx.fxml.FXML
-    private PasswordField passwordInput;
-
-
-    @javafx.fxml.FXML
-    private Label nameError;
-    @javafx.fxml.FXML
-    private Label ageError;
-    @javafx.fxml.FXML
-    private Label emailError;
-    @javafx.fxml.FXML
-    private Label confirmPasswordError;
-    @javafx.fxml.FXML
-    private Label surnameError;
-    @javafx.fxml.FXML
-    private Label passwordError;
 
     private boolean valid = false;
     @javafx.fxml.FXML
+    private PasswordField confirmPasswordInput;
+    @javafx.fxml.FXML
+    private StackPane continueRegisterBTN;
+    @javafx.fxml.FXML
+    private Hyperlink loginBTN;
+    @javafx.fxml.FXML
+    private Label emailError;
+    @javafx.fxml.FXML
+    private Label passwordError;
+    @javafx.fxml.FXML
     private AnchorPane SignUpAnchorPane;
     @javafx.fxml.FXML
+    private Label confirmPasswordError;
+    @javafx.fxml.FXML
+    private PasswordField passwordInput;
+    @javafx.fxml.FXML
+    private TextField emailInput;
+    @javafx.fxml.FXML
+    private TextArea bioInput;
+    @javafx.fxml.FXML
+    private Label nameError;
+    @javafx.fxml.FXML
+    private Button registerBTN;
+    @javafx.fxml.FXML
+    private TextField surnameInput;
+    @javafx.fxml.FXML
+    private Label ageError;
+    @javafx.fxml.FXML
     private Label phoneNumberError;
+    @javafx.fxml.FXML
+    private TextField nameInput;
+    @javafx.fxml.FXML
+    private Label surnameError;
     @javafx.fxml.FXML
     private TextField phoneNumberInput;
     @javafx.fxml.FXML
     private TextField ageInput;
     @javafx.fxml.FXML
-    private Button registerBTN;
-    @javafx.fxml.FXML
-    private Hyperlink loginBTN;
+    private AnchorPane signUpPane2;
+
+
+    public Label getEmailError() {
+        return emailError;
+    }
+
+    public void setEmailError(Label emailError) {
+        this.emailError = emailError;
+    }
+
+    public Label getPasswordError() {
+        return passwordError;
+    }
+
+    public void setPasswordError(Label passwordError) {
+        this.passwordError = passwordError;
+    }
+
+    public Label getConfirmPasswordError() {
+        return confirmPasswordError;
+    }
+
+    public void setConfirmPasswordError(Label confirmPasswordError) {
+        this.confirmPasswordError = confirmPasswordError;
+    }
+
+    public PasswordField getPasswordInput() {
+        return passwordInput;
+    }
+
+    public void setPasswordInput(PasswordField passwordInput) {
+        this.passwordInput = passwordInput;
+    }
+
+    public TextField getEmailInput() {
+        return emailInput;
+    }
+
+    public void setEmailInput(TextField emailInput) {
+        this.emailInput = emailInput;
+    }
+
+    public PasswordField getConfirmPasswordInput() {
+        return confirmPasswordInput;
+    }
+
+    public void setConfirmPasswordInput(PasswordField confirmPasswordInput) {
+        this.confirmPasswordInput = confirmPasswordInput;
+    }
 
     public void setValid(boolean valid) {
         this.valid = valid;
         System.out.println(valid);
     }
 
-    @javafx.fxml.FXML
+    @Deprecated
     public void onRegisterClick(ActionEvent actionEvent) {
         valid =validatePhoneNumber(null) && validateAge(null) && validateName(null) && validateSurname(null) && validateEmail(null)&& validatePassword(null)&&validateConfirmPassword(null);
 
@@ -77,8 +138,16 @@ public class SignUp {
                 Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                 alert.setHeaderText("Register Successful");
                 alert.show();
-                SceneSwitch.openWindow("/Base_Window.fxml", "Dashboard");
-                SceneSwitch.closeWindow(SignUpAnchorPane.getScene().getWindow());
+                Stage stage =SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", UserDevice.screenWidth*0.6,UserDevice.screenHeight*0.8);
+                SceneSwitch.closeWindow(signUpPane2.getScene().getWindow());
+                stage.setOnCloseRequest(event->{
+                    event.consume();
+                    authService.logOff();
+                    stage.close();
+                });
+
+                stage.show();
+
             }catch (Exception e){
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setHeaderText(e.getMessage());
@@ -92,7 +161,7 @@ public class SignUp {
         }
     }
 
-    @javafx.fxml.FXML
+    @Deprecated
     public boolean validateName(KeyEvent keyEvent) {
         if (FormValidation.isRequired(nameInput.getText())) {
             nameError.setVisible(false);
@@ -104,7 +173,7 @@ public class SignUp {
         }
     }
 
-    @javafx.fxml.FXML
+    @Deprecated
     public boolean validateSurname(KeyEvent keyEvent) {
         if (FormValidation.isRequired(surnameInput.getText())) {
             surnameError.setVisible(false);
@@ -162,7 +231,7 @@ public class SignUp {
             }
             passwordError.setVisible(true);
             passwordError.setText(strength);
-            return (FormValidation.PasswordStrength(passwordInput.getText()) > 3);
+            return (FormValidation.PasswordStrength(passwordInput.getText()) >= 3);
         }
         return false;
     }
@@ -180,7 +249,7 @@ public class SignUp {
 
     }
 
-    @javafx.fxml.FXML
+    @Deprecated
     public boolean validateAge(KeyEvent keyEvent) {
         if (FormValidation.isValidAge(Integer.valueOf(ageInput.getText()))) {
             ageError.setVisible(false);
@@ -193,7 +262,7 @@ public class SignUp {
     }
 
 
-    @javafx.fxml.FXML
+    @Deprecated
     public boolean validatePhoneNumber(KeyEvent keyEvent) {
         if (FormValidation.isValidPhoneNumber(phoneNumberInput.getText())) {
             phoneNumberError.setVisible(false);
@@ -208,6 +277,20 @@ public class SignUp {
 
     @javafx.fxml.FXML
     public void routeToLogin(ActionEvent actionEvent)throws IOException {
-        SceneSwitch.switchScene((AnchorPane) SignUpAnchorPane.getParent(), "/interfaces/auth/Login.fxml");
+        SceneSwitch.switchScene( (Pane) SignUpAnchorPane.getParent(), "/interfaces/auth/Login.fxml");
+    }
+
+    public void onContinueRegistelClick(MouseEvent mouseEvent) throws IOException {
+        SignUp signup2 = SceneSwitch.switchScene((Pane) SignUpAnchorPane.getParent(),"/interfaces/auth/SignUp2.fxml");
+        signup2.setEmailInput(emailInput);
+        signup2.setPasswordInput(passwordInput);
+        signup2.setConfirmPasswordInput(confirmPasswordInput);
+        signup2.setEmailError(emailError);
+        signup2.setPasswordError(passwordError);
+        signup2.setConfirmPasswordError(confirmPasswordError);
+    }
+
+    public void onBackToRegister1Click(MouseEvent mouseEvent) throws IOException {
+        SignUp  signUp= SceneSwitch.switchScene((Pane) signUpPane2.getParent(),"/interfaces/auth/SignUp.fxml");
     }
 }

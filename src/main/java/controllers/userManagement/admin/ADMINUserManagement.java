@@ -9,11 +9,16 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.paint.Color;
 import service.UserServise;
 import utils.FormValidation;
 import utils.UI.ConfirmationDialog;
+import utils.UI.LoadingIndicator;
+import utils.UI.UserListViewCellDesign;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 public class ADMINUserManagement {
     @javafx.fxml.FXML
@@ -32,8 +37,6 @@ public class ADMINUserManagement {
     private Pane userDetailsPane;
     @javafx.fxml.FXML
     private DatePicker disableDateInput;
-    @javafx.fxml.FXML
-    private Label activeOutputUser;
     @javafx.fxml.FXML
     private Label surnameOutput;
     @javafx.fxml.FXML
@@ -61,35 +64,39 @@ public class ADMINUserManagement {
     private Button disableBTN;
     @javafx.fxml.FXML
     private Label dateInputError;
+    @javafx.fxml.FXML
+    private Label loadingLabel;
+    @javafx.fxml.FXML
+    private StackPane loadingStack;
+
+
 
 
     public void initialize() {
         dateInputError.setVisible(false);
-
         userDetailsPane.setVisible(false);
         noUserSelectedLabel.setVisible(true);
         disableDateInput.setVisible(false);
         disableBTN.setVisible(false);
-        List<User> userList = userServise.findAll();
-        ObservableList<User> updatableUsersList = FXCollections.observableArrayList(userList);
-        usersListView.setItems(updatableUsersList);
-        usersListView.setCellFactory(_ -> new ListCell<User>() {
-            @Override
-            protected void updateItem(User user, boolean empty) {
-                super.updateItem(user, empty);
-                if (empty || user == null) {
-                    setText(null);
-                    setGraphic(null);
-                } else {
-                    Label nameLabel = new Label(user.getName());
-                    Label surnameLabel = new Label(user.getSurname());
+        loadingLabel.setVisible(true);
+        LoadingIndicator loadingAnimation = new LoadingIndicator(10, Color.PURPLE, 2, 1);
+        loadingAnimation.start();
+        loadingStack.getChildren().add(loadingAnimation.loadingArc);
+        loadingStack.setVisible(true);
 
-                    // Style: Add spacing and align labels properly
-                    HBox hBox = new HBox(20, nameLabel, surnameLabel); // 20px spacing
-                    setGraphic(hBox);
-                }
-            }
+
+
+        CompletableFuture<Void> getUsers = CompletableFuture.runAsync(() -> {
+            List<User> userList = userServise.findAll();
+            System.out.println("Task finished in background thread!");
+            ObservableList<User> updatableUsersList = FXCollections.observableArrayList(userList);
+            usersListView.setItems(updatableUsersList);
+            usersListView.setCellFactory(_ -> new UserListViewCellDesign());
+        }).thenRun(()->{
+            loadingLabel.setVisible(false);
+            loadingStack.setVisible(false);
         });
+
     }
 
 
@@ -181,6 +188,7 @@ public class ADMINUserManagement {
         }
     }
 
+    @javafx.fxml.FXML
     public void onEnableBTNClick(ActionEvent actionEvent) {
         boolean confirm = ConfirmationDialog.confirm("Confirmation", "You are going to disable user" + selectedUser.getName(), "Yes");
         if (confirm) {

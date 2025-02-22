@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DataSource {
+
     private Connection cnx;
     private static DataSource instance;
 
@@ -17,6 +18,7 @@ public class DataSource {
         try {
             cnx = DriverManager.getConnection(url, username, password);
             System.out.println("Connected to DB !");
+            KeepAlive.startKeepAlive(cnx);
         } catch (SQLException ex) {
             System.out.println(ex.getMessage());
         }

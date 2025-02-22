@@ -1,14 +1,18 @@
 package controllers.auth;
 
 
+import controllers.BaseWindow;
 import entities.UserSession;
 import javafx.event.ActionEvent;
 
 import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import service.AuthService;
 import utils.UI.SceneSwitch;
+import utils.UserDevice;
 
 import java.io.IOException;
 
@@ -38,23 +42,26 @@ public class Login {
         try {
             System.out.println(rememberMeInput.isSelected());
             auth.authenticate(email_field.getText(), password_field.getText(),rememberMeInput.isSelected());
-            SceneSwitch.openWindow("/Base_Window.fxml", "Dashboard");
+            Stage stage = SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", BaseWindow.width,BaseWindow.height);
             SceneSwitch.closeWindow(loginAnchorPane.getParent().getScene().getWindow());
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Login");
-            alert.setHeaderText("Welcome"+ UserSession.getInstance().getUser().getName());
-            alert.show();
+            stage.setOnCloseRequest(event->{
+                auth.logOff();
+                stage.close();
+            });
+            stage.show();
         }catch (RuntimeException e){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeaderText(e.getMessage());
             alert.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 
     @javafx.fxml.FXML
     public void RouteSignUp(ActionEvent actionEvent) {
         try{
-            SignUp pass =  SceneSwitch.switchScene((AnchorPane) loginAnchorPane.getParent(), "/interfaces/auth/SignUp.fxml");
+            SignUp pass =  SceneSwitch.switchScene( (Pane) loginAnchorPane.getParent(), "/interfaces/auth/SignUp.fxml");
             pass.setValid(true);
         }catch (IOException e){
             e.getMessage();

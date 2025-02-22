@@ -1,11 +1,12 @@
 package org.example;
 
+import controllers.BaseWindow;
+import controllers.auth.Parent_Login_SignUp;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import service.AuthService;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
 
@@ -17,29 +18,25 @@ public class MainFX extends Application {
 
 
     @Override
-    public void start(Stage primaryStage) {
-
-        try{
-            FXMLLoader loader ;
+    public void start(Stage stage) throws IOException {
             if (AuthService.getInstance().autoAuthenticate()!=null){
-                loader = new FXMLLoader(getClass().getResource("/Base_Window.fxml"));
-                primaryStage.setTitle("Workaway");
-            }else{
-                loader = new FXMLLoader(getClass().getResource("/interfaces/auth/Parent_Login_SignUp.fxml"));
-                primaryStage.setTitle("Login");
+                stage = SceneSwitch.setWindow("/interfaces/Base_Window.fxml","Dashboard", BaseWindow.width,BaseWindow.height);
+                Stage finalStage = stage;
+                stage.setOnCloseRequest(event ->{
+                        event.consume(); // Prevents the default closing
+                        AuthService.getInstance().logOff();
+                        finalStage.close();
+                });
+                stage.show();
             }
-            Parent root = loader.load();
-            Scene scene = new Scene(root);
-            primaryStage.setScene(scene);
-            primaryStage.setOnCloseRequest(event -> {
-                event.consume(); // Prevent default close action
-                AuthService.getInstance().logOff();
-                primaryStage.close();
-            });
-            primaryStage.show();
-        }catch (IOException e){
-            System.out.println(e.getMessage());
-        }
+            else {
+                System.out.println(Parent_Login_SignUp.width + " " +Parent_Login_SignUp.height);
+                stage =SceneSwitch.setWindow("/interfaces/auth/Parent_Login_SignUp.fxml",null, Parent_Login_SignUp.width,Parent_Login_SignUp.height);
+                System.out.println(stage==null);
+                stage.initStyle(StageStyle.UNDECORATED);
+                stage.show();
+
+            }
     }
 
 }
