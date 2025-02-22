@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="useroffre" prefHeight="700.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.offreManagement.user.UtilisateurOffresController">
+
+    <!-- Main Content Wrapper -->
+    <VBox alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="646.0" prefWidth="900.0" spacing="15"
+          style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
+
+        <!-- Title -->
+        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+               text="Liste des Offres" />
+
+        <!-- Offers List -->
+        <ScrollPane fitToWidth="true" style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
+            <VBox fx:id="offreContainer" prefWidth="850.0" spacing="10"
+                  style="-fx-background-color: white; -fx-padding: 10px; -fx-border-radius: 10px;" />
+        </ScrollPane>
+    </VBox>
+
+</AnchorPane>

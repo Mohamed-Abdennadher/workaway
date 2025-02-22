@@ -1,0 +1,16 @@
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<VBox spacing="10" alignment="CENTER" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.visaManagement.admin.decisionVisa">
+
+    <Label text="Prendre une décision" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10">
+        <Button fx:id="approveButton" text="APPROVED" onAction="#approuverVisa"/>
+        <Button fx:id="rejectButton" text="REJECTED" onAction="#rejeterVisa"/>
+    </HBox>
+
+</VBox>

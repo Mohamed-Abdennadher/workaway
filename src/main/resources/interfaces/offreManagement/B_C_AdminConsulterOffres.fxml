@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="offfre" prefHeight="700.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.offreManagement.admin.AdminConsulterOffresController">
+
+    <!-- Main Content Wrapper -->
+    <VBox alignment="CENTER" layoutX="50.0" layoutY="50.0" prefHeight="600.0" prefWidth="800.0" spacing="10"
+          style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef); -fx-border-radius: 10px; -fx-padding: 20px;">
+
+        <!-- Title -->
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+               text="Offres de l'Entreprise (ADMIN)" />
+
+        <!-- Offers List -->
+        <VBox fx:id="offreContainer" spacing="10" />
+
+        <!-- Back Button -->
+        <Button onAction="#handleRetour" styleClass="button-retour" text="Retour" />
+    </VBox>
+
+</AnchorPane>

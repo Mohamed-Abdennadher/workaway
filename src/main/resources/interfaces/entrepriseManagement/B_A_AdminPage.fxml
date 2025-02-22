@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="adminePage" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.admin.AdminPageController">
+
+   <!-- Admin Page Content -->
+   <VBox fx:id="adminPage" alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="646.0" prefWidth="900.0" spacing="15" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
+
+      <!-- Title -->
+      <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Liste des Entreprises et Offres ADMIN" />
+
+      <!-- Main Content -->
+      <HBox alignment="CENTER" spacing="30">
+
+         <!-- Left Side: Entreprises -->
+         <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;">
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #7749b0;" text="Entreprises" />
+            <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-border-color: #7749b0; -fx-border-radius: 10px;">
+               <VBox fx:id="entrepriseContainer" spacing="10" />
+            </ScrollPane>
+         </VBox>
+
+         <!-- Right Side: Offres -->
+         <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;">
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Offres" />
+            <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
+               <VBox fx:id="offreContainer" spacing="10" />
+            </ScrollPane>
+         </VBox>
+
+      </HBox>
+
+   </VBox>
+
+</AnchorPane>
