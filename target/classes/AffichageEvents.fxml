@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="AfficheEventPage" prefHeight="646.0" prefWidth="900.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AffichageEvents">
+   <children>
+
+      <!-- Liste des événements -->
+      <Text layoutX="140.0" layoutY="60.0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: #5c24a1;" text="📅 L'ÉVÉNEMENT" />
+      <ListView fx:id="ListEvent_Names" layoutX="100.0" layoutY="100.0" onMouseClicked="#handleEventSelection" prefHeight="480.0" prefWidth="250.0" style="-fx-border-color: #5c24a1; -fx-background-color: white; -fx-border-radius: 10px; -fx-padding: 8px;" />
+
+      <!-- Détails de l'événement -->
+      <Text layoutX="454.0" layoutY="60.0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: #5c24a1;" text="📜 Détails de l'événement" />
+
+      <Text layoutX="424.0" layoutY="120.0" text="📝 Titre de l'événement :" />
+      <Label fx:id="labelNomEvent" layoutX="604.0" layoutY="110.0" prefHeight="18.0" prefWidth="234.0" style="-fx-font-size: 14px; -fx-text-fill: #5c24a1; -fx-font-weight: bold;" text="Titre" />
+
+      <Text layoutX="424.0" layoutY="160.0" text="📂 Type de l'événement :" />
+      <Label fx:id="labelType" layoutX="604.0" layoutY="150.0" prefHeight="18.0" prefWidth="234.0" style="-fx-font-size: 14px; -fx-text-fill: #7749b0;" text="Type" />
+
+      <Text layoutX="424.0" layoutY="200.0" text="📌 Description :" />
+      <Label fx:id="labelDescription" layoutX="604.0" layoutY="190.0" prefHeight="82.0" prefWidth="234.0" style="-fx-wrap-text: true; -fx-text-fill: #5c24a1;" text="Description" />
+
+      <Text layoutX="424.0" layoutY="300.0" text="📅 Date de Début :" />
+      <Label fx:id="labelDateDebut" layoutX="604.0" layoutY="290.0" prefHeight="18.0" prefWidth="234.0" text="Date Début" />
+
+      <Text layoutX="424.0" layoutY="340.0" text="📅 Date Fin :" />
+      <Label fx:id="labelDateFin" layoutX="604.0" layoutY="330.0" prefHeight="18.0" prefWidth="234.0" text="Date Fin" />
+
+      <Text layoutX="424.0" layoutY="380.0" text="👥 Max Participants :" />
+      <Label fx:id="maxparticipantslabel" layoutX="604.0" layoutY="370.0" prefHeight="18.0" prefWidth="66.0" text="Max" />
+
+      <Text layoutX="424.0" layoutY="420.0" text="🎯 Compétences requises :" />
+      <ListView fx:id="skillsListView" layoutX="604.0" layoutY="410.0" prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: #7749b0; -fx-border-radius: 10px;" />
+
+      <!-- Boutons stylisés -->
+      <Button fx:id="ModifierButton" layoutX="514.0" layoutY="593.0" onAction="#ModifierAction" prefWidth="120" styleClass="button-modifier" text="✏ Modifier" />
+
+      <Button fx:id="SupprimerButton" layoutX="718.0" layoutY="593.0" onAction="#SupprimerAction" prefWidth="120" styleClass="button-modifier" text="🗑 Supprimer" />
+
+
+      <!-- Séparation Visuelle -->
+      <Line endX="0.0" endY="580.0" layoutX="404.0" layoutY="50.0" stroke="grey" />
+      <Button fx:id="AjouterButton1" layoutX="135.0" layoutY="592.0" onAction="#Ajouter" prefHeight="26.0" prefWidth="200.0" styleClass="button-modifier" text="➕ Ajouter Événement" />
+   </children>
+</AnchorPane>

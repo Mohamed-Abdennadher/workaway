@@ -75,7 +75,6 @@ public class BaseWindow {
         SceneSwitch.switchScene(mainRouter, "/interfaces/entrepriseManagement/A_MainPage.fxml");
     }
 
-
     @FXML
     public void onProfileContClick(Event event) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/Profile_Details.fxml");

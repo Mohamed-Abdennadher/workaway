@@ -157,4 +157,6 @@ public class AffichageFormations   {
             showAlert("Erreur", "Impossible de changer de page.");
         }
     }
+
+
 }
