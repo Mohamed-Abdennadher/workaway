@@ -24,7 +24,7 @@ public class MainFX extends Application {
                 Stage finalStage = stage;
                 stage.setOnCloseRequest(event ->{
                         event.consume(); // Prevents the default closing
-                        AuthService.getInstance().logOff();
+                        AuthService.getInstance().quitApp();
                         finalStage.close();
                 });
                 stage.show();

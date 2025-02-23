@@ -16,7 +16,7 @@
    <children>
       <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="724.0" prefWidth="935.0">
          <children>
-            <AnchorPane prefHeight="724.0" prefWidth="491.0" style="-fx-background-color: white;">
+            <AnchorPane prefHeight="724.0" prefWidth="491.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #fcf8ff);">
                <children>
                   <ListView fx:id="usersListView" editable="true" focusTraversable="false" layoutX="26.0" layoutY="66.0" onMousePressed="#onUserInListClick" prefHeight="633.0" prefWidth="436.0" scaleShape="false" style="-fx-border-color: white;" />
                   <Label layoutX="23.0" layoutY="23.0" prefHeight="29.0" prefWidth="89.0" text="Users :">
@@ -40,7 +40,7 @@
             </AnchorPane>
             <StackPane>
                <children>
-                  <Pane fx:id="userDetailsPane" prefHeight="724.0" prefWidth="445.0">
+                  <Pane fx:id="userDetailsPane" prefHeight="724.0" prefWidth="445.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #fcf8ff);">
                      <children>
                         <Label layoutX="69.0" layoutY="160.0" prefHeight="29.0" prefWidth="99.0" text="name :" textFill="#865fc8">
                            <font>

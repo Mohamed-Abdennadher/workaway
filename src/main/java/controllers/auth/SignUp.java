@@ -1,4 +1,5 @@
 package controllers.auth;
+import controllers.BaseWindow;
 import entities.User;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
@@ -14,8 +15,8 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import service.AuthService;
 import utils.FormValidation;
+import utils.UI.NodeAnimation;
 import utils.UI.SceneSwitch;
-import utils.UserDevice;
 
 import java.io.IOException;
 
@@ -119,7 +120,12 @@ public class SignUp {
         System.out.println(valid);
     }
 
-    @Deprecated
+
+    public void initialize(){
+        NodeAnimation.FadeInEffect(SignUpAnchorPane);
+        NodeAnimation.FadeInEffect(signUpPane2);
+    }
+
     public void onRegisterClick(ActionEvent actionEvent) {
         valid =validatePhoneNumber(null) && validateAge(null) && validateName(null) && validateSurname(null) && validateEmail(null)&& validatePassword(null)&&validateConfirmPassword(null);
 
@@ -138,11 +144,11 @@ public class SignUp {
                 Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                 alert.setHeaderText("Register Successful");
                 alert.show();
-                Stage stage =SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", UserDevice.screenWidth*0.6,UserDevice.screenHeight*0.8);
+                Stage stage =SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", BaseWindow.width,BaseWindow.height);
                 SceneSwitch.closeWindow(signUpPane2.getScene().getWindow());
                 stage.setOnCloseRequest(event->{
                     event.consume();
-                    authService.logOff();
+                    authService.quitApp();
                     stage.close();
                 });
 
@@ -277,11 +283,13 @@ public class SignUp {
 
     @javafx.fxml.FXML
     public void routeToLogin(ActionEvent actionEvent)throws IOException {
+        NodeAnimation.FadeOutEffect(SignUpAnchorPane);
         SceneSwitch.switchScene( (Pane) SignUpAnchorPane.getParent(), "/interfaces/auth/Login.fxml");
     }
 
     public void onContinueRegistelClick(MouseEvent mouseEvent) throws IOException {
         SignUp signup2 = SceneSwitch.switchScene((Pane) SignUpAnchorPane.getParent(),"/interfaces/auth/SignUp2.fxml");
+
         signup2.setEmailInput(emailInput);
         signup2.setPasswordInput(passwordInput);
         signup2.setConfirmPasswordInput(confirmPasswordInput);
@@ -291,6 +299,8 @@ public class SignUp {
     }
 
     public void onBackToRegister1Click(MouseEvent mouseEvent) throws IOException {
+        NodeAnimation.FadeOutEffect(signUpPane2);
         SignUp  signUp= SceneSwitch.switchScene((Pane) signUpPane2.getParent(),"/interfaces/auth/SignUp.fxml");
+
     }
 }

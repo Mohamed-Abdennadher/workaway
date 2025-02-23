@@ -18,6 +18,7 @@ import service.UserServise;
 import utils.FormValidation;
 import utils.UI.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
@@ -177,7 +178,7 @@ public class ADMINUserManagement {
     @javafx.fxml.FXML
     public void onDisableBTNClick(ActionEvent actionEvent) {
         FormValidation.isRequired(disableDateInput.getEditor().getText());
-        boolean valid = !disableDateInput.getEditor().getText().isEmpty() && disableInput.isSelected();
+        boolean valid = !disableDateInput.getEditor().getText().isEmpty() && disableInput.isSelected() && disableDateInput.getValue().atStartOfDay().isAfter(LocalDateTime.now());
         System.out.println(valid);
         if (valid) {
             boolean confirm = ConfirmationDialog.confirm("Confirmation", "You are going to disable user" + selectedUser.getName(), "Yes");

@@ -10,10 +10,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseDragEvent;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -176,9 +173,9 @@ public class ProfileDetails {
         if (confirm){
             try{
                 UserServise.getInstance().delete(user);
-                SceneSwitch.setWindow("/interfaces/auth/Login.fxml","Login", UserDevice.screenWidth*0.6,UserDevice.screenHeight*0.8);
+                Stage stage =SceneSwitch.setWindow("/interfaces/auth/Login.fxml","Login", UserDevice.screenWidth*0.6,UserDevice.screenHeight*0.8);
                 SceneSwitch.closeWindow(removeAccountBTN.getScene().getWindow());
-
+                stage.show();
             }catch (Exception e) {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
                 alert.setHeaderText(e.getMessage());
@@ -206,7 +203,7 @@ public class ProfileDetails {
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                     alert.setHeaderText("update Successful");
                     alert.show();
-                    SceneSwitch.switchScene((Pane)((VBox)profilePane.getParent().getParent()).getChildren().getFirst(),"/interfaces/MiniProfileContainer.fxml");
+                    SceneSwitch.switchScene((Pane)((HBox)((BorderPane)profilePane.getParent().getParent()).getTop()).getChildren().get(2),"/interfaces/MiniProfileContainer.fxml");
 
                 }catch (Exception e) {
 

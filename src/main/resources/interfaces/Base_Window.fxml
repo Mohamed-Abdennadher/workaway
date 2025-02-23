@@ -3,46 +3,78 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BaseWindow">
    <center>
       <AnchorPane prefHeight="729.0" prefWidth="980.0" style="-fx-background-color: white;">
          <children>
-            <VBox>
-               <children>
-                  <HBox fx:id="upperPane" alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
-                     <padding>
-                        <Insets left="50.0" right="50.0" top="30.0" />
-                     </padding>
-                  </HBox>
-                  <AnchorPane fx:id="mainRouter" prefHeight="810.0" prefWidth="1093.0" style="-fx-background-color: white;" />
-               </children>
-            </VBox>
+            <AnchorPane fx:id="mainRouter" prefHeight="810.0" prefWidth="1115.0" style="-fx-background-color: white;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" />
          </children>
       </AnchorPane>
    </center>
    <left>
-      <AnchorPane prefHeight="904.0" prefWidth="243.0" style="-fx-background-color: #714ba9;" BorderPane.alignment="CENTER">
+      <AnchorPane prefHeight="810.0" prefWidth="247.0" style="-fx-background-color: #714ba9;" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="ButtonEvent_0" layoutX="56.0" layoutY="280.0" mnemonicParsing="false" onAction="#GoEvent_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Les Evenements" />
-            <Button fx:id="ButtonFormation_0" layoutX="58.0" layoutY="353.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
-            <Button fx:id="gestionEtrepriseBTN" layoutX="58.0" layoutY="421.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
-            <Button fx:id="userNavBTN" layoutX="56.0" layoutY="213.0" mnemonicParsing="false" onAction="#onUserNavBTNClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Utilisateurs" />
-            <Label layoutX="43.0" layoutY="14.0" prefHeight="53.0" prefWidth="177.0" text="Workaway Dash" textFill="WHITE">
-               <font>
-                  <Font name="Arial Bold Italic" size="22.0" />
-               </font>
-            </Label>
-            <Button fx:id="ButtonVisa" layoutX="60.0" layoutY="559.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
-            <Button fx:id="buttonCV" layoutX="58.0" layoutY="490.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
-            <Line endX="106.33334350585938" endY="-7.62939453125E-6" layoutX="159.0" layoutY="78.0" startX="-159.6666717529297" startY="-7.62939453125E-6" stroke="WHITE" strokeWidth="3.0" />
+            <Button fx:id="ButtonEvent_0" layoutX="47.0" layoutY="158.0" mnemonicParsing="false" onAction="#GoEvent_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Les Evenements" />
+            <Button fx:id="ButtonFormation_0" layoutX="49.0" layoutY="231.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
+            <Button fx:id="gestionEtrepriseBTN" layoutX="49.0" layoutY="299.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
+            <Button fx:id="userNavBTN" layoutX="47.0" layoutY="91.0" mnemonicParsing="false" onAction="#onUserNavBTNClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Utilisateurs" />
+            <Button fx:id="ButtonVisa" layoutX="51.0" layoutY="437.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
+            <Button fx:id="buttonCV" layoutX="49.0" layoutY="368.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
+            <HBox fx:id="logOutBTN" layoutX="47.0" layoutY="529.0" onMouseReleased="#onLogOutBTNClick" prefHeight="24.0" prefWidth="87.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0">
+                     <image>
+                        <Image url="@../assets/icons/logout.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets right="10.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label prefHeight="24.0" prefWidth="63.0" text="Log Out" textFill="WHITE">
+                     <font>
+                        <Font name="Arial" size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
          </children>
       </AnchorPane>
    </left>
+   <top>
+      <HBox fx:id="upperPane" alignment="CENTER_LEFT" prefHeight="71.0" prefWidth="1361.0" style="-fx-background-color: #ffffff;" BorderPane.alignment="CENTER_LEFT">
+         <children>
+            <Pane layoutX="-500.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="61.0" prefWidth="247.0">
+               <children>
+                  <ImageView layoutX="40.0" layoutY="15.0">
+                     <image>
+                        <Image url="@../assets/images/logo.png" />
+                     </image>
+                  </ImageView>
+               </children></Pane>
+            <Pane prefHeight="61.0" prefWidth="880.0" />
+            <Pane fx:id="MiniProfileCont" prefHeight="59.0" prefWidth="234.0">
+               <HBox.margin>
+                  <Insets bottom="10.0" right="30.0" top="10.0" />
+               </HBox.margin>
+            </Pane>
+         </children>
+         <effect>
+            <DropShadow blurType="GAUSSIAN" height="23.74" radius="11.76" spread="0.41" width="25.3">
+               <color>
+                  <Color red="0.3499999940395355" green="0.3499999940395355" blue="0.3499999940395355" opacity="0.41878172755241394" />
+               </color>
+            </DropShadow>
+         </effect>
+      </HBox>
+   </top>
 </BorderPane>

@@ -1,20 +1,18 @@
 package controllers;
 
+import controllers.auth.Parent_Login_SignUp;
 import entities.User;
 import entities.UserSession;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
-import utils.UI.ImageConverter;
+import javafx.stage.StageStyle;
+import service.AuthService;
 import utils.UI.SceneSwitch;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -46,9 +44,13 @@ public class BaseWindow {
     private Button gestionEtrepriseBTN;
     @FXML
     private HBox upperPane;
+    @FXML
+    private Pane MiniProfileCont;
+    @FXML
+    private HBox logOutBTN;
 
     public void initialize() throws IOException {
-        SceneSwitch.switchScene(upperPane,"/interfaces/MiniProfileContainer.fxml");
+        SceneSwitch.switchScene(MiniProfileCont,"/interfaces/MiniProfileContainer.fxml");
         SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
 
     }
@@ -97,5 +99,15 @@ public class BaseWindow {
     @FXML
     public void Go_cv(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
+    }
+
+    @FXML
+    public void onLogOutBTNClick(Event event) throws IOException {
+        AuthService.getInstance().logOff();
+        Stage stage =SceneSwitch.setWindow("/interfaces/auth/Parent_Login_SignUp.fxml","Login", Parent_Login_SignUp.width,Parent_Login_SignUp.height);
+
+        SceneSwitch.closeWindow(mainRouter.getScene().getWindow());
+        stage.initStyle(StageStyle.UNDECORATED);
+        stage.show();
     }
 }

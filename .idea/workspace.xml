@@ -5,25 +5,20 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/compressed.jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/MiniProfileCont.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/login_bg.jpg(compressed).jpg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/login_signup_bg.png(compressed).png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/interfaces/MiniProfileContainer.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/icons/logout.png" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/MiniProfileCont.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/MiniProfileCont.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/auth/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/Login.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/auth/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/SignUp.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/userManagement/admin/ADMINUserManagement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/admin/ADMINUserManagement.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/ProfileDetails.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/ProfileDetails.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/ImageConverter.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UI/ImageConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UI/ImageConverter.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UI/NodeAnimation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UI/NodeAnimation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/AuthService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/Base_Window.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Parent_Login_SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Parent_Login_SignUp.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/ADMIN_User_Management.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/ADMIN_User_Management.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/Profile_Details.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/Profile_Details.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/utils/ImageConverter.class" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -121,7 +116,8 @@
       <workItem from="1739954442822" duration="1299000" />
       <workItem from="1739955848604" duration="3287000" />
       <workItem from="1740151000379" duration="31306000" />
-      <workItem from="1740312241189" duration="15682000" />
+      <workItem from="1740312241189" duration="16441000" />
+      <workItem from="1740344110917" duration="6873000" />
     </task>
     <servers />
   </component>

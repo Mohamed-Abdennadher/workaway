@@ -73,7 +73,7 @@ public class AuthService {
     }
 
 
-    public boolean logOff() throws RuntimeException {
+    public boolean quitApp() throws RuntimeException {
         if (userSession.getMac_address() != null) {
             if (!userSession.isRemember_me()) {
                 return userSessionManager.delete(userSession);
@@ -82,6 +82,10 @@ public class AuthService {
             }
         }
         return false;
+    }
+
+    public boolean logOff(){
+        return userSessionManager.delete(userSession);
     }
 
 }
