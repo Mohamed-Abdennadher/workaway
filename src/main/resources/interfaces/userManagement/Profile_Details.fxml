@@ -79,7 +79,7 @@
          <font>
             <Font name="Arial" size="14.0" />
          </font></Button>
-      <StackPane layoutX="453.0" layoutY="74.0">
+      <StackPane fx:id="imagePane" layoutX="453.0" layoutY="74.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="70.0">
          <children>
             <ImageView fx:id="imageInput" fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
                <image>

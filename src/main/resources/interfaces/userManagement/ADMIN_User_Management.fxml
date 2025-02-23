@@ -5,12 +5,12 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
-
 
 <AnchorPane fx:id="ADMINUserManagementPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.userManagement.admin.ADMINUserManagement">
    <children>
@@ -72,12 +72,12 @@
                               <Font name="Arial" size="15.0" />
                            </font>
                         </Label>
-                        <Label fx:id="nameOutput" layoutX="255.0" layoutY="151.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
-                        <Label fx:id="surnameOutput" layoutX="255.0" layoutY="197.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
-                        <Label fx:id="ageOutput" layoutX="255.0" layoutY="244.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
-                        <Label fx:id="phoneOutput" layoutX="255.0" layoutY="297.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
-                        <Label fx:id="bioOutput" layoutX="255.0" layoutY="349.0" prefHeight="125.0" prefWidth="176.0" text="Label" />
-                        <Label fx:id="emailOutput" layoutX="255.0" layoutY="486.0" prefHeight="23.0" prefWidth="176.0" text="Label" />
+                        <Label fx:id="nameOutput" layoutX="253.0" layoutY="166.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
+                        <Label fx:id="surnameOutput" layoutX="253.0" layoutY="212.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
+                        <Label fx:id="ageOutput" layoutX="253.0" layoutY="259.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
+                        <Label fx:id="phoneOutput" layoutX="253.0" layoutY="312.0" prefHeight="23.0" prefWidth="149.0" text="Label" />
+                        <Label fx:id="bioOutput" layoutX="253.0" layoutY="364.0" prefHeight="125.0" prefWidth="176.0" text="Label" />
+                        <Label fx:id="emailOutput" layoutX="253.0" layoutY="501.0" prefHeight="23.0" prefWidth="176.0" text="Label" />
                         <Pane fx:id="userDisabledPane" layoutX="143.0" layoutY="548.0" prefHeight="176.0" prefWidth="198.0">
                            <children>
                               <Label layoutX="9.0" prefHeight="29.0" prefWidth="149.0" text="This User Is disabled until :" textFill="#e91414" />
@@ -97,7 +97,7 @@
                            <children>
                               <DatePicker fx:id="disableDateInput" layoutX="213.0" prefHeight="29.0" prefWidth="149.0" style="-fx-background-color: #865fc8;" />
                               <RadioButton fx:id="disableInput" layoutX="107.0" layoutY="6.0" mnemonicParsing="false" onAction="#onDisableInputClick" textFill="#865fc8" />
-                              <Label fx:id="disabledText" layoutX="27.0" prefHeight="29.0" prefWidth="54.0" text="Disable :" textFill="#865fc8">
+                              <Label fx:id="disabledText" layoutX="27.0" prefHeight="29.0" prefWidth="81.0" text="Disable :" textFill="#865fc8">
                                  <font>
                                     <Font name="Arial" size="15.0" />
                                  </font>
@@ -110,6 +110,11 @@
                               <Label fx:id="dateInputError" layoutX="123.0" layoutY="39.0" prefHeight="17.0" prefWidth="149.0" text="Label" textFill="#ff3434" />
                            </children>
                         </Pane>
+                        <StackPane fx:id="imageStack" layoutX="153.0" layoutY="52.0" prefHeight="100.0" prefWidth="100.0">
+                           <children>
+                              <ImageView fx:id="imageOutput" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" />
+                           </children>
+                        </StackPane>
                      </children>
                   </Pane>
                   <Label fx:id="noUserSelectedLabel" prefHeight="75.0" prefWidth="245.0" text="Select a user to see full details...">

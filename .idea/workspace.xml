@@ -5,42 +5,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/KeepAlive.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UI/ImageConverter.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UI/LoadingIndicator.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UI/NodeAnimation.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/utils/UI/UserListViewCellDesign.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/icons/camera.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/icons/down_arrow.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/login_signup_bg.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/logo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/css/ListView.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/SignUp2.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/compressed.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/MiniProfileCont.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/login_bg.jpg(compressed).jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/images/login_signup_bg.png(compressed).png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/interfaces/MiniProfileContainer.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/auth/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/Login.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/auth/Parent_Login_SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/Parent_Login_SignUp.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/auth/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/SignUp.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/userManagement/admin/ADMINUserManagement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/admin/ADMINUserManagement.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/ProfileDetails.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/ProfileDetails.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserServise.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserServise.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/DataSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/DataSource.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UI/SceneSwitch.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UI/SceneSwitch.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UserDevice.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UserDevice.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/Base_Window.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Login.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Login.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Parent_Login_SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Parent_Login_SignUp.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/auth/SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/SignUp.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/ImageConverter.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UI/ImageConverter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UI/ImageConverter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UI/NodeAnimation.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UI/NodeAnimation.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/Base_Window.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/ADMIN_User_Management.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/ADMIN_User_Management.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/Profile_Details.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/Profile_Details.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/org/example/MainFX.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/MainFX.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/service/AuthService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/service/AuthService.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/service/UserServise.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/service/UserServise.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/utils/DataSource.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/utils/DataSource.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/utils/UI/SceneSwitch.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/utils/UI/SceneSwitch.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/utils/UserDevice.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/utils/UserDevice.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/utils/ImageConverter.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
     </list>
@@ -53,8 +34,8 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Enum" />
-        <option value="FxmlFile" />
         <option value="CSS File" />
+        <option value="FxmlFile" />
         <option value="Class" />
       </list>
     </option>
@@ -77,29 +58,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_ADD_EXTERNAL_FILES": "true",
-    "Application.MainFX.executor": "Run",
-    "Maven.Workaway_Project [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor": "Run",
-    "Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "mohha2",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/Hamza/Desktop/Entreprise2 - Copie",
-    "list.type.of.created.stylesheet": "CSS",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "reference.settings.project.maven.runner",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_ADD_EXTERNAL_FILES&quot;: &quot;true&quot;,
+    &quot;Application.MainFX.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.Workaway_Project [org.apache.maven.plugins:maven-clean-plugin:3.2.0:clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.Workaway_Project [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;mohha2&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Hamza/Desktop/Entreprise2 - Copie&quot;,
+    &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.runner&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Mohamed\Desktop\test\workaway\src\main\resources\interfaces" />
@@ -139,7 +120,8 @@
       <workItem from="1739922737794" duration="3437000" />
       <workItem from="1739954442822" duration="1299000" />
       <workItem from="1739955848604" duration="3287000" />
-      <workItem from="1740151000379" duration="29625000" />
+      <workItem from="1740151000379" duration="31306000" />
+      <workItem from="1740312241189" duration="15682000" />
     </task>
     <servers />
   </component>

@@ -7,11 +7,14 @@ import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
+import utils.UI.ImageConverter;
 import utils.UI.SceneSwitch;
 import javafx.fxml.FXML;
 import javafx.scene.Parent;
@@ -26,12 +29,13 @@ public class BaseWindow {
     public static double width = UserDevice.screenWidth*0.75;
     public static double height = UserDevice.screenHeight*0.8;
 
+    private User user = UserSession.getInstance().getUser();
     @javafx.fxml.FXML
     public Button buttonCV;
     @javafx.fxml.FXML
     public Button ButtonVisa;
     @javafx.fxml.FXML
-    private AnchorPane mainRouter;
+    public AnchorPane mainRouter;
     @javafx.fxml.FXML
     private Button ButtonEvent_0;
     @javafx.fxml.FXML
@@ -41,21 +45,14 @@ public class BaseWindow {
     @javafx.fxml.FXML
     private Button gestionEtrepriseBTN;
     @FXML
-    private Label profileName;
-    @FXML
-    private Label profileSurname;
-    @FXML
-    private HBox profileCont;
-    @FXML
-    private ImageView profilePicCont;
+    private HBox upperPane;
 
-    public void initialize(){
+    public void initialize() throws IOException {
+        SceneSwitch.switchScene(upperPane,"/interfaces/MiniProfileContainer.fxml");
         SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
-        profileName.setText(UserSession.getInstance().getUser().getName());
-        profileSurname.setText(UserSession.getInstance().getUser().getSurname());
-        Circle clip = new Circle(25, 25, 25); // CenterX, CenterY, Radius
-        profilePicCont.setClip(clip);
+
     }
+
 
 
     @javafx.fxml.FXML
@@ -91,15 +88,13 @@ public class BaseWindow {
         }
     }
 
-    @FXML
-    public void onProfileContClick(Event event) throws IOException {
-        SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/Profile_Details.fxml");
-    }
+
     @FXML
     public void Go_visa(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/ajouterVisa.fxml");
     }
 
+    @FXML
     public void Go_cv(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
     }

@@ -1,5 +1,6 @@
 controllers\offreManagement\admin\AdminOffreDetailsController.class
 controllers\entrepriseManagement\admin\AdminPageController.class
+controllers\MiniProfileCont.class
 service\AuthService.class
 controllers\eventManagement\user\AffichageEvents.class
 org\example\MainFX.class
@@ -73,7 +74,6 @@ controllers\offreManagement\user\UtilisateurOffresController.class
 controllers\visaManagement\user\modifierVisa.class
 entities\User.class
 utils\FormValidation.class
-utils\ImageConverter.class
 controllers\offreManagement\representative\RepresentantOffreDetailsController.class
 service\UserServise.class
 controllers\formationManagement\admin\ModifierFormation.class

@@ -6,16 +6,17 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import service.UserServise;
 import utils.FormValidation;
-import utils.UI.ConfirmationDialog;
-import utils.UI.LoadingIndicator;
-import utils.UI.UserListViewCellDesign;
+import utils.UI.*;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -68,11 +69,14 @@ public class ADMINUserManagement {
     private Label loadingLabel;
     @javafx.fxml.FXML
     private StackPane loadingStack;
-
-
+    @javafx.fxml.FXML
+    private ImageView imageOutput;
+    @javafx.fxml.FXML
+    private StackPane imageStack;
 
 
     public void initialize() {
+
         dateInputError.setVisible(false);
         userDetailsPane.setVisible(false);
         noUserSelectedLabel.setVisible(true);
@@ -122,7 +126,7 @@ public class ADMINUserManagement {
 
         Platform.runLater(()->{
             if (selectedUser != null) {
-                showUserDetails(selectedUser);
+                 showUserDetails(selectedUser);
             }
             else {
                 noUserSelectedLabel.setVisible(true);
@@ -133,10 +137,21 @@ public class ADMINUserManagement {
 
 
     public void showUserDetails(User selectedUser) {
-        System.out.println(selectedUser);
-        noUserSelectedLabel.setVisible(false);
         userDetailsPane.setVisible(true);
 
+        NodeAnimation.FadeInEffect(userDetailsPane);
+        System.out.println(selectedUser);
+        noUserSelectedLabel.setVisible(false);
+        if (selectedUser.getProfilePhoto() != null) {
+            imageOutput.setImage(ImageConverter.convertToImage(selectedUser.getProfilePhoto()));
+            imageOutput.setFitWidth(100);
+            imageOutput.setFitHeight(100);
+            imageOutput.setPreserveRatio(true);
+        }else {
+            imageOutput.setImage(new Image("/assets/images/profilePic.png"));
+        }
+        Circle clip = new Circle(50, 50, 50); // CenterX, CenterY, Radius
+        imageStack.setClip(clip);
         nameOutput.setText(selectedUser.getName());
         surnameOutput.setText(selectedUser.getSurname());
         ageOutput.setText(String.valueOf(selectedUser.getAge()));

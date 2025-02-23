@@ -1,5 +1,6 @@
 package controllers.userManagement.user;
 
+import controllers.BaseWindow;
 import entities.User;
 import entities.UserSession;
 import javafx.event.ActionEvent;
@@ -10,7 +11,9 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseDragEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -66,9 +69,12 @@ public class ProfileDetails {
     private StackPane cameraInput;
     @javafx.fxml.FXML
     private AnchorPane profilePane;
+    @javafx.fxml.FXML
+    private StackPane imagePane;
 
 
     public void initialize() {
+
         cameraInput.setOpacity(0);
         System.out.println(user);
         // This runs when the FXML file is loaded
@@ -80,12 +86,21 @@ public class ProfileDetails {
         emailInput.setText(user.getEmail());
         if (user.getProfilePhoto()!= null) {
             imageInput.setImage(ImageConverter.convertToImage(user.getProfilePhoto()));
-        }else{
+            imageInput.setFitWidth(70);
+            imageInput.setFitHeight(70);
+            imageInput.setPreserveRatio(true);
+        }else {
             imageInput.setImage(new Image("/assets/images/profilePic.png"));
         }
-//        Circle clip = new Circle(35, 35, 35); // CenterX, CenterY, Radius
-//        imageInput.setClip(clip);
-        NodeAnimation.FadeEffect(cameraInput);
+        Circle clip = new Circle(35, 35, 35); // CenterX, CenterY, Radius
+        imagePane.setClip(clip);
+        cameraInput.setOnMouseEntered(e->{
+            NodeAnimation.FadeInEffect(cameraInput);
+        });
+        cameraInput.setOnMouseExited(e->{
+            NodeAnimation.FadeOutEffect(cameraInput);
+        });
+
     }
 
 
@@ -191,12 +206,16 @@ public class ProfileDetails {
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                     alert.setHeaderText("update Successful");
                     alert.show();
+                    SceneSwitch.switchScene((Pane)((VBox)profilePane.getParent().getParent()).getChildren().getFirst(),"/interfaces/MiniProfileContainer.fxml");
+
                 }catch (Exception e) {
+
                     Alert alert = new Alert(Alert.AlertType.ERROR);
                     alert.setHeaderText(e.getMessage());
                     alert.show();
                 }
             }
+
         }
         else {
             Alert alert = new Alert(Alert.AlertType.ERROR);
