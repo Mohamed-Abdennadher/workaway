@@ -13,6 +13,7 @@ controllers\visaManagement\user\afficherVisa.class
 controllers\eventManagement\admin\ModifierEvent$2.class
 controllers\eventManagement\admin\AjouterEvent$1.class
 controllers\entrepriseManagement\admin\EditEntrepriseController.class
+controllers\eventManagement\user\Calendar.class
 controllers\offreManagement\user\OffreDetailsController.class
 entities\Entreprise.class
 controllers\eventManagement\admin\AjouterEvent.class

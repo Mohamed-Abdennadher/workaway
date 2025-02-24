@@ -22,6 +22,48 @@ public class Evenement {
 
     private int maxParticipants;
     private int currentParticipants;
+    private String idUser;
+
+
+    public Evenement(){}
+
+
+
+    public Evenement(int idEvent, String nomEvent, TypeEvenement type, String description, LocalDateTime dateDebut, LocalDateTime dateFin) {
+        this.idEvent = idEvent;
+        this.nomEvent = nomEvent;
+        this.type = type;
+        this.description = description;
+        this.skillsRequired = skillsRequired;
+        this.dateDebut = dateDebut;
+        this.dateFin = dateFin;
+        this.maxParticipants = maxParticipants;
+        this.currentParticipants = currentParticipants;
+        this.idUser = idUser; // 🔥 Assign creator ID
+
+
+    }
+
+    public Evenement(int idEvent, String nomEvent, TypeEvenement type, String description, LocalDateTime dateDebut, LocalDateTime dateFin, String idUser) {
+        this.idEvent = idEvent;
+        this.nomEvent = nomEvent;
+        this.type = type;
+        this.description = description;
+        this.skillsRequired = skillsRequired;
+        this.dateDebut = dateDebut;
+        this.dateFin = dateFin;
+        this.idUser = idUser;
+
+    }
+
+    public String getIdUser() {
+        return idUser;
+    }
+
+    public void setIdUser(String idUser) {
+        this.idUser = idUser;
+    }
+
 
     public int getIdEvent() {
         return idEvent;
