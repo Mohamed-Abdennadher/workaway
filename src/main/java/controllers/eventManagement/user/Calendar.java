@@ -4,8 +4,8 @@ import entities.Evenement;
 import entities.User;
 import entities.UserSession;
 import enums.Role;
+import javafx.concurrent.Task;
 import javafx.fxml.FXML;
-import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
@@ -16,7 +16,9 @@ import service.EventService;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class Calendar {
@@ -55,53 +57,73 @@ public class Calendar {
         calendarGrid.getColumnConstraints().clear();
         calendarGrid.getRowConstraints().clear();
 
-        LocalDate firstOfMonth = currentMonth.atDay(1);
-        int dayOfWeek = firstOfMonth.getDayOfWeek().getValue() % 7;
-        int daysInMonth = currentMonth.lengthOfMonth();
+        User currentUser = UserSession.getInstance().getUser();
 
-        // ✅ Ensure GridPane evenly distributes columns
-        for (int i = 0; i < 7; i++) {
-            ColumnConstraints col = new ColumnConstraints();
-            col.setPercentWidth(100.0 / 7); // Make each column take equal space
-            calendarGrid.getColumnConstraints().add(col);
-        }
+        // ✅ Fetch events in a background thread
+        Task<List<Evenement>> loadEventsTask = new Task<>() {
+            @Override
+            protected List<Evenement> call() {
+                if (currentUser.getRoles().contains(Role.ADMIN)) {
+                    return eventService.getAll();  // ✅ Admin sees all events
+                } else if (currentUser.getRoles().contains(Role.REPRESENTATIVE)) {
+                    return eventService.getEventsCreatedByUser(currentUser.getId());  // ✅ Rep sees only their events
+                } else {
+                    return eventService.getEventsForUser(currentUser.getId());  // ✅ Users see their joined events
+                }
+            }
+        };
 
-        for (int i = 0; i < 6; i++) { // Max 6 rows
-            RowConstraints row = new RowConstraints();
-            row.setPercentHeight(100.0 / 6); // Ensure rows are evenly spaced
-            calendarGrid.getRowConstraints().add(row);
-        }
-
-        int row = 0;
-        for (int day = 1; day <= daysInMonth; day++) {
-            LocalDate currentDate = currentMonth.atDay(day);
-            StackPane dayPane = new StackPane();
-            Text dayText = new Text(String.valueOf(day));
-
-            // ✅ Bigger font to make it readable
-            dayText.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
-
-            // 🎨 Correct background color based on events
-            boolean hasEvent = eventService.getAll().stream()
-                    .anyMatch(e -> e.getDateDebut().toLocalDate().equals(currentDate));
-
-            if (hasEvent) {
-                dayPane.setStyle("-fx-background-color: #D6A2E8; -fx-border-color: gray; -fx-padding: 20px; -fx-border-radius: 10px;");
-            } else {
-                dayPane.setStyle("-fx-border-color: gray; -fx-padding: 20px; -fx-border-radius: 10px;");
+        loadEventsTask.setOnSucceeded(event -> {
+            List<Evenement> events = loadEventsTask.getValue();
+            Set<LocalDate> eventDays = new HashSet<>();
+            for (Evenement e : events) {
+                eventDays.add(e.getDateDebut().toLocalDate());  // 🏎️ Fast lookup
             }
 
-            dayPane.getChildren().add(dayText);
-            dayPane.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE); // ✅ Make the cell resize properly
+            LocalDate firstOfMonth = currentMonth.atDay(1);
+            int dayOfWeek = firstOfMonth.getDayOfWeek().getValue() % 7;
+            int daysInMonth = currentMonth.lengthOfMonth();
 
-            // 📌 Set Click Event
-            dayPane.setOnMouseClicked(event -> handleDaySelection(currentDate));
+            // ✅ Optimize layout setup (done once)
+            for (int i = 0; i < 7; i++) {
+                ColumnConstraints col = new ColumnConstraints();
+                col.setPercentWidth(100.0 / 7);
+                calendarGrid.getColumnConstraints().add(col);
+            }
+            for (int i = 0; i < 6; i++) {
+                RowConstraints row = new RowConstraints();
+                row.setPercentHeight(100.0 / 6);
+                calendarGrid.getRowConstraints().add(row);
+            }
 
-            int columnIndex = (dayOfWeek + day - 1) % 7;
-            calendarGrid.add(dayPane, columnIndex, row);
+            // ✅ Build calendar with optimized checks
+            int row = 0;
+            for (int day = 1; day <= daysInMonth; day++) {
+                LocalDate currentDate = currentMonth.atDay(day);
+                StackPane dayPane = new StackPane();
+                Text dayText = new Text(String.valueOf(day));
+                dayText.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
 
-            if ((dayOfWeek + day) % 7 == 0) row++;
-        }
+                boolean hasEvent = eventDays.contains(currentDate);
+                dayPane.setStyle(hasEvent
+                        ? "-fx-background-color: #D6A2E8; -fx-border-color: gray; -fx-padding: 20px; -fx-border-radius: 10px;"
+                        : "-fx-border-color: gray; -fx-padding: 20px; -fx-border-radius: 10px;");
+
+                dayPane.getChildren().add(dayText);
+                dayPane.setOnMouseClicked(e -> handleDaySelection(currentDate));
+
+                int columnIndex = (dayOfWeek + day - 1) % 7;
+                calendarGrid.add(dayPane, columnIndex, row);
+
+                if ((dayOfWeek + day) % 7 == 0) row++;
+            }
+        });
+
+        loadEventsTask.setOnFailed(event -> {
+            loadEventsTask.getException().printStackTrace();
+        });
+
+        new Thread(loadEventsTask).start();  // ✅ Run in background
     }
 
 

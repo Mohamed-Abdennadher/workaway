@@ -7,6 +7,7 @@ controllers\eventManagement\user\ListeInvitees.class
 service\CrudInterface.class
 controllers\offreManagement\representative\RepresentantModifierOffreController.class
 service\ServiceVisa.class
+controllers\eventManagement\user\Calendar$1.class
 controllers\formationManagement\user\AffichageFormations$1.class
 controllers\eventManagement\admin\ModifierEvent.class
 controllers\visaManagement\user\afficherVisa.class
