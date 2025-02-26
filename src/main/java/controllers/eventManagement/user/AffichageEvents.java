@@ -56,8 +56,7 @@ public class AffichageEvents  {
         } else {
             System.out.println("skillsListView is loaded successfully!");
         }
-
-        User currentUser = UserSession.getInstance().getUser();
+          User currentUser = UserSession.getInstance().getUser();
 
         if (currentUser != null) {
             // Vérifier si l'utilisateur a un rôle ADMIN ou REPRESENTATIVE

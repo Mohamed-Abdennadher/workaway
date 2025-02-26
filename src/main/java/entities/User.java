@@ -25,6 +25,8 @@ public class User {
     private List<Entreprise> representing =null ;
     private Set<Role> roles;
 
+
+
     public Set<Role> getRoles() {
         return roles;
     }

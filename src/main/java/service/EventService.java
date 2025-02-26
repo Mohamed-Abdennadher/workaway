@@ -2,6 +2,9 @@
 
     import entities.Evenement;
     import entities.Skill;
+    import entities.User;
+    import entities.UserSession;
+    import enums.Role;
     import enums.TypeEvenement;
     import utils.DataSource;
 
@@ -21,8 +24,8 @@
         @Override
         public void ajouter(Evenement e) {
             try {
-                String req = "INSERT INTO evenement (nomEvent, description, type, dateDebut, dateFin, maxParticipants, currentParticipants) " +
-                        "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                String req = "INSERT INTO evenement (nomEvent, description, type, dateDebut, dateFin, maxParticipants, currentParticipants, id_user) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
                 PreparedStatement pstmt = cnx.prepareStatement(req, Statement.RETURN_GENERATED_KEYS);
                 pstmt.setString(1, e.getNomEvent());
@@ -33,9 +36,13 @@
                 pstmt.setInt(6, e.getMaxParticipants());
                 pstmt.setInt(7, e.getCurrentParticipants());
 
+                // ✅ Store the creator's ID
+                String userId = UserSession.getInstance().getUser().getId();
+                pstmt.setString(8, userId);
+
                 pstmt.executeUpdate();
 
-                // Récupérer l'ID généré
+                // Retrieve the generated event ID
                 ResultSet rs = pstmt.getGeneratedKeys();
                 if (rs.next()) {
                     int eventId = rs.getInt(1);
@@ -46,8 +53,9 @@
             } catch (SQLException ex) {
                 System.out.println("Erreur lors de l'ajout de l'événement : " + ex.getMessage());
             }
-
         }
+
+
         private void ajouterSkills(Evenement e) throws SQLException {
             String req = "INSERT INTO evenement_skills (evenement_id, skill_id) VALUES (?, ?)";
             PreparedStatement pstmt = cnx.prepareStatement(req);
@@ -268,10 +276,62 @@
             return false;
         }
 
+        public List<Evenement> getEventsForUser(String userId) {
+            List<Evenement> events = new ArrayList<>();
+            String sql = "SELECT e.* \n" +
+                    "FROM evenement e  \n" +
+                    "JOIN userevenement_event ue ON e.idEvent = ue.id_event  \n" +
+                    "WHERE ue.id_user = ?;\n";
+
+            try (
+                 PreparedStatement stmt = cnx.prepareStatement(sql)) {
+
+                stmt.setString(1, userId); // Set the logged-in user ID
+                ResultSet rs = stmt.executeQuery();
+
+                while (rs.next()) {
+                    Evenement event = new Evenement(
+                            rs.getInt("idEvent"),
+                            rs.getString("nomEvent"),
+                            TypeEvenement.valueOf(rs.getString("type")),
+                            rs.getString("description"),
+                            rs.getTimestamp("dateDebut").toLocalDateTime(),
+                            rs.getTimestamp("dateFin").toLocalDateTime()
+                    );
+                    events.add(event);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            return events;
+        }
 
 
+        public List<Evenement> getEventsCreatedByUser(String userId) {
+            List<Evenement> events = new ArrayList<>();
+            String sql = "SELECT * FROM evenement WHERE id_user = ?"; // ✅ Get only events created by the user
 
+            try (PreparedStatement stmt = cnx.prepareStatement(sql)) {
+                stmt.setString(1, userId);
+                ResultSet rs = stmt.executeQuery();
 
+                while (rs.next()) {
+                    Evenement event = new Evenement(
+                            rs.getInt("idEvent"),
+                            rs.getString("nomEvent"),
+                            TypeEvenement.valueOf(rs.getString("type")),
+                            rs.getString("description"),
+                            rs.getTimestamp("dateDebut").toLocalDateTime(),
+                            rs.getTimestamp("dateFin").toLocalDateTime(),
+                            rs.getString("id_user") // ✅ Get event creator ID
+                    );
+                    events.add(event);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            return events;
+        }
 
 
     }

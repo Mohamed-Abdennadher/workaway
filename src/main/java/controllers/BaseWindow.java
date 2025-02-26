@@ -43,6 +43,8 @@ public class BaseWindow {
     private HBox profileCont;
     @FXML
     private ImageView profilePicCont;
+    @FXML
+    private Button ButtonCalendar;
 
     public void initialize(){
         SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
@@ -102,8 +104,17 @@ public class BaseWindow {
         }
     }
 
+    @FXML
     public void Go_cv(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
+
+    }
+
+
+    @FXML
+    public void Go_Calendar(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter, "/interfaces/eventManagement/Calendar.fxml");
+
     }
 
 

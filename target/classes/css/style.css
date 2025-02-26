@@ -1,0 +1,85 @@
+/* 🌟 Gradient Background */
+.root {
+    -fx-background-color: linear-gradient(to bottom, #e4e9fd, #e3c6f5);
+}
+
+/* 📅 Calendar Navigation Buttons */
+.calendar-nav-button {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(92, 36, 161, 0.7);
+    -fx-text-fill: white;
+    -fx-padding: 12px 24px;
+    -fx-border-radius: 12px;
+    -fx-background-insets: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 5, 0, 3, 3);
+}
+
+.calendar-nav-button:hover {
+    -fx-background-color: rgba(92, 36, 161, 1);
+}
+
+/* 📅 Calendar Title */
+.calendar-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+/* 📅 Calendar Grid (More Space) */
+.calendar-grid {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 15px;
+    -fx-padding: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(31, 38, 135, 0.37), 10, 0, 5, 5);
+}
+
+/* 🟦 Highlight Event Days */
+/* 🟦 Highlight Event Days */
+/* 💜 Soft Lavender */
+.event-day {
+    -fx-background-color: #B19CD9; /* New color */
+    -fx-border-color: gray;
+    -fx-padding: 15px;
+    -fx-border-radius: 10px;
+}
+
+
+.event-day:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ℹ️ Event Details Panel */
+.event-details-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 15px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(31, 38, 135, 0.37), 10, 0, 5, 5);
+}
+
+/* ℹ️ Event Details Text */
+.event-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5c24a1;
+}
+
+.event-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5c24a1;
+}
+
+.event-description {
+    -fx-font-size: 16px;
+    -fx-text-fill: #5c24a1;
+    -fx-wrap-text: true;
+}
+
+.event-skills-list {
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 15px;
+    -fx-padding: 10px;
+}
