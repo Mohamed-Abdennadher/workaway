@@ -4,9 +4,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.Button?>
 
-<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1" fx:id="traitementListView" fx:controller="controllers.TraitementReclamationListController" spacing="20.0" alignment="CENTER">
+<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.TraitementReclamationListController"
+      spacing="20.0" alignment="CENTER">
+
     <Label text="Liste des traitements des réclamations" style="-fx-font-size: 16px;"/>
-    <ListView fx:id="traitementListView" prefHeight="200.0" prefWidth="300.0"/>
+
+    <ListView fx:id="traitementListView" prefHeight="900.0" prefWidth="700.0"/>
+
     <Button text="Ajouter un traitement" fx:id="ajouterButton" onAction="#ajouterTraitement"/>
 </VBox>
-

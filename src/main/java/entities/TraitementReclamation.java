@@ -76,7 +76,7 @@ public class TraitementReclamation {
     }
 
 
-    public User getUser() {
+    public utilisateur getUser() {
         try {
             UserService userService = new UserService();
             return userService.getById(idU);  // Utilise le service pour récupérer l'utilisateur

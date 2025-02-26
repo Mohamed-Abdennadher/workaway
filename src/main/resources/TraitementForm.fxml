@@ -3,9 +3,29 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
 
-<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1" fx:id="traitementForm" fx:controller="controllers.TraitementFormController" spacing="20.0" alignment="CENTER">
-    <Label text="Ajouter un traitement" style="-fx-font-size: 16px;"/>
-    <TextArea fx:id="commentaireField" promptText="Entrez un commentaire" wrapText="true" prefWidth="300.0"/>
-    <Button text="Soumettre le traitement" fx:id="submitButton" onAction="#submitTraitement"/>
+<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="traitementForm" fx:controller="controllers.TraitementFormController"
+      spacing="20.0" alignment="CENTER"
+      style="-fx-background-color: #F0E6FA; -fx-padding: 30; -fx-border-radius: 10; -fx-background-radius: 10;
+             -fx-border-color: #A680BE; -fx-border-width: 2;">
+
+    <!-- Titre -->
+    <Label text="Ajouter un traitement"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #5D3587;"/>
+
+    <!-- Zone de texte -->
+    <TextArea fx:id="commentaireField" promptText="Entrez un commentaire" wrapText="true"
+              prefWidth="400.0" prefHeight="100.0"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: #A680BE; -fx-border-radius: 5; -fx-padding: 10;
+                     -fx-font-size: 14px;"/>
+
+    <Region prefHeight="10.0"/> <!-- Espacement -->
+
+    <!-- Bouton de soumission -->
+    <Button text="Soumettre le traitement" fx:id="submitButton" onAction="#submitTraitement"
+            style="-fx-background-color: #7A3E9D; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;
+                   -fx-padding: 10 20; -fx-background-radius: 5; -fx-border-radius: 5;
+                   -fx-border-color: #5D3587; -fx-border-width: 2;"/>
 </VBox>

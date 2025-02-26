@@ -1,46 +1,28 @@
 package service;
 
+import entities.User;
+import entities.utilisateur;
+import utils.DataSource;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
-import entities.User;
 
 public class UserService {
 
     private Connection conn;
 
     public UserService() {
-        this.conn = MyDb.getInstance().getConn();
+        this.conn = DataSource.getInstance().getConnection();
     }
 
-    // Vérifie si un utilisateur existe déjà avec un email
-    public User getByEmail(String email) throws SQLException {
-        String sql = "SELECT * FROM user WHERE email = ?";
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, email);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return new User(
-                        rs.getInt("id_u"),
-                        rs.getString("nom"),
-                        rs.getString("email"),
-                        rs.getString("mot_de_passe"),
-                        rs.getString("role")
-                );
-            }
-            return null;  // Aucun utilisateur trouvé
-        }
-    }
+
 
     // Méthode pour créer un utilisateur
-    public void create(User obj) throws SQLException {
+    public void create(utilisateur obj) throws SQLException {
         // Vérification si l'utilisateur existe déjà par son email
-        if (getByEmail(obj.getEmail()) != null) {
-            System.out.println("L'utilisateur avec l'email " + obj.getEmail() + " existe déjà.");
-            return;  // Ne pas insérer si l'utilisateur existe déjà
-        }
+
 
         String sql = "INSERT INTO user (nom, email, mot_de_passe, role) VALUES (?, ?, ?, ?)";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -53,13 +35,13 @@ public class UserService {
     }
 
     // Méthode pour récupérer un utilisateur par son id
-    public User getById(int id) throws SQLException {
+    public utilisateur getById(int id) throws SQLException {
         String sql = "SELECT * FROM user WHERE id_u = ?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
-                return new User(
+                return new utilisateur(
                         rs.getInt("id_u"),
                         rs.getString("nom"),
                         rs.getString("email"),

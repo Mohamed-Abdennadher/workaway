@@ -1,5 +1,7 @@
 package controllers;
 
+import entities.User;
+import entities.utilisateur;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -9,7 +11,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import service.ReclamationService;
 import entities.Reclamation;
-import entities.User;
+
 import java.net.URL;
 
 public class ReclamationController {
@@ -34,7 +36,7 @@ public class ReclamationController {
     private Button ajouterButton;
 
     private ReclamationService recService = new ReclamationService();
-    private User currentUser;
+    private utilisateur currentUser;
     private Reclamation reclamationToEdit;
 
     @FXML
@@ -44,7 +46,7 @@ public class ReclamationController {
         avisSpinner.setValueFactory(valueFactory);
 
         // Simuler un utilisateur connecté
-        currentUser = new User(1, "Test User", "test@example.com", "password", "client");
+        currentUser = new utilisateur(1, "Test User", "test@example.com", "password", "client");
         userIdLabel.setText("User ID : " + currentUser.getId_u());
 
         // Masquer le bouton de validation des modifications au début
@@ -87,6 +89,11 @@ public class ReclamationController {
             messageLabel.setStyle("-fx-text-fill: red;");
         }
     }
+    @FXML
+    public void annulerReclamation() {
+        retourMenu();  // Appelle la méthode existante pour retourner au menu principal
+    }
+
 
     @FXML
     public void validerModification() {

@@ -10,27 +10,42 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:id="Sk" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AjouterEvent">
+<AnchorPane fx:id="AJouterPageEvent" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.AjouterEvent">
    <children>
-      <Line endX="100.0" layoutX="115.0" layoutY="1.0" startX="100.0" startY="699.0" />
-      <Text layoutX="459.0" layoutY="43.0" text="Session d'ajout d'un événement" />
-      <Text layoutX="232.0" layoutY="190.0" text="Titre de l'événement :" />
-      <TextField fx:id="nomEvent" layoutX="366.0" layoutY="172.0" />
-      <Text layoutX="545.0" layoutY="378.0" text="Date de Début :" />
-      <Text layoutX="544.0" layoutY="188.0" text="Compétences requises :" />
-      <Text layoutX="235.0" layoutY="240.0" text="Description :" />
-      <TextArea fx:id="description" layoutX="318.0" layoutY="237.0" prefHeight="200.0" prefWidth="200.0" />
-      <Text layoutX="548.0" layoutY="429.8" text="Date Fin :" />
-      <DatePicker fx:id="dateDebut" layoutX="681.0" layoutY="361.0" />
-      <DatePicker fx:id="dateFin" layoutX="681.0" layoutY="412.0" />
-      <Text layoutX="547.0" layoutY="494.0" text="Max Participants :" />
-      <TextField fx:id="maxParticipants" layoutX="683.0" layoutY="470.0" prefHeight="26.0" prefWidth="175.0" />
-      <Button fx:id="ValiderEventButton" layoutX="769.0" layoutY="528.0" onAction="#ValiderEventAction" prefHeight="26.0" prefWidth="83.0" text="Valider" />
-      <Text layoutX="232.0" layoutY="486.0" text="Type de l'événement :" />
-      <ComboBox fx:id="type" layoutX="358.0" layoutY="469.0" prefHeight="26.0" prefWidth="150.0" />
-      <ComboBox fx:id="SkillsSelection" layoutX="680.0" layoutY="173.0" prefHeight="26.0" prefWidth="175.0" />
-      <ListView fx:id="SkillBox" layoutX="680.0" layoutY="220.0" prefHeight="130.0" prefWidth="175.0" />
-      <Line endX="-44.0" endY="335.800048828125" layoutX="576.0" layoutY="285.0" startX="-44.0" startY="-118.60000610351562" />
-      <Text layoutX="544.0" layoutY="293.0" text="Les competences :" wrappingWidth="134.5859375" />
+
+      <!-- Title -->
+      <Text layoutX="340.0" layoutY="50.0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: #5c24a1;" text="📝 Ajouter un événement" />
+
+      <!-- Left Section (Event Details) -->
+      <Text layoutX="75.0" layoutY="120.0" text="📝 Titre de l'événement :" />
+      <TextField fx:id="nomEvent" layoutX="245.0" layoutY="110.0" prefWidth="200.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="75.0" layoutY="170.0" text="📌 Description :" />
+      <TextArea fx:id="description" layoutX="245.0" layoutY="160.0" prefHeight="100.0" prefWidth="200.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="75.0" layoutY="290.0" text="📂 Type de l'événement :" />
+      <ComboBox fx:id="type" layoutX="245.0" layoutY="280.0" prefHeight="26.0" prefWidth="200.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <!-- Right Section (Skills & Dates) -->
+      <Text layoutX="550.0" layoutY="120.0" text="🎯 Compétences requises :" />
+      <ComboBox fx:id="SkillsSelection" layoutX="720.0" layoutY="110.0" prefHeight="26.0" prefWidth="150.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+      <Text layoutX="550.0" layoutY="170.0" text="📜 Les compétences :" />
+      <ListView fx:id="SkillBox" layoutX="720.0" layoutY="160.0" prefHeight="100.0" prefWidth="150.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="550.0" layoutY="290.0" text="📅 Date de Début :" />
+      <DatePicker fx:id="dateDebut" layoutX="720.0" layoutY="280.0" prefHeight="27.0" prefWidth="150.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="550.0" layoutY="340.0" text="📅 Date Fin :" />
+      <DatePicker fx:id="dateFin" layoutX="720.0" layoutY="330.0" prefHeight="27.0" prefWidth="150.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <Text layoutX="550.0" layoutY="390.0" text="👥 Max Participants :" />
+      <TextField fx:id="maxParticipants" layoutX="720.0" layoutY="380.0" prefHeight="26.0" prefWidth="150.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+
+      <!-- Separator -->
+      <Line endX="-3.0517578125E-5" endY="339.9999694824219" layoutX="480.0" layoutY="100.0" stroke="grey" />
+
+      <!-- Buttons -->
+      <Button fx:id="ValiderEventButton" layoutX="400.0" layoutY="460.0" onAction="#ValiderEventAction" prefHeight="40.0" prefWidth="160.0" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;" text="✔ Valider" />
+
    </children>
 </AnchorPane>

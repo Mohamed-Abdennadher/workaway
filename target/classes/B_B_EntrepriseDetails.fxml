@@ -3,29 +3,29 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox fx:id="entrepriseDetailsPage" alignment="CENTER" spacing="15" prefHeight="400.0" prefWidth="600.0"
+<VBox fx:id="entrepriseDetailsPage" alignment="CENTER" spacing="15" prefHeight="646.0" prefWidth="900.0"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
       xmlns="http://javafx.com/javafx/20.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="controllers.EntrepriseDetailsController">
 
     <!-- Title -->
-    <Label text="Détails de l'Entreprise ADMIN" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+    <Label text="Détails de l'Entreprise ADMIN"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
     <!-- Entreprise Details -->
-    <Label fx:id="labelNomEntreprise" text="Nom: " />
-    <Label fx:id="labelEmail" text="Email: " />
-    <Label fx:id="labelTelephone" text="Téléphone: " />
-    <Label fx:id="labelSecteur" text="Secteur: " />
-    <Label fx:id="labelAdresse" text="Adresse: " />
-    <Label fx:id="labelSiteWeb" text="Site Web: " />
-
+    <Label fx:id="labelNomEntreprise" text="Nom: " styleClass="label" />
+    <Label fx:id="labelEmail" text="Email: " styleClass="label" />
+    <Label fx:id="labelTelephone" text="Téléphone: " styleClass="label" />
+    <Label fx:id="labelSecteur" text="Secteur: " styleClass="label" />
+    <Label fx:id="labelAdresse" text="Adresse: " styleClass="label" />
+    <Label fx:id="labelSiteWeb" text="Site Web: " styleClass="label" />
 
     <!-- Buttons -->
     <HBox spacing="10">
-        <Button text="Modifier" onAction="#handleModifier" />
-        <Button text="Supprimer" onAction="#handleSupprimer" />
-
-        <Button text="Retour" onAction="#goBack" />
+        <Button text="Modifier" onAction="#handleModifier" styleClass="button-modifier" />
+        <Button text="Supprimer" onAction="#handleSupprimer" styleClass="button-supprimer" />
+        <Button text="Retour" onAction="#goBack" styleClass="button-retour" />
     </HBox>
 
 </VBox>

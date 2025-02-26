@@ -16,7 +16,6 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.Node;
 
-
 import java.io.IOException;
 public class BaseWindow {
 
@@ -42,6 +41,8 @@ public class BaseWindow {
     private HBox profileCont;
     @FXML
     private ImageView profilePicCont;
+    @FXML
+    private Button ButtonEvent_01;
 
     public void initialize(){
         SceneSwitch.addScene(mainRouter,"/ADMIN_User_Management.fxml");
@@ -92,7 +93,14 @@ public class BaseWindow {
         SceneSwitch.switchScene(mainRouter,"/ajouterVisa.fxml");
     }
 
+    @FXML
     public void Go_cv(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter,"/ajouterCandidature.fxml");
     }
+    @FXML
+    public void Go_Reclamations(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter,"/MainMenu.fxml");
+    }
+
+
 }

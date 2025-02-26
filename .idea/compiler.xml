@@ -7,6 +7,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="Workaway_Project" />
+        <module name="pidev3a21" />
       </profile>
     </annotationProcessing>
   </component>

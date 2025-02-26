@@ -2,6 +2,8 @@ package service;
 
 import entities.Reclamation;
 import entities.User;
+import entities.utilisateur;
+import utils.DataSource;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -12,7 +14,7 @@ public class ReclamationService {
     private final Connection conn;
 
     public ReclamationService() {
-        this.conn = MyDb.getInstance().getConn();
+        this.conn = DataSource.getInstance().getConnection();
     }
 
     public List<Reclamation> getAll() throws SQLException {
@@ -29,7 +31,7 @@ public class ReclamationService {
                 Timestamp date_creation = rs.getTimestamp("date_creation");
                 int userId = rs.getInt("id_u");
 
-                User user = new UserService().getById(userId); // récupère l'utilisateur
+                utilisateur user = new UserService().getById(userId); // récupère l'utilisateur
                 Reclamation reclamation = new Reclamation(id, titre, description, statut, avis, user, date_creation);
                 reclamations.add(reclamation);
             }
@@ -54,7 +56,7 @@ public class ReclamationService {
                 int userId = rs.getInt("id_u");
 
                 // Créer un objet User pour lier l'utilisateur à la réclamation
-                User user = new UserService().getById(userId);
+                utilisateur user = new UserService().getById(userId);
 
                 return new Reclamation(idReclamation, titre, description, statut, avis, user, date_creation);
             }
@@ -102,7 +104,7 @@ public class ReclamationService {
             stmt.setString(2, reclamation.getDescription()); // description
             stmt.setString(3, reclamation.getStatut()); // statut
             stmt.setInt(4, reclamation.getAvis()); // avis
-            stmt.setInt(5, reclamation.getUser().getId_u()); // id_u (from the User object)
+            stmt.setInt(5, 1); // id_u (from the User object)
             stmt.setTimestamp(6, reclamation.getDate_creation()); // date_creation
 
             stmt.executeUpdate();

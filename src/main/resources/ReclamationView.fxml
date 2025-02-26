@@ -9,34 +9,61 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #4B1091;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ReclamationController">
+<AnchorPane prefHeight="600.0" prefWidth="800.0"
+            style="-fx-background-color: #4B1091; -fx-padding: 20;"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.ReclamationController">
    <children>
-      <VBox alignment="CENTER" layoutX="100.0" layoutY="50.0" prefHeight="500.0" prefWidth="600.0" spacing="15.0" style="-fx-background-color: #ffffff; -fx-border-radius: 15; -fx-background-radius: 15;">
-         <children>
-            <Label fx:id="userIdLabel" text="User ID : " style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #4B1091;" />
-            <Label fx:id="reclamationIdLabel" text="Réclamation ID : " style="-fx-font-size: 16px; -fx-text-fill: #4B1091;" />
+      <VBox alignment="CENTER" layoutX="100.0" layoutY="50.0" prefHeight="500.0" prefWidth="600.0" spacing="15.0"
+            style="-fx-background-color: #ffffff; -fx-border-radius: 15; -fx-background-radius: 15; -fx-padding: 20;">
 
+         <children>
+            <!-- User ID -->
+            <Label fx:id="userIdLabel" text="User ID : "
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #4B1091;" />
+            <Label fx:id="reclamationIdLabel" text="Réclamation ID : "
+                   style="-fx-font-size: 16px; -fx-text-fill: #4B1091;" />
+
+            <!-- Champs de saisie -->
             <Label text="Titre" style="-fx-font-size: 14px; -fx-text-fill: #4B1091;" />
-            <TextField fx:id="titreField" style="-fx-background-color: #e6d6ef;" />
+            <TextField fx:id="titreField" style="-fx-background-color: #F0E6FA; -fx-border-color: #A680BE; -fx-border-radius: 5; -fx-padding: 5;" />
 
             <Label text="Description" style="-fx-font-size: 14px; -fx-text-fill: #4B1091;" />
-            <TextArea fx:id="descriptionField" prefHeight="100.0" style="-fx-background-color: #e6d6ef;" />
+            <TextArea fx:id="descriptionField" prefHeight="100.0"
+                      style="-fx-background-color: #F0E6FA; -fx-border-color: #A680BE; -fx-border-radius: 5; -fx-padding: 5;" />
 
             <Label text="Avis (1 à 5)" style="-fx-font-size: 14px; -fx-text-fill: #4B1091;" />
-            <Spinner fx:id="avisSpinner" prefWidth="80.0" style="-fx-background-color: #e6d6ef;" />
+            <Spinner fx:id="avisSpinner" prefWidth="80.0"
+                     style="-fx-background-color: #F0E6FA; -fx-border-color: #A680BE; -fx-border-radius: 5;" />
 
+            <!-- Boutons d'action -->
             <HBox alignment="CENTER" spacing="15">
                <Button text="Ajouter Réclamation" onAction="#ajouterReclamation" fx:id="ajouterButton"
-                       style="-fx-background-color: #5243a1; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10;" />
+                       style="-fx-background-color: #7A3E9D; -fx-text-fill: white; -fx-font-size: 14px;
+                              -fx-font-weight: bold; -fx-border-radius: 5; -fx-padding: 10;" />
+
                <Button fx:id="validerModificationButton" text="Valider les modifications" onAction="#validerModification"
-                       style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10;" visible="false" />
+                       style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-size: 14px;
+                              -fx-font-weight: bold; -fx-border-radius: 5; -fx-padding: 10;"
+                       visible="false" />
+
+               <Button text="Annuler" fx:id="annulerButton" onAction="#annulerReclamation"
+                       style="-fx-background-color: #D9534F; -fx-text-fill: white; -fx-font-size: 14px;
+                              -fx-font-weight: bold; -fx-border-radius: 5; -fx-padding: 10;" />
             </HBox>
 
+            <!-- Actions après ajout -->
             <VBox fx:id="afterAddButtons" visible="false" spacing="10.0">
-               <Button text="Retour au menu" onAction="#retourMenu" style="-fx-background-color: #5243a1; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10;" />
-               <Button text="Consulter mes Réclamations" onAction="#allerConsulterReclamations" style="-fx-background-color: #5243a1; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-radius: 10;" />
+               <Button text="Retour au menu" onAction="#retourMenu"
+                       style="-fx-background-color: #7A3E9D; -fx-text-fill: white; -fx-font-size: 14px;
+                              -fx-font-weight: bold; -fx-border-radius: 5; -fx-padding: 10;" />
+               <Button text="Consulter mes Réclamations" onAction="#allerConsulterReclamations"
+                       style="-fx-background-color: #7A3E9D; -fx-text-fill: white; -fx-font-size: 14px;
+                              -fx-font-weight: bold; -fx-border-radius: 5; -fx-padding: 10;" />
             </VBox>
 
+            <!-- Message d'information -->
             <Label fx:id="messageLabel" text="" style="-fx-font-size: 14px; -fx-text-fill: red;" />
          </children>
       </VBox>

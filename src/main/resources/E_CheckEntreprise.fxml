@@ -6,18 +6,22 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="checkEntreprisePage" alignment="CENTER" prefHeight="250.0" prefWidth="400.0" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.CheckEntrepriseController">
+<VBox fx:id="checkEntreprisePage" alignment="CENTER" prefHeight="646.0" prefWidth="900.0" spacing="15"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+      xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.CheckEntrepriseController">
 
     <!-- Title -->
-    <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Vérifier l'Entreprise REP" />
+    <Label text="Vérifier l'Entreprise"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
     <!-- Input Field -->
-    <TextField fx:id="idEntrepriseField" promptText="Entrez l'ID de l'entreprise" />
+    <TextField fx:id="idEntrepriseField" promptText="Entrez l'ID de l'entreprise" styleClass="text-field-custom" />
 
     <!-- Buttons -->
-    <HBox spacing="10">
-        <Button onAction="#handleVerify" text="Vérifier" />
-        <Button onAction="#handleCancel" text="Annuler" />
+    <HBox spacing="15" alignment="CENTER">
+        <Button onAction="#handleVerify" text="Vérifier" styleClass="button-verify" />
+        <Button onAction="#handleCancel" text="Annuler" styleClass="button-cancel" />
     </HBox>
 
 </VBox>

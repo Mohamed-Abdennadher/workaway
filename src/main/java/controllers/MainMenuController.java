@@ -22,7 +22,7 @@ public class MainMenuController {
     @FXML
     public void initialize() {
         int userId = 1;  // Example: récupérer dynamiquement l'ID utilisateur ici
-        welcomeText.setText("Bienvenue Utilisateur (ID : " + userId + ") sur WorkAway – Gérez vos réclamations internationales facilement.");
+        welcomeText.setText("Bienvenue sur WorkAway – Gérez vos réclamations internationales facilement.");
 
         // Animation d'apparition pour le texte de bienvenue
         FadeTransition fadeIn = new FadeTransition(Duration.seconds(2), welcomeText);

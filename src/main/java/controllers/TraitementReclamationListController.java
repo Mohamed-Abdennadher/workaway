@@ -108,6 +108,7 @@ public class TraitementReclamationListController {
         }
     }
 
+
     // Fonction pour supprimer un traitement
     private void supprimerTraitement(TraitementReclamation traitement) {
         try {

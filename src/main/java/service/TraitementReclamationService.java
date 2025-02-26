@@ -1,6 +1,7 @@
 package service;
 
 import entities.TraitementReclamation;
+import utils.DataSource;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -11,7 +12,7 @@ public class TraitementReclamationService {
     private final Connection conn;
 
     public TraitementReclamationService() {
-        this.conn = MyDb.getInstance().getConn();
+        this.conn = DataSource.getInstance().getConnection();
     }
 
     // Créer un nouveau traitement de réclamation
@@ -20,7 +21,7 @@ public class TraitementReclamationService {
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             // Utilisez une valeur arbitraire pour id_u, par exemple 0, puisque l'utilisateur n'est pas encore lié
             stmt.setInt(1, traitement.getIdR()); // id_r
-            stmt.setInt(2, 0); // Valeur temporaire pour id_u
+            stmt.setInt(2, traitement.getIdU()); // Valeur temporaire pour id_u
             stmt.setString(3, traitement.getCommentaire()); // commentaire
             stmt.setTimestamp(4, new Timestamp(System.currentTimeMillis())); // date_traitement (valeur actuelle)
 

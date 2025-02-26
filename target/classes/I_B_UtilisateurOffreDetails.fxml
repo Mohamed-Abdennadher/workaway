@@ -3,22 +3,31 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 
-<VBox alignment="CENTER" spacing="10"
-      xmlns="http://javafx.com/javafx/8"
-      xmlns:fx="http://javafx.com/fxml/1"
+<VBox alignment="CENTER" spacing="15" prefHeight="646.0" prefWidth="900.0"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="controllers.UtilisateurOffreDetailsController">
 
-    <Label text="Détails de l'Offre" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <!-- Title -->
+    <Label text="Détails de l'Offre"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
-    <Label fx:id="labelTitre" text="Titre: " />
-    <Label fx:id="labelDescription" text="Description: " />
-    <Label fx:id="labelSalaire" text="Salaire: " />
-    <Label fx:id="labelTypeContrat" text="Type de Contrat: " />
-    <Label fx:id="labelLocalisation" text="Localisation: " />
-    <Label fx:id="labelDatePub" text="Publiée le: " />
-    <Label fx:id="labelDateExp" text="Expire le: " />
-    <Label fx:id="labelEntrepriseNom" text="Entreprise: " />
+    <!-- Offer Details -->
+    <VBox spacing="10" alignment="CENTER">
+        <Label fx:id="labelTitre" text="Titre: " styleClass="label" />
+        <Label fx:id="labelDescription" text="Description: " styleClass="label" />
+        <Label fx:id="labelSalaire" text="Salaire: " styleClass="label" />
+        <Label fx:id="labelTypeContrat" text="Type de Contrat: " styleClass="label" />
+        <Label fx:id="labelLocalisation" text="Localisation: " styleClass="label" />
+        <Label fx:id="labelDatePub" text="Publiée le: " styleClass="label" />
+        <Label fx:id="labelDateExp" text="Expire le: " styleClass="label" />
+        <Label fx:id="labelEntrepriseNom" text="Entreprise: " styleClass="label" />
+    </VBox>
 
-    <Button fx:id="joinButton" text="Join" onAction="#toggleJoin"/>
-    <Button text="Retour" onAction="#goBack"/>
+    <!-- Buttons -->
+    <HBox spacing="15" alignment="CENTER">
+        <Button fx:id="joinButton" text="Postuler" onAction="#toggleJoin" styleClass="button-join" />
+        <Button text="Retour" onAction="#goBack" styleClass="button-retour" />
+    </HBox>
+
 </VBox>

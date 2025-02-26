@@ -5,6 +5,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import service.AuthService;
+
+import java.io.IOException;
 
 public class MainFX extends Application {
 
@@ -12,23 +15,30 @@ public class MainFX extends Application {
         launch(args);
     }
 
+
     @Override
     public void start(Stage primaryStage) {
-        try {
-            System.out.println("🔄 Chargement de MainMenu.fxml..."); // TRACE
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/MainMenu.fxml"));
+        try{
+            FXMLLoader loader ;
+            if (AuthService.getInstance().autoAuthenticate()!=null){
+                loader = new FXMLLoader(getClass().getResource("/Base_Window.fxml"));
+                primaryStage.setTitle("Workaway");
+            }else{
+                loader = new FXMLLoader(getClass().getResource("/Parent_Login_SignUp.fxml"));
+                primaryStage.setTitle("Login");
+            }
             Parent root = loader.load();
-
-            System.out.println("✅ MainMenu.fxml chargé avec succès !"); // TRACE
-
             Scene scene = new Scene(root);
-            primaryStage.setTitle("Menu Principal");
             primaryStage.setScene(scene);
+            primaryStage.setOnCloseRequest(event -> {
+                event.consume(); // Prevent default close action
+                AuthService.getInstance().logOff();
+                primaryStage.close();
+            });
             primaryStage.show();
-        } catch (Exception e) {
-            System.out.println("❌ ERREUR : Impossible de charger MainMenu.fxml !");
-            e.printStackTrace();
+        }catch (IOException e){
+            System.out.println(e.getMessage());
         }
     }
 

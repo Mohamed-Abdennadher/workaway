@@ -8,13 +8,13 @@ public class Reclamation {
     private String description;
     private String statut;
     private int avis;
-    private User user;
+    private utilisateur user;
     private Timestamp date_creation;
 
     public Reclamation() {}
 
     // Constructeur pour insertion (sans id et date_creation, qui sont gérés par la BD)
-    public Reclamation(User user, String titre, String description, String statut, int avis) {
+    public Reclamation(utilisateur user, String titre, String description, String statut, int avis) {
         this.user = user;
         this.titre = titre;
         this.description = description;
@@ -23,7 +23,7 @@ public class Reclamation {
     }
 
     // Constructeur complet
-    public Reclamation(int id, String titre, String description, String statut, int avis, User user, Timestamp date_creation) {
+    public Reclamation(int id, String titre, String description, String statut, int avis, utilisateur user, Timestamp date_creation) {
         this.id = id;
         this.titre = titre;
         this.description = description;
@@ -49,8 +49,8 @@ public class Reclamation {
     public int getAvis() { return avis; }
     public void setAvis(int avis) { this.avis = avis; }
 
-    public User getUser() { return user; }
-    public void setUser(User user) { this.user = user; }
+    public utilisateur getUser() { return user; }
+    public void setUser(utilisateur user) { this.user = user; }
 
     public Timestamp getDate_creation() { return date_creation; }
     public void setDate_creation(Timestamp date_creation) { this.date_creation = date_creation; }

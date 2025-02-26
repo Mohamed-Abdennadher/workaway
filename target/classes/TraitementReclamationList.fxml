@@ -4,13 +4,28 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.Region?>
 
-<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.TraitementReclamationListController" spacing="20.0" alignment="CENTER">
-    <Label text="Liste des Traitements des Réclamations" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.TraitementReclamationListController"
+      spacing="20.0" alignment="CENTER"
+      style="-fx-background-color: #F0E6FA; -fx-padding: 30; -fx-border-radius: 10; -fx-background-radius: 10;">
 
-    <ListView fx:id="traitementListView" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #fff;"/>
+    <!-- Titre principal -->
+    <Label text="Liste des Traitements des Réclamations"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #5D3587;"/>
 
+    <!-- Liste des traitements -->
+    <ListView fx:id="traitementListView" prefHeight="400.0" prefWidth="600.0"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: #A680BE; -fx-border-radius: 5; -fx-padding: 10;"/>
+
+    <Region prefHeight="10.0"/> <!-- Espacement -->
+
+    <!-- Boutons -->
     <HBox spacing="20" alignment="CENTER">
-        <Button fx:id="retourButton" text="Retour au menu" onAction="#retourAccueil"/>
+        <Button fx:id="retourButton" text="Retour au menu" onAction="#retourAccueil"
+                style="-fx-background-color: #7A3E9D; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;
+                       -fx-padding: 10 20; -fx-background-radius: 5; -fx-border-radius: 5;
+                       -fx-border-color: #5D3587; -fx-border-width: 2;"/>
     </HBox>
 </VBox>
