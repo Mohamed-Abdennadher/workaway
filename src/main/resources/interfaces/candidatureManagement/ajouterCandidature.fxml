@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.candidatureManagement.representative.ajouterCandidature"
+            prefWidth="900" prefHeight="700"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
+
+    <VBox spacing="20" alignment="CENTER" AnchorPane.topAnchor="50" AnchorPane.leftAnchor="50" AnchorPane.rightAnchor="50">
+        <!-- Title with Icon -->
+        <Label text="📄 Ajouter une Candidature" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+        <!-- ID CV Field -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="🔢 ID CV:" minWidth="150"/>
+            <TextField fx:id="idCvField" promptText="Entrez l'ID du CV" prefWidth="400"
+                       style="-fx-border-color: #7749b0; -fx-border-radius: 8px;"/>
+        </HBox>
+
+        <!-- File Selection -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="📂 Fichier CV:" minWidth="150"/>
+            <TextField fx:id="filePathField" promptText="Sélectionner un fichier" prefWidth="350" editable="false"
+                       style="-fx-border-color: #7749b0; -fx-border-radius: 8px;"/>
+            <Button text="Choisir" onAction="#chooseFile"
+                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+        </HBox>
+
+        <!-- Buttons -->
+        <HBox spacing="20" alignment="CENTER">
+            <Button text="Ajouter" onAction="#ajouterCandidature"
+                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;"/>
+            <Button text="Annuler" onAction="#annuler"
+                    style="-fx-background-color: #ccc; -fx-text-fill: black; -fx-border-radius: 8px;"/>
+        </HBox>
+    </VBox>
+</AnchorPane>

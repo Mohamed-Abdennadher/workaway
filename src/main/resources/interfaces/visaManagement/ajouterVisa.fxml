@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="700" prefWidth="900" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.visaManagement.user.ajouterVisa">
+   <children>
+      <VBox alignment="CENTER" layoutX="16.0" prefHeight="400.0" prefWidth="881.0" spacing="15" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="3.0" AnchorPane.topAnchor="0.0">
+         <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="🛂 Ajouter un Visa" />
+
+         <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label minWidth="120" text="📄 Type de Document:" />
+            <TextField fx:id="typeDocField" prefWidth="300" promptText="Entrez le type de document" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+         </HBox>
+
+         <!-- Ligne pour le fichier -->
+         <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label minWidth="120" text="📁 Fichier:" />
+            <TextField fx:id="filePathField" prefWidth="240" promptText="Choisir un fichier" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+            <Button onAction="#chooseFile" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;" text="Choisir" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label minWidth="120" text="💳 Lien Paiement:" />
+            <TextField fx:id="lienPaiementField" prefWidth="300" promptText="Entrez le lien de paiement" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+         </HBox>
+
+         <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label minWidth="120" text=" Date d'Upload:" />
+            <Label fx:id="dateUploadLabel" style="-fx-text-fill: #5c24a1;" text="Date automatique" />
+         </HBox>
+
+         <HBox alignment="CENTER" spacing="20">
+            <Button onAction="#ajouterVisa" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;" text="Ajouter" />
+            <Button onAction="#annuler" style="-fx-background-color: #ccc; -fx-text-fill: black; -fx-border-radius: 8px;" text="Annuler" />
+         </HBox>
+      </VBox>
+   </children>
+</AnchorPane>

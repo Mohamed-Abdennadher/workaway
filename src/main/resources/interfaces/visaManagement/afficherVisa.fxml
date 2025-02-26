@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.visaManagement.user.afficherVisa"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+            prefWidth="1000" prefHeight="700">
+
+    <VBox alignment="TOP_CENTER" spacing="20"
+          AnchorPane.topAnchor="30" AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30">
+
+        <!-- Titre de la page -->
+        <Label text="🛂 Liste des Documents"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+        <!-- Barre de filtre et tri -->
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label text="📋 Filtrer par Type de Document:" style="-fx-font-weight: bold;"/>
+            <ComboBox fx:id="filterComboBox" onAction="#filtrerVisa"
+                      style="-fx-border-color: #7749b0; -fx-border-radius: 8px;"/>
+
+            <Button text="🔽 Trier par Date" onAction="#sortByDate"
+                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+        </HBox>
+
+        <HBox alignment="TOP_CENTER" spacing="20">
+
+            <TableView fx:id="tableView" prefWidth="600"
+                       style="-fx-border-color: #7749b0; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+                <columns>
+                    <TableColumn fx:id="idColumn" prefWidth="50" text="🔑 ID" />
+                    <TableColumn fx:id="typeDocColumn" prefWidth="150" text="📄 Type Doc" />
+                    <TableColumn fx:id="lienPaiementColumn" prefWidth="200" text="💳 Lien Paiement" />
+                    <TableColumn fx:id="dateUploadColumn" prefWidth="120" text="🗓️ Date Upload" />
+                    <TableColumn fx:id="statusColumn" prefWidth="120" text="📌 Statut" />
+                </columns>
+            </TableView>
+
+            <VBox alignment="CENTER" spacing="10">
+                <Label text="📊 Statistiques par Type de Document"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+                <ListView fx:id="statsListView" prefWidth="250" prefHeight="250"
+                          style="-fx-border-color: #7749b0; -fx-border-radius: 8px;"/>
+            </VBox>
+        </HBox>
+
+        <HBox alignment="CENTER" spacing="20">
+            <Button onAction="#home_visa" text="🏠 Accueil"
+                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+            <Button fx:id="modifierButton" onAction="#modifierVisa" text="✏ Modifier"
+                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+            <Button fx:id="supprimerButton" onAction="#supprimerVisa" text="🗑 Supprimer"
+                    style="-fx-background-color: #cc0000; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+            <Button fx:id="decisionButton" onAction="#ouvrirDecisionWindow" text="📝 Décision"
+                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

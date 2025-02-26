@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+
+<VBox spacing="15" alignment="CENTER"
+      xmlns="http://javafx.com/javafx/23.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.visaManagement.user.modifierVisa"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+      prefWidth="550" prefHeight="550">
+
+    <Label text="🛂 Modifier Visa"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+    <TextField fx:id="typeDocField" promptText="📄 Type Document" prefWidth="350"
+               style="-fx-border-color: #7749b0; -fx-border-radius: 8px;"/>
+    <TextField fx:id="lienPaiementField" promptText="💳 Lien Paiement" prefWidth="350"
+               style="-fx-border-color: #7749b0; -fx-border-radius: 8px;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <TextField fx:id="filePathField" promptText="📂 Sélectionner un fichier" editable="false" prefWidth="270"
+                   style="-fx-border-color: #7749b0; -fx-border-radius: 8px;"/>
+        <Button text="Parcourir" onAction="#choisirFichier"
+                style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+    </HBox>
+
+    <HBox spacing="20" alignment="CENTER">
+        <Button text="💾 Enregistrer" onAction="#enregistrerModifications"
+                style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;"/>
+        <Button text="❌ Annuler" onAction="#fermerFenetre"
+                style="-fx-background-color: #cc0000; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+    </HBox>
+
+</VBox>

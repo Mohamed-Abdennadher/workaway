@@ -1,0 +1,29 @@
+# Ignore IntelliJ machine-specific files
+.idea/workspace.xml
+.idea/libraries/
+.idea/uiDesigner.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/encodings.xml
+
+# Keep only essential IntelliJ files
+!.idea/misc.xml
+!.idea/modules.xml
+!.idea/vcs.xml
+
+# Ignore compiled code and build outputs
+target/
+out/
+
+# Ignore logs and OS-specific files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Ignore Maven wrapper files
+.mvn/
+**/dependency-reduced-pom.xml
+
+# Ignore JavaFX platform-specific libraries (if using JPackage)
+jpackage/
