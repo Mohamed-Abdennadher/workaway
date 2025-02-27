@@ -77,7 +77,7 @@ public class SignUp {
                 Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                 alert.setHeaderText("Register Successful");
                 alert.show();
-                SceneSwitch.openWindow("/Base_Window.fxml", "Dashboard");
+                SceneSwitch.openWindow("/interfaces/Base_Window.fxml", "Dashboard");
                 SceneSwitch.closeWindow(SignUpAnchorPane.getScene().getWindow());
             }catch (Exception e){
                 Alert alert = new Alert(Alert.AlertType.ERROR);

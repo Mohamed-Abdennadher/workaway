@@ -38,7 +38,7 @@ public class Login {
         try {
             System.out.println(rememberMeInput.isSelected());
             auth.authenticate(email_field.getText(), password_field.getText(),rememberMeInput.isSelected());
-            SceneSwitch.openWindow("/Base_Window.fxml", "Dashboard");
+            SceneSwitch.openWindow("/interfaces/Base_Window.fxml", "Dashboard");
             SceneSwitch.closeWindow(loginAnchorPane.getParent().getScene().getWindow());
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Login");

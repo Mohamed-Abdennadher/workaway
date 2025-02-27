@@ -22,7 +22,7 @@ public class MainFX extends Application {
         try{
             FXMLLoader loader ;
             if (AuthService.getInstance().autoAuthenticate()!=null){
-                loader = new FXMLLoader(getClass().getResource("/Base_Window.fxml"));
+                loader = new FXMLLoader(getClass().getResource("/interfaces/Base_Window.fxml"));
                 primaryStage.setTitle("Workaway");
             }else{
                 loader = new FXMLLoader(getClass().getResource("/interfaces/auth/Parent_Login_SignUp.fxml"));

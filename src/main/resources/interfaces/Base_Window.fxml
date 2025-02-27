@@ -50,7 +50,7 @@
       </HBox>
       <ImageView fx:id="profilePicCont" fitHeight="53.0" fitWidth="54.0" layoutX="1063.0" layoutY="25.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@assets/images/profilePic.png" />
+            <Image url="@../assets/images/profilePic.png" />
          </image>
       </ImageView>
    </children>
