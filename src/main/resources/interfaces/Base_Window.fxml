@@ -14,13 +14,6 @@
 <?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BaseWindow">
-   <center>
-      <AnchorPane prefHeight="729.0" prefWidth="980.0" style="-fx-background-color: white;">
-         <children>
-            <AnchorPane fx:id="mainRouter" prefHeight="810.0" prefWidth="1115.0" style="-fx-background-color: white;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
-         </children>
-      </AnchorPane>
-   </center>
    <left>
       <AnchorPane prefHeight="810.0" prefWidth="247.0" style="-fx-background-color: #5c24a1;" BorderPane.alignment="CENTER">
          <children>
@@ -95,4 +88,7 @@
          </effect>
       </HBox>
    </top>
+   <center>
+      <AnchorPane fx:id="mainRouter" prefHeight="810.0" prefWidth="1115.0" style="-fx-background-color: white;" BorderPane.alignment="CENTER" />
+   </center>
 </BorderPane>

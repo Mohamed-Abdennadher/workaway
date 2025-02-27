@@ -203,8 +203,8 @@ public class ProfileDetails {
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                     alert.setHeaderText("update Successful");
                     alert.show();
-                    SceneSwitch.switchScene((Pane)((HBox)((BorderPane)profilePane.getParent().getParent()).getTop()).getChildren().get(2),"/interfaces/MiniProfileContainer.fxml");
-
+                    SceneSwitch.switchScene((Pane)((HBox)((BorderPane)profilePane.getParent().getParent().getParent()).getTop()).getChildren().get(2),"/interfaces/MiniProfileContainer.fxml");
+                    SceneSwitch.switchScene((AnchorPane)profilePane.getParent(),"/interfaces/userManagement/homePageUser.fxml");
                 }catch (Exception e) {
 
                     Alert alert = new Alert(Alert.AlertType.ERROR);
