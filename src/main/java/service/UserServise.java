@@ -404,7 +404,19 @@ public class UserServise implements CrudInterface<User> {
         }
         return 0;
     }
-
+    public boolean addUserRole(User user, Role role){
+        String sql = "insert into user_roles values(?,?)";
+        try (PreparedStatement stm = cnx.prepareStatement(sql)) {
+            stm.setString(1, user.getId());
+            stm.setInt(2, role.getId());
+            ResultSet rs = stm.executeQuery();
+            user.getRoles().add(role);
+        }
+         catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return true;
+    }
 
 
 

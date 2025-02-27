@@ -2,6 +2,7 @@ package controllers.auth;
 
 import controllers.BaseWindow;
 import entities.User;
+import enums.Role;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -88,6 +89,7 @@ public class VerifyUser {
         switch (status){
             case "approved" : {
                 authService.registerUser(user);
+                UserServise.getInstance().addUserRole(user,Role.USER);
                 UserServise.getInstance().verifyUser(user);
                 Stage stage =SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", BaseWindow.width,BaseWindow.height);
                 SceneSwitch.closeWindow(VerifyPane.getScene().getWindow());
