@@ -409,6 +409,36 @@ public class UserServise implements CrudInterface<User> {
 
 
 
+    public List<User> getUsersByEvent(int eventId) {
+        List<User> users = new ArrayList<>();
+        String query = "SELECT u.* FROM users u " +
+                "INNER JOIN userevenement_event ue ON u.id = ue.id_user " +
+                "WHERE ue.id_event = ?";
+
+        try (
+             PreparedStatement stmt = cnx.prepareStatement(query)) {
+
+            stmt.setInt(1, eventId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                User user = new User();
+                user.setId(rs.getString("id"));
+                user.setName(rs.getString("name"));
+                user.setSurname(rs.getString("surname"));
+                user.setAge(rs.getInt("age"));
+                user.setEmail(rs.getString("email"));
+                users.add(user);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return users;
+    }
+
+
+
 
 
 

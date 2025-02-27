@@ -2,6 +2,9 @@
 
     import entities.Evenement;
     import entities.Skill;
+    import entities.User;
+    import entities.UserSession;
+    import enums.Role;
     import enums.TypeEvenement;
     import utils.DataSource;
 
@@ -21,8 +24,8 @@
         @Override
         public void ajouter(Evenement e) {
             try {
-                String req = "INSERT INTO evenement (nomEvent, description, type, dateDebut, dateFin, maxParticipants, currentParticipants) " +
-                        "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                String req = "INSERT INTO evenement (nomEvent, description, type, dateDebut, dateFin, maxParticipants, currentParticipants, id_user) " +
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
                 PreparedStatement pstmt = cnx.prepareStatement(req, Statement.RETURN_GENERATED_KEYS);
                 pstmt.setString(1, e.getNomEvent());
@@ -33,9 +36,13 @@
                 pstmt.setInt(6, e.getMaxParticipants());
                 pstmt.setInt(7, e.getCurrentParticipants());
 
+                // ✅ Store the creator's ID
+                String userId = UserSession.getInstance().getUser().getId();
+                pstmt.setString(8, userId);
+
                 pstmt.executeUpdate();
 
-                // Récupérer l'ID généré
+                // Retrieve the generated event ID
                 ResultSet rs = pstmt.getGeneratedKeys();
                 if (rs.next()) {
                     int eventId = rs.getInt(1);
@@ -46,8 +53,9 @@
             } catch (SQLException ex) {
                 System.out.println("Erreur lors de l'ajout de l'événement : " + ex.getMessage());
             }
-
         }
+
+
         private void ajouterSkills(Evenement e) throws SQLException {
             String req = "INSERT INTO evenement_skills (evenement_id, skill_id) VALUES (?, ?)";
             PreparedStatement pstmt = cnx.prepareStatement(req);
@@ -213,6 +221,117 @@
 
 
 
+
+        public void ajouterParticipant(int eventId, String userId) {
+            String checkQuery = "SELECT * FROM userevenement_event WHERE id_event = ? AND id_user = ?";
+            String insertQuery = "INSERT INTO userevenement_event (id_event, id_user) VALUES (?, ?)";
+            String updateQuery = "UPDATE evenement SET currentParticipants = currentParticipants + 1 WHERE idEvent = ?";
+
+            try (
+                    PreparedStatement checkStmt = cnx.prepareStatement(checkQuery);
+                    PreparedStatement insertStmt = cnx.prepareStatement(insertQuery);
+                    PreparedStatement updateStmt = cnx.prepareStatement(updateQuery) // ✅ Correction ici (fermeture correcte)
+            ) {
+                // Vérifier si l'utilisateur est déjà inscrit
+                checkStmt.setInt(1, eventId);
+                checkStmt.setString(2, userId);
+                ResultSet rs = checkStmt.executeQuery();
+
+                if (rs.next()) {
+                    System.out.println("Utilisateur déjà inscrit à cet événement.");
+                    return;
+                }
+
+                // Ajouter l'utilisateur à l'événement
+                insertStmt.setInt(1, eventId);
+                insertStmt.setString(2, userId);
+                insertStmt.executeUpdate();
+
+                // Mettre à jour le nombre actuel de participants
+                updateStmt.setInt(1, eventId);
+                updateStmt.executeUpdate();
+
+                System.out.println("L'utilisateur a rejoint l'événement avec succès !");
+            } catch (SQLException e) {
+                System.out.println("Erreur lors de l'ajout du participant : " + e.getMessage());
+            }
+        }
+
+
+
+        public boolean estDejaInscrit(int eventId, String userId) {
+            String checkQuery = "SELECT COUNT(*) FROM userevenement_event WHERE id_event = ? AND id_user = ?";
+
+            try (PreparedStatement checkStmt = cnx.prepareStatement(checkQuery)) {
+                checkStmt.setInt(1, eventId);
+                checkStmt.setString(2, userId);
+                ResultSet rs = checkStmt.executeQuery();
+
+                if (rs.next()) {
+                    return rs.getInt(1) > 0; // Retourne true si l'utilisateur est déjà inscrit
+                }
+            } catch (SQLException e) {
+                System.out.println("Erreur lors de la vérification d'inscription : " + e.getMessage());
+            }
+            return false;
+        }
+
+        public List<Evenement> getEventsForUser(String userId) {
+            List<Evenement> events = new ArrayList<>();
+            String sql = "SELECT e.* \n" +
+                    "FROM evenement e  \n" +
+                    "JOIN userevenement_event ue ON e.idEvent = ue.id_event  \n" +
+                    "WHERE ue.id_user = ?;\n";
+
+            try (
+                 PreparedStatement stmt = cnx.prepareStatement(sql)) {
+
+                stmt.setString(1, userId); // Set the logged-in user ID
+                ResultSet rs = stmt.executeQuery();
+
+                while (rs.next()) {
+                    Evenement event = new Evenement(
+                            rs.getInt("idEvent"),
+                            rs.getString("nomEvent"),
+                            TypeEvenement.valueOf(rs.getString("type")),
+                            rs.getString("description"),
+                            rs.getTimestamp("dateDebut").toLocalDateTime(),
+                            rs.getTimestamp("dateFin").toLocalDateTime()
+                    );
+                    events.add(event);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            return events;
+        }
+
+
+        public List<Evenement> getEventsCreatedByUser(String userId) {
+            List<Evenement> events = new ArrayList<>();
+            String sql = "SELECT * FROM evenement WHERE id_user = ?"; // ✅ Get only events created by the user
+
+            try (PreparedStatement stmt = cnx.prepareStatement(sql)) {
+                stmt.setString(1, userId);
+                ResultSet rs = stmt.executeQuery();
+
+                while (rs.next()) {
+                    Evenement event = new Evenement(
+                            rs.getInt("idEvent"),
+                            rs.getString("nomEvent"),
+                            TypeEvenement.valueOf(rs.getString("type")),
+                            rs.getString("description"),
+                            rs.getTimestamp("dateDebut").toLocalDateTime(),
+                            rs.getTimestamp("dateFin").toLocalDateTime(),
+                            rs.getString("id_user") // ✅ Get event creator ID
+                    );
+                    events.add(event);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            return events;
+        }
 
 
     }

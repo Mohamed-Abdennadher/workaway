@@ -56,7 +56,6 @@ public class BaseWindow {
     }
 
 
-
     @javafx.fxml.FXML
     public void GoEvent_0(ActionEvent actionEvent) throws IOException {
 
@@ -95,7 +94,6 @@ public class BaseWindow {
         SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/ajouterVisa.fxml");
     }
 
-    @FXML
     public void Go_cv(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
     }
@@ -114,4 +112,13 @@ public class BaseWindow {
     public void onHomeClick(Event event) throws IOException {
         SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
     }
+
+
+    @FXML
+    public void Go_Calendar(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter, "/interfaces/eventManagement/Calendar.fxml");
+
+    }
+
+
 }

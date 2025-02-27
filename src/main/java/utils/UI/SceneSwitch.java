@@ -35,6 +35,7 @@ public class SceneSwitch {
     public static void closeWindow(Window window) {
         Stage stage = (Stage) window;
         stage.close();
+
     }
 
 

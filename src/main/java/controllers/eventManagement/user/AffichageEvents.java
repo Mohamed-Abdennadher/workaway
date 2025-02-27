@@ -3,6 +3,9 @@ package controllers.eventManagement.user;
 import controllers.eventManagement.admin.ModifierEvent;
 import entities.Evenement;
 import entities.Skill;
+import entities.User;
+import entities.UserSession;
+import enums.Role;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -18,27 +21,33 @@ public class AffichageEvents  {
     @javafx.fxml.FXML
     private ListView<Evenement> ListEvent_Names;  // ListView avec des objets Evenement
     @javafx.fxml.FXML
-    private Label labelType;
-    @javafx.fxml.FXML
-    private Label labelDateDebut;
-    @javafx.fxml.FXML
     private Label labelNomEvent;
     @javafx.fxml.FXML
     private Label labelDateFin;
     @javafx.fxml.FXML
-    private Label labelDescription;
+    private Button AjouterButton1;
     @javafx.fxml.FXML
-    private Label maxparticipantslabel;
-    @javafx.fxml.FXML
-    private ListView<Skill> skillsListView;
-    @javafx.fxml.FXML
-    private Button SupprimerButton;
-    @javafx.fxml.FXML
-    private Button ModifierButton;
+    private ListView skillsListView;
     @javafx.fxml.FXML
     private AnchorPane AfficheEventPage;
     @javafx.fxml.FXML
-    private Button AjouterButton1;
+    private Label labelType;
+    @javafx.fxml.FXML
+    private Button ButtonJoinEvent;
+    @javafx.fxml.FXML
+    private Label maxparticipantslabel;
+    @javafx.fxml.FXML
+    private Label labelDateDebut;
+    @javafx.fxml.FXML
+    private Button ModifierButton;
+    @javafx.fxml.FXML
+    private Button SupprimerButton;
+    @javafx.fxml.FXML
+    private Button VOIRLISTE;
+    @javafx.fxml.FXML
+    private Label labelDescription;
+    @javafx.fxml.FXML
+    private Label nombre_deParticipantsLabel;
 
     public void initialize() {
         loadEventNames();
@@ -46,6 +55,23 @@ public class AffichageEvents  {
             System.out.println("skillsListView is null!");
         } else {
             System.out.println("skillsListView is loaded successfully!");
+        }
+          User currentUser = UserSession.getInstance().getUser();
+
+        if (currentUser != null) {
+            // Vérifier si l'utilisateur a un rôle ADMIN ou REPRESENTATIVE
+            boolean isAdminOrRep = currentUser.getRoles().contains(Role.ADMIN) ||
+                    currentUser.getRoles().contains(Role.REPRESENTATIVE);
+
+            // Si ce n'est pas un ADMIN ou un REPRESENTATIVE, cacher les boutons
+            if (!isAdminOrRep) {
+                SupprimerButton.setVisible(false);
+                ModifierButton.setVisible(false);
+                AjouterButton1.setVisible(false);
+                VOIRLISTE.setVisible(false);
+            }
+
+
         }
     }
 
@@ -84,6 +110,7 @@ public class AffichageEvents  {
             labelDateDebut.setText(event.getDateDebut().toLocalDate().toString());
             labelDateFin.setText(event.getDateFin().toLocalDate().toString());
             maxparticipantslabel.setText(String.valueOf(event.getMaxParticipants()));
+            nombre_deParticipantsLabel.setText(String.valueOf(event.getCurrentParticipants()));
 
             // Remplir le ListView avec les compétences
             ObservableList<Skill> skillsList = FXCollections.observableArrayList(event.getSkillsRequired());
@@ -174,6 +201,46 @@ public class AffichageEvents  {
     @javafx.fxml.FXML
     public void Ajouter(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene((AnchorPane) AfficheEventPage.getParent(), "/interfaces/eventManagement/AjouterEvent.fxml");
+
+    }
+
+    @javafx.fxml.FXML
+    private void ActionJoinEvent() {
+        Evenement selectedEvent = ListEvent_Names.getSelectionModel().getSelectedItem();
+
+        if (selectedEvent != null) {
+            // Récupérer l'utilisateur actuel
+            User currentUser = UserSession.getInstance().getUser();
+
+            if (currentUser != null) {
+                EventService eventService = new EventService();
+
+                // Vérifier si l'utilisateur est déjà inscrit
+                if (eventService.estDejaInscrit(selectedEvent.getIdEvent(), currentUser.getId())) {
+                    showAlert("Erreur", "Vous êtes déjà inscrit à cet événement !");
+                    return;
+                }
+
+                eventService.ajouterParticipant(selectedEvent.getIdEvent(), currentUser.getId());
+
+                // Mettre à jour l’affichage du nombre de participants
+                selectedEvent.setCurrentParticipants(selectedEvent.getCurrentParticipants() + 1);
+                nombre_deParticipantsLabel.setText(String.valueOf(selectedEvent.getCurrentParticipants()));
+
+                showAlert("Succès", "Vous avez rejoint l'événement avec succès !");
+            } else {
+                showAlert("Erreur", "Utilisateur non connecté !");
+            }
+        } else {
+            showAlert("Erreur", "Veuillez sélectionner un événement à rejoindre !");
+        }
+    }
+
+
+
+    @javafx.fxml.FXML
+    public void ActionVOIRLISTE(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene((AnchorPane) AfficheEventPage.getParent(), "/interfaces/eventManagement/ListeInvitees.fxml");
 
     }
 }

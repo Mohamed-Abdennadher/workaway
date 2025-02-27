@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="ListeInviteesEventPage" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.eventManagement.user.ListeInvitees">
+   <children>
+      <Text layoutX="140.0" layoutY="60.0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: #5c24a1;" text="📅 L'ÉVÉNEMENT" />
+      <ListView fx:id="ListEvent_Names" layoutX="100.0" layoutY="100.0" prefHeight="480.0" prefWidth="250.0" style="-fx-border-color: #5c24a1; -fx-background-color: white; -fx-border-radius: 10px; -fx-padding: 8px;" />
+      <Text layoutX="533.0" layoutY="61.0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: #5c24a1;" text="👥 Liste des invitees " wrappingWidth="243.2183837890625" />
+      <Text layoutX="512.0" layoutY="102.0" text="📝 Titre de l'événement :" />
+      <Label fx:id="labelNomEvent" layoutX="692.0" layoutY="87.0" prefHeight="18.0" prefWidth="234.0" style="-fx-font-size: 14px; -fx-text-fill: #5c24a1; -fx-font-weight: bold;" text="Titre" />
+      <Line endX="0.0" endY="580.0" layoutX="404.0" layoutY="50.0" stroke="grey" />
+      <Button fx:id="AjouterButton1" layoutX="135.0" layoutY="592.0" prefHeight="26.0" prefWidth="200.0" styleClass="button-modifier" text="➕ Ajouter Événement" />
+      <ListView fx:id="ListeInvitees" layoutX="473.0" layoutY="126.0" prefHeight="260.0" prefWidth="369.0" style="-fx-border-color: #5c24a1; -fx-background-color: white; -fx-border-radius: 10px; -fx-padding: 8px;" />
+      <Text layoutX="538.0" layoutY="419.0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: #5c24a1;" text="📜 Détails de l'invitees" />
+      <Text layoutX="540.0" layoutY="495.0" text="🔤 Nom :" />
+      <Text layoutX="543.0" layoutY="530.0" text="🔡 Prénom :" />
+      <Text layoutX="543.0" layoutY="570.0" text="🎂 Âge :" />
+      <Text layoutX="543.0" layoutY="610.0" text="📧 Email :" />
+
+      <Label fx:id="LabelNom" layoutX="742.0" layoutY="476.0" prefHeight="18.0" prefWidth="234.0" style="-fx-font-size: 14px; -fx-text-fill: #5c24a1; -fx-font-weight: bold;" text="Nom" />
+      <Label fx:id="LabelPrenom" layoutX="742.0" layoutY="516.0" prefHeight="18.0" prefWidth="234.0" style="-fx-font-size: 14px; -fx-text-fill: #7749b0;" text="prenom" />
+      <Label fx:id="Labelage" layoutX="742.0" layoutY="556.0" prefHeight="32.0" prefWidth="158.0" style="-fx-wrap-text: true; -fx-text-fill: #5c24a1;" text="Age" />
+      <Label fx:id="Labelemail" layoutX="742.0" layoutY="599.0" prefHeight="18.0" prefWidth="234.0" text="email" />
+      <Label fx:id="labelDateFin" layoutX="641.0" layoutY="706.0" prefHeight="18.0" prefWidth="234.0" text="Date Fin" />
+   </children>
+</AnchorPane>
