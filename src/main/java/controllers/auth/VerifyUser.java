@@ -3,6 +3,7 @@ package controllers.auth;
 import controllers.BaseWindow;
 import entities.User;
 import javafx.event.ActionEvent;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -10,6 +11,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.AuthService;
+import service.UserServise;
 import utils.TwilioApi;
 import utils.UI.SceneSwitch;
 
@@ -80,13 +82,13 @@ public class VerifyUser {
     @javafx.fxml.FXML
     public void onRegisterClick(ActionEvent actionEvent) throws IOException {
 
-        String code = digit1.getText() + digit2.getText() + digit3.getText() + digit4.getText() + digit5.getText();
-        boolean valid;
+        String code ="" + digit1.getText() + digit2.getText() + digit3.getText() + digit4.getText() + digit5.getText();
         String status = TwilioApi.VerificationCheckCode(user.getPhoneNumber(), code);
+        System.out.println(status);
         switch (status){
             case "approved" : {
-                user.setVerified(true);
                 authService.registerUser(user);
+                UserServise.getInstance().verifyUser(user);
                 Stage stage =SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", BaseWindow.width,BaseWindow.height);
                 SceneSwitch.closeWindow(VerifyPane.getScene().getWindow());
                 stage.setOnCloseRequest(event->{
@@ -97,7 +99,7 @@ public class VerifyUser {
                 stage.show();
                 break;
             }
-            case "failed" : {
+            case "pendind" : {
                 errorLabel.setVisible(true);
                 errorLabel.setText("Invalid Code. Please try again");
                 break;
@@ -110,7 +112,15 @@ public class VerifyUser {
         }
     }
     public void onResendClick(MouseEvent mouseEvent) {
-        TwilioApi.sendVerificationCode(user.getPhoneNumber());
-        setupTextFieldValidation();
+        try{
+            TwilioApi.sendVerificationCode(user.getPhoneNumber());
+            setupTextFieldValidation();
+        }
+        catch(Exception e){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText(e.getMessage());
+            alert.show();
+        }
+
     }
 }
