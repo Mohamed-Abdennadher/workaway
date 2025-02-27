@@ -5,17 +5,30 @@ import controllers.auth.Parent_Login_SignUp;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import org.java_websocket.client.WebSocketClient;
 import service.AuthService;
+import service.UserServise;
+import utils.DataSource;
 import utils.UI.SceneSwitch;
+import utils.WebSocketConnection;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.sql.Connection;
 
 public class MainFX extends Application {
+    private final Connection cnx = DataSource.getInstance().getConnection();
+    WebSocketConnection socketConnection = WebSocketConnection.getInstance();
+
+    public MainFX() throws URISyntaxException {
+        socketConnection.connect();
+
+    }
+
 
     public static void main(String[] args) {
         launch(args);
     }
-
 
     @Override
     public void start(Stage stage) throws IOException {

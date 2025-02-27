@@ -12,35 +12,41 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="ADMINUserManagementPane" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.userManagement.admin.ADMINUserManagement">
+<AnchorPane fx:id="ADMINUserManagementPane" prefHeight="724.0" prefWidth="938.0" style="-fx-background-color: #bbbb;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.userManagement.admin.ADMINUserManagement">
    <children>
-      <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="724.0" prefWidth="935.0">
+      <HBox prefHeight="724.0" prefWidth="938.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <AnchorPane prefHeight="724.0" prefWidth="491.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #fcf8ff);">
+            <AnchorPane prefHeight="724.0" prefWidth="491.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #fcf8ff);" HBox.hgrow="ALWAYS">
                <children>
-                  <ListView fx:id="usersListView" editable="true" focusTraversable="false" layoutX="26.0" layoutY="66.0" onMousePressed="#onUserInListClick" prefHeight="633.0" prefWidth="436.0" scaleShape="false" style="-fx-border-color: white;" />
-                  <Label layoutX="23.0" layoutY="23.0" prefHeight="29.0" prefWidth="89.0" text="Users :">
+                  <ListView fx:id="usersListView" editable="true" focusTraversable="false" layoutX="26.0" layoutY="66.0" onMousePressed="#onUserInListClick" prefHeight="633.0" prefWidth="436.0" scaleShape="false" style="-fx-border-color: white;" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="30.0" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="100.0" />
+                  <Label layoutX="30.0" layoutY="37.0" prefHeight="29.0" prefWidth="89.0" text="Users :">
                      <font>
                         <Font name="Arial" size="19.0" />
                      </font>
                   </Label>
-                  <Label layoutX="306.0" layoutY="26.0" prefHeight="23.0" prefWidth="81.0" text="Active : " textFill="#47b16c">
+                  <Label layoutX="305.0" layoutY="40.0" prefHeight="23.0" prefWidth="81.0" text="Active : " textFill="#47b16c">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>
                   </Label>
-                  <Label fx:id="activeOutput" layoutX="355.0" layoutY="23.0" prefHeight="29.0" prefWidth="81.0" textFill="#23db76">
+                  <Label fx:id="activeOutput" layoutX="361.0" layoutY="28.0" prefHeight="38.0" prefWidth="81.0" textFill="#23db76">
                      <font>
-                        <Font size="15.0" />
+                        <Font name="Arial Bold" size="22.0" />
                      </font>
                   </Label>
                   <Label fx:id="loadingLabel" layoutX="207.0" layoutY="276.0" prefHeight="23.0" prefWidth="89.0" text="Loading Data..." textFill="#949494" />
                   <StackPane fx:id="loadingStack" layoutX="221.0" layoutY="230.0" prefHeight="46.0" prefWidth="46.0" />
+                  <Label layoutX="30.0" layoutY="684.0" prefHeight="17.0" prefWidth="89.0" text="TOTAL USERS :" AnchorPane.bottomAnchor="22.666666666666668" AnchorPane.leftAnchor="30.0">
+                     <font>
+                        <Font name="Arial" size="11.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="totalUsersOutput" layoutX="130.0" layoutY="679.0" prefHeight="23.0" prefWidth="99.0" AnchorPane.bottomAnchor="21.66666666666663" AnchorPane.leftAnchor="130.0" />
                </children>
             </AnchorPane>
-            <StackPane>
+            <StackPane alignment="BOTTOM_CENTER" HBox.hgrow="SOMETIMES">
                <children>
-                  <Pane fx:id="userDetailsPane" prefHeight="724.0" prefWidth="445.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #fcf8ff);">
+                  <Pane fx:id="userDetailsPane" prefHeight="724.0" prefWidth="445.0" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #fcf8ff);" StackPane.alignment="BOTTOM_CENTER">
                      <children>
                         <Label layoutX="69.0" layoutY="160.0" prefHeight="29.0" prefWidth="99.0" text="name :" textFill="#865fc8">
                            <font>
@@ -117,7 +123,7 @@
                         </StackPane>
                      </children>
                   </Pane>
-                  <Label fx:id="noUserSelectedLabel" prefHeight="75.0" prefWidth="245.0" text="Select a user to see full details...">
+                  <Label fx:id="noUserSelectedLabel" prefHeight="75.0" prefWidth="245.0" text="Select a user to see full details..." StackPane.alignment="CENTER">
                      <font>
                         <Font name="Arial" size="14.0" />
                      </font>

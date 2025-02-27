@@ -27,7 +27,7 @@ public class MiniProfileCont {
 
     @javafx.fxml.FXML
     public void onProfileContClick(Event event) throws IOException {
-        SceneSwitch.switchScene((AnchorPane)((BorderPane)profileCont.getParent().getParent().getParent()).getCenter(), "/interfaces/userManagement/Profile_Details.fxml");
+        SceneSwitch.switchScene((AnchorPane)((AnchorPane)((BorderPane)profileCont.getParent().getParent().getParent()).getCenter()).getChildren().getFirst(), "/interfaces/userManagement/Profile_Details.fxml");
     }
     public void initialize() {
         if(user.getProfilePhoto()!=null){

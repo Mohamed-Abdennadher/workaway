@@ -5,20 +5,40 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e3079504-364f-476b-a01f-b76efc80342d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/icons/logout.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/UI/PostCard.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/VerifyUser.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/HomePage.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/entities/PostOfferCard.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/service/UserFeedServise.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/utils/TwilioApi.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/utils/WebSocketConnection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/assets/icons/home.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/interfaces/UI/PostCard.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/User_Verification_Page.fxml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/homePageUser.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/BaseWindow.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/MiniProfileCont.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/MiniProfileCont.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/auth/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/Login.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/auth/SignUp.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/auth/SignUp.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/controllers/userManagement/admin/ADMINUserManagement.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/admin/ADMINUserManagement.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/ProfileDetails.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/userManagement/user/ProfileDetails.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/MainFX.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/OfferService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/OfferService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/service/UserServise.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/service/UserServise.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/DataSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/DataSource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UI/SceneSwitch.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UI/SceneSwitch.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/utils/UI/UserListViewCellDesign.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/utils/UI/UserListViewCellDesign.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/Base_Window.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/Base_Window.fxml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Parent_Login_SignUp.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/Parent_Login_SignUp.fxml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/auth/SignUp2.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/auth/SignUp2.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/ADMIN_User_Management.fxml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/interfaces/userManagement/ADMIN_User_Management.fxml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/controllers/BaseWindow.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/org/example/MainFX.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/org/example/MainFX.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/service/OfferService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/service/OfferService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/service/UserServise.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/service/UserServise.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/utils/DataSource.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/utils/DataSource.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/utils/UI/SceneSwitch.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/utils/UI/SceneSwitch.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -63,7 +83,7 @@
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;mohha2&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Hamza/Desktop/Entreprise2 - Copie&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Mohamed/Desktop/New folder/webSocket Server&quot;,
     &quot;list.type.of.created.stylesheet&quot;: &quot;CSS&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -117,7 +137,9 @@
       <workItem from="1739955848604" duration="3287000" />
       <workItem from="1740151000379" duration="31306000" />
       <workItem from="1740312241189" duration="16441000" />
-      <workItem from="1740344110917" duration="6873000" />
+      <workItem from="1740344110917" duration="33457000" />
+      <workItem from="1740558981031" duration="2832000" />
+      <workItem from="1740601049768" duration="14747000" />
     </task>
     <servers />
   </component>

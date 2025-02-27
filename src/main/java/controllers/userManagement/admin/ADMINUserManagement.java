@@ -9,7 +9,6 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
@@ -19,8 +18,10 @@ import utils.FormValidation;
 import utils.UI.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicLong;
 
 public class ADMINUserManagement {
     @javafx.fxml.FXML
@@ -74,6 +75,10 @@ public class ADMINUserManagement {
     private ImageView imageOutput;
     @javafx.fxml.FXML
     private StackPane imageStack;
+    @javafx.fxml.FXML
+    private Label totalUsersOutput;
+
+
 
 
     public void initialize() {
@@ -91,16 +96,27 @@ public class ADMINUserManagement {
 
 
 
+
         CompletableFuture<Void> getUsers = CompletableFuture.runAsync(() -> {
             List<User> userList = userServise.findAll();
+            long activeUsers =userServise.getActiveUsers();
+            System.out.println("activeUsers: " + activeUsers);
             System.out.println("Task finished in background thread!");
             ObservableList<User> updatableUsersList = FXCollections.observableArrayList(userList);
+
+
             usersListView.setItems(updatableUsersList);
             usersListView.setCellFactory(_ -> new UserListViewCellDesign());
-        }).thenRun(()->{
+
+            Platform.runLater(()->{
+                totalUsersOutput.setText(String.valueOf(updatableUsersList.size()));
+                activeOutput.setText(String.valueOf(activeUsers));
+            });
+        }).thenRun(() -> {
             loadingLabel.setVisible(false);
             loadingStack.setVisible(false);
         });
+
 
     }
 

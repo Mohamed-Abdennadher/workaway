@@ -27,7 +27,6 @@ public class BaseWindow {
     public static double width = UserDevice.screenWidth*0.75;
     public static double height = UserDevice.screenHeight*0.8;
 
-    private User user = UserSession.getInstance().getUser();
     @javafx.fxml.FXML
     public Button buttonCV;
     @javafx.fxml.FXML
@@ -48,11 +47,12 @@ public class BaseWindow {
     private Pane MiniProfileCont;
     @FXML
     private HBox logOutBTN;
+    @FXML
+    private HBox HomeBTN;
 
     public void initialize() throws IOException {
         SceneSwitch.switchScene(MiniProfileCont,"/interfaces/MiniProfileContainer.fxml");
-        SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
-
+        SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/HomePageUser.fxml");
     }
 
 
@@ -90,7 +90,6 @@ public class BaseWindow {
         }
     }
 
-
     @FXML
     public void Go_visa(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/ajouterVisa.fxml");
@@ -109,5 +108,10 @@ public class BaseWindow {
         SceneSwitch.closeWindow(mainRouter.getScene().getWindow());
         stage.initStyle(StageStyle.UNDECORATED);
         stage.show();
+    }
+
+    @FXML
+    public void onHomeClick(Event event) throws IOException {
+        SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
     }
 }

@@ -11,7 +11,7 @@ public class DataSource {
 
     private String username = "mohha_mohha";
     private String password = "LnFBbtqTFfJ4K";
-    private String url = "jdbc:mysql://@Johnny.heliohost.org/mohha_workaway";
+    private String url = "jdbc:mysql://Johnny.heliohost.org/mohha_workaway";
 
 
     private DataSource(){

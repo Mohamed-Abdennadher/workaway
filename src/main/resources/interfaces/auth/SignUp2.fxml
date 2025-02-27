@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
-
 
 <AnchorPane fx:id="signUpPane2" prefHeight="525.0" prefWidth="346.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.auth.SignUp">
    <children>
@@ -61,11 +63,6 @@
          </font>
       </Label>
       <TextField fx:id="ageInput" layoutX="195.0" layoutY="181.0" onKeyReleased="#validateAge" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
-      <Button fx:id="registerBTN" layoutX="230.0" layoutY="481.0" mnemonicParsing="false" onAction="#onRegisterClick" prefHeight="35.0" prefWidth="113.0" style="-fx-background-color: #865fc8;" text="Register" textFill="WHITE">
-         <font>
-            <Font name="Arial" size="14.0" />
-         </font>
-      </Button>
       <Label layoutY="7.0" prefHeight="61.0" prefWidth="270.0" text="Build Your Profile :" textFill="#6433b9">
          <font>
             <Font name="Arial" size="29.0" />
@@ -76,5 +73,15 @@
             <Font size="15.0" />
          </font>
       </Hyperlink>
+      <StackPane fx:id="continueToVerifyBTN" layoutX="314.0" layoutY="486.0" onMousePressed="#onContinueToVerifyClick">
+         <children>
+            <Rectangle arcHeight="5.0" fill="#865fc8" height="30.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 10; -fx-arc-height: 5;" width="30.0" />
+            <ImageView fitHeight="9.0" fitWidth="12.0">
+               <image>
+                  <Image url="@../../assets/icons/down_arrow.png" />
+               </image>
+            </ImageView>
+         </children>
+      </StackPane>
    </children>
 </AnchorPane>

@@ -57,7 +57,7 @@ public class SceneSwitch {
 
 
 
-    public static void addScene(Pane parentPane, String fxmlFile) {
+    public static <T> T addScene(Pane parentPane, String fxmlFile) {
         try {
             // Load the new AnchorPane from FXML
             FXMLLoader loader = new FXMLLoader(SceneSwitch.class.getResource(fxmlFile));
@@ -71,10 +71,11 @@ public class SceneSwitch {
             AnchorPane.setBottomAnchor(newPane, 0.0);
             AnchorPane.setLeftAnchor(newPane, 0.0);
             AnchorPane.setRightAnchor(newPane, 0.0);
-
+            return loader.getController();
         } catch (IOException e) {
             e.printStackTrace();
         }
+        return null;
     }
 
 }

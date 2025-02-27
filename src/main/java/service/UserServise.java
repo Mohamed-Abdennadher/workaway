@@ -391,6 +391,21 @@ public class UserServise implements CrudInterface<User> {
         return roles;
     }
 
+    public long getActiveUsers(){
+        String sql = "SELECT count(*) as active_users from userSessions where active=1";
+        try{
+            Statement stm = cnx.createStatement();
+            ResultSet rs = stm.executeQuery(sql);
+             if(rs.next()){
+                 return rs.getLong("active_users");
+             }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return 0;
+    }
+
+
 
 
 

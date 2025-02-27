@@ -25,7 +25,7 @@ public class UserListViewCellDesign extends ListCell<User> {
             Circle clip = new Circle(25, 25, 25); // CenterX, CenterY, Radius
             profileImageView.setClip(clip);
 
-            nameLabel.setFont(Font.font("Arial", 16));
+            nameLabel.setFont(Font.font("Arial", 18));
             nameLabel.setTextFill(Color.BLACK);
 
             roleLabel.setFont(Font.font("Arial", 12));
@@ -52,7 +52,7 @@ public class UserListViewCellDesign extends ListCell<User> {
                     profileImageView.setImage(new Image("/assets/images/profilePic.png"));
 
                 }
-                nameLabel.setText(user.getName());
+                nameLabel.setText(user.getName() +" "+ user.getSurname());
                 roleLabel.setText(user.getRoles().toString());
                 setGraphic(content);
                 System.out.println("work");

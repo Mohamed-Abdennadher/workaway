@@ -158,7 +158,6 @@ public class OfferService implements IService <Offre> {
                 offre.setSalaire(rs.getFloat("salaire"));
                 offre.setType_contrat(Type_contrat.valueOf(rs.getString("type_contrat")));
                 offre.setLocalisation(rs.getString("localisation"));
-                offre.setDate_pub(rs.getTimestamp("date_pub").toLocalDateTime());
                 offre.setDate_exp(rs.getTimestamp("date_exp").toLocalDateTime());
                 offre.setNbr_employes_requis(rs.getInt("nbr_employes_requis"));
                 offre.setId_entreprise(entrepriseId);

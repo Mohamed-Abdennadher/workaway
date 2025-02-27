@@ -15,6 +15,7 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import service.AuthService;
 import utils.FormValidation;
+import utils.TwilioApi;
 import utils.UI.NodeAnimation;
 import utils.UI.SceneSwitch;
 
@@ -126,46 +127,6 @@ public class SignUp {
         NodeAnimation.FadeInEffect(signUpPane2);
     }
 
-    public void onRegisterClick(ActionEvent actionEvent) {
-        valid =validatePhoneNumber(null) && validateAge(null) && validateName(null) && validateSurname(null) && validateEmail(null)&& validatePassword(null)&&validateConfirmPassword(null);
-
-        System.out.println(valid);
-        if (valid) {
-            User user = new User();
-            user.setName(nameInput.getText());
-            user.setSurname(surnameInput.getText());
-            user.setAge(Integer.valueOf(ageInput.getText()));
-            user.setEmail(emailInput.getText());
-            user.setPassword(passwordInput.getText());
-            user.setPhoneNumber(phoneNumberInput.getText());
-            user.setBio(bioInput.getText());
-            try{
-                authService.registerUser(user);
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setHeaderText("Register Successful");
-                alert.show();
-                Stage stage =SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", BaseWindow.width,BaseWindow.height);
-                SceneSwitch.closeWindow(signUpPane2.getScene().getWindow());
-                stage.setOnCloseRequest(event->{
-                    event.consume();
-                    authService.quitApp();
-                    stage.close();
-                });
-
-                stage.show();
-
-            }catch (Exception e){
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setHeaderText(e.getMessage());
-                alert.show();
-            }
-        }
-        else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("form not valid");
-            alert.show();
-        }
-    }
 
     @Deprecated
     public boolean validateName(KeyEvent keyEvent) {
@@ -302,5 +263,38 @@ public class SignUp {
         NodeAnimation.FadeOutEffect(signUpPane2);
         SignUp  signUp= SceneSwitch.switchScene((Pane) signUpPane2.getParent(),"/interfaces/auth/SignUp.fxml");
 
+    }
+
+
+    public void onContinueToVerifyClick(MouseEvent mouseEvent) throws IOException {
+        valid =validatePhoneNumber(null) && validateAge(null) && validateName(null) && validateSurname(null) && validateEmail(null)&& validatePassword(null)&&validateConfirmPassword(null);
+
+        System.out.println(valid);
+        if (valid) {
+            User user = new User();
+            user.setName(nameInput.getText());
+            user.setSurname(surnameInput.getText());
+            user.setAge(Integer.valueOf(ageInput.getText()));
+            user.setEmail(emailInput.getText());
+            user.setPassword(passwordInput.getText());
+            user.setPhoneNumber(phoneNumberInput.getText());
+            user.setBio(bioInput.getText());
+            try{
+                TwilioApi.sendVerificationCode(user.getPhoneNumber());
+
+                VerifyUser verifyUser = SceneSwitch.switchScene((Pane) signUpPane2.getParent(),"/interfaces/auth/User_Verification_Page.fxml");
+                verifyUser.setUser(user);
+            }catch (Exception e){
+                e.printStackTrace();
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setHeaderText(e.getMessage());
+                alert.show();
+            }
+        }
+        else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("form not valid");
+            alert.show();
+        }
     }
 }
