@@ -2,15 +2,17 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="mainPage" alignment="CENTER" prefHeight="700.0" prefWidth="900.0" spacing="20" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.MainPageController">
+<AnchorPane fx:id="baseContainer" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.MainPageController">
 
-    <!-- Title -->
-    <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Hello World !" />
 
-    <VBox alignment="CENTER" spacing="20">
-        <!-- Buttons for navigation -->
+    <VBox alignment="CENTER" layoutX="400.0" layoutY="150.0" spacing="20">
+
+        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Hello World !" />
+
+
         <Button onAction="#goToAdminPage" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;                        -fx-background-color: linear-gradient(to bottom, #5c24a1, #411091);                        -fx-border-radius: 10px; -fx-padding: 10px 20px;" text="Admin" />
 
         <Button onAction="#goToUtilisateurPage" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;                        -fx-background-color: linear-gradient(to bottom, #7749b0, #5c24a1);                        -fx-border-radius: 10px; -fx-padding: 10px 20px;" text="Utilisateur" />
@@ -20,4 +22,4 @@
         <Button onAction="#handleAncienRepresentant" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;                        -fx-background-color: linear-gradient(to bottom, #926dc0, #7749b0);                        -fx-border-radius: 10px; -fx-padding: 10px 20px;" text="Consulter Entreprise" />
     </VBox>
 
-</VBox>
+</AnchorPane>

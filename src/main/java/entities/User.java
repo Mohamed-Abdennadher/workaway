@@ -24,6 +24,7 @@ public class User {
     private List<Entreprise> following  = null ;
     private List<Entreprise> representing =null ;
     private Set<Role> roles;
+    private String status;
 
 
 
@@ -37,7 +38,7 @@ public class User {
 
     public User (){}
 
-    public User(String name, String surname, String email, int age, boolean verified, boolean disabled, LocalDateTime time_disabled, String phone_number, byte[] profile_photo, byte[] cv, String bio) {
+    public User(String name, String surname, String email, int age, boolean verified, boolean disabled, LocalDateTime time_disabled, String phone_number, byte[] profile_photo, byte[] cv, String bio, String status) {
         this.name = name;
         this.surname = surname;
         this.email = email;
@@ -49,16 +50,18 @@ public class User {
         this.profile_photo = profile_photo;
         this.cv = cv;
         this.bio = bio;
+        this.status = status;
     }
 
     //constructor without the nullable data ( minimal data )
-    public User(String name, String surname, String email, int age,  String bio, String phone_number) {
+    public User(String name, String surname, String email, int age,  String bio, String phone_number, String status) {
         this.name = name;
         this.surname = surname;
         this.email = email;
         this.age = age;
         this.bio = bio;
         this.phone_number = phone_number;
+        this.status = status;
     }
 
     //getters - setters
@@ -203,6 +206,14 @@ public class User {
         if (o == null || getClass() != o.getClass()) return false;
         User user = (User) o;
         return Objects.equals(id, user.id) && Objects.equals(email, user.email) ;
+    }
+
+    public String getStatus() { // ✅ Getter du statut
+        return status;
+    }
+
+    public void setStatus(String status) { // ✅ Setter du statut
+        this.status = status;
     }
 
 }

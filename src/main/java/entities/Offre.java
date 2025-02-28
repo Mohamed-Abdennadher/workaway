@@ -15,7 +15,7 @@ public class Offre {
     private LocalDateTime date_pub;
     private LocalDateTime date_exp;
     private int nbr_employes_requis;
-    private int id_entreprise;  // Existing field
+    private int id_entreprise;
 
     private Entreprise entreprise;
     public int getId_offre() {

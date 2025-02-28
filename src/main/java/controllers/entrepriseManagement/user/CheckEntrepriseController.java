@@ -6,11 +6,14 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import service.EntrepriseService;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
 
@@ -20,13 +23,17 @@ public class CheckEntrepriseController {
     private TextField idEntrepriseField;
 
     private EntrepriseService entrepriseService = new EntrepriseService();
+    @FXML
+    private VBox checkEntreprisePage;
+    @FXML
+    private AnchorPane checkEntreprisePagee;
 
     @FXML
     private void handleVerify() {
-        // Get ID from the text field
+
         String idText = idEntrepriseField.getText();
 
-        // Validate input
+
         if (idText.isEmpty() || !idText.matches("\\d+")) {
             showAlert("Erreur", "Veuillez entrer un ID valide.", Alert.AlertType.ERROR);
             return;
@@ -35,9 +42,9 @@ public class CheckEntrepriseController {
         int id = Integer.parseInt(idText);
         Entreprise entreprise = entrepriseService.getById(id);
 
-        // Check if entreprise exists
+
         if (entreprise != null) {
-            openRepresentantPage(entreprise);  // ✅ Open the correct page
+            openRepresentantPage(entreprise);
         } else {
             showAlert("Erreur", "ID entreprise introuvable.", Alert.AlertType.ERROR);
         }
@@ -47,32 +54,29 @@ public class CheckEntrepriseController {
         try {
             System.out.println("✅ Opening F_A_RepresentantPage.fxml...");
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/entrepriseManagement/F_A_RepresentantPage.fxml"));
-            Parent root = loader.load();
 
-            RepresentantPageController controller = loader.getController();
-            controller.setEntrepriseDetails(entreprise);
+            Parent parentContainer = checkEntreprisePagee;
 
-            Stage stage = (Stage) idEntrepriseField.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
+            RepresentantPageController controller = SceneSwitch.switchScene(
+                    (AnchorPane) parentContainer,
+                    "/interfaces/entrepriseManagement/F_A_RepresentantPage.fxml"
+            );
+
+
+            if (controller != null) {
+                controller.setEntrepriseDetails(entreprise);
+            } else {
+                System.out.println("❌ Failed to load RepresentantPageController!");
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-
-
     @FXML
-    private void handleCancel() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/entrepriseManagement/A_MainPage.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) idEntrepriseField.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void handleCancel() throws IOException {
+        SceneSwitch.switchScene(checkEntreprisePagee, "/interfaces/entrepriseManagement/A_MainPage.fxml");
+
     }
 
     private void showAlert(String title, String message, Alert.AlertType type) {
