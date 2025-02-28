@@ -3,6 +3,7 @@ package controllers;
 import controllers.auth.Parent_Login_SignUp;
 import entities.User;
 import entities.UserSession;
+import enums.Role;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.fxml.FXMLLoader;
@@ -50,9 +51,17 @@ public class BaseWindow {
     @FXML
     private HBox HomeBTN;
 
+    private User user = UserSession.getInstance().getUser();
+
     public void initialize() throws IOException {
+        if (user.getRoles().contains(Role.ADMIN)){
+            SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
+        }
+        else if (user.getRoles().contains(Role.USER)){
+            SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/HomePageUser.fxml");
+        }
         SceneSwitch.switchScene(MiniProfileCont,"/interfaces/MiniProfileContainer.fxml");
-        SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/HomePageUser.fxml");
+
     }
 
 

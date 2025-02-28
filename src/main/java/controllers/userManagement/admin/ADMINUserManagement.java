@@ -13,15 +13,13 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import service.UserServise;
+import service.UserService;
 import utils.FormValidation;
 import utils.UI.*;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.atomic.AtomicLong;
 
 public class ADMINUserManagement {
     @javafx.fxml.FXML
@@ -57,7 +55,7 @@ public class ADMINUserManagement {
     @javafx.fxml.FXML
     private Label bioOutput;
 
-    private UserServise userServise = UserServise.getInstance();
+    private UserService userService = UserService.getInstance();
     @javafx.fxml.FXML
     private Label disabledText;
     @javafx.fxml.FXML
@@ -98,8 +96,8 @@ public class ADMINUserManagement {
 
 
         CompletableFuture<Void> getUsers = CompletableFuture.runAsync(() -> {
-            List<User> userList = userServise.findAll();
-            long activeUsers =userServise.getActiveUsers();
+            List<User> userList = userService.findAll();
+            long activeUsers = userService.getActiveUsers();
             System.out.println("activeUsers: " + activeUsers);
             System.out.println("Task finished in background thread!");
             ObservableList<User> updatableUsersList = FXCollections.observableArrayList(userList);
@@ -201,7 +199,7 @@ public class ADMINUserManagement {
             System.out.println(confirm);
             if (confirm) {
 
-                    userServise.disableUser(selectedUser, disableDateInput.getValue().atStartOfDay());
+                    userService.disableUser(selectedUser, disableDateInput.getValue().atStartOfDay());
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                     alert.setTitle("Confirmation");
                     alert.setHeaderText("user diabled until" + disableDateInput.getEditor().getText());
@@ -224,7 +222,7 @@ public class ADMINUserManagement {
     public void onEnableBTNClick(ActionEvent actionEvent) {
         boolean confirm = ConfirmationDialog.confirm("Confirmation", "You are going to disable user" + selectedUser.getName(), "Yes");
         if (confirm) {
-                userServise.enableUser(selectedUser);
+                userService.enableUser(selectedUser);
                 System.out.println("enabled");
                 userDisabledPane.setVisible(false);
                 nonDisabledPane.setVisible(true);

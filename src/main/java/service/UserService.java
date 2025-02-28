@@ -13,15 +13,15 @@ import java.util.stream.Collectors;
 
 
 //Singleton
-public class UserServise implements CrudInterface<User> {
+public class UserService implements CrudInterface<User> {
     private Connection cnx ;
-    private static UserServise instance; // Singleton instance
-    public UserServise() {
+    private static UserService instance; // Singleton instance
+    public UserService() {
         this.cnx = DataSource.getInstance().getConnection();
     }
-    public static UserServise getInstance() {
+    public static UserService getInstance() {
         if (instance == null) {
-            instance = new UserServise();
+            instance = new UserService();
         }
         return instance;
     }
@@ -229,10 +229,12 @@ public class UserServise implements CrudInterface<User> {
 
                     if(user.getRoles().contains(Role.USER)){
                         user.setFollowing(readFollowing(user.getId()));
+                        user.setSkills(getUserSkills(user.getId()));
                     }
                     if(user.getRoles().contains(Role.REPRESENTATIVE)){
                         user.setRepresenting(readReprisenting(user.getId()));
                     }
+
                 }
             }
         } catch (SQLException e) {
@@ -293,13 +295,14 @@ public class UserServise implements CrudInterface<User> {
     }
 
 
-    public boolean follow(User follower , User ent){
+    public boolean follow(User follower , Entreprise ent){
         String req = "INSERT INTO follow values(?,?)";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, follower.getId());
-            stm.setString(2, ent.getId());
+            stm.setInt(2, ent.getId_entreprise());
             stm.executeUpdate();
+            follower.getFollowing().add(ent);
             return true;
         }catch(SQLException e) {
             e.printStackTrace();
@@ -311,13 +314,14 @@ public class UserServise implements CrudInterface<User> {
 
 
 
-    public boolean unfollow(User follower , User ent){
+    public boolean unfollow(User follower , Entreprise ent){
         String req = "DELETE FROM follow WHERE id_user=? AND id_entreprise=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, follower.getId());
-            stm.setString(2, ent.getId());
+            stm.setInt(2, ent.getId_entreprise());
             stm.executeUpdate();
+            follower.getFollowing().remove(ent);
             return true;
         }catch(SQLException e) {
             e.printStackTrace();
@@ -410,8 +414,8 @@ public class UserServise implements CrudInterface<User> {
         try (PreparedStatement stm = cnx.prepareStatement(sql)) {
             stm.setString(1, user.getId());
             stm.setInt(2, role.getId());
-            ResultSet rs = stm.executeQuery();
-            user.getRoles().add(role);
+           stm.executeUpdate();
+           user.getRoles().add(role);
         }
          catch (SQLException e) {
             throw new RuntimeException(e);
@@ -451,6 +455,48 @@ public class UserServise implements CrudInterface<User> {
 
         return users;
     }
+
+
+    public boolean setUserSkills(User user,List<Skill> skills){
+        String sql = "Insert into user_skill values(?,?)";
+
+        try (PreparedStatement stm = cnx.prepareStatement(sql)) {
+            for(Skill skill : skills) {
+                stm.setString(1, user.getId());
+                stm.setInt(2, skill.getId());
+                stm.executeUpdate();
+                return true;
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+            return false;
+        }
+
+    }
+
+    public List<Skill> getUserSkills(String userId) {
+        List<Skill> skills = new ArrayList<>();
+        String sql = "SELECT s.id s.nom FROM skill s " +
+                "JOIN user_skill us ON s.id = us.skill_id " +
+                "WHERE us.user_id=?";
+
+        try (PreparedStatement stm = cnx.prepareStatement(sql)) {
+            stm.setString(1, userId);
+            try (ResultSet rs = stm.executeQuery()) {
+                while (rs.next()) {
+                    Skill skill = new Skill(rs.getInt("id"),rs.getString("nom"));
+                    skills.add(skill);
+                }
+            }
+        }catch (SQLException e){
+            e.printStackTrace();
+        }
+        return skills;
+    }
+
+
+
+
 
 
     public List<User> getUsersWithMatchingSkills(List<Skill> requiredSkills) {

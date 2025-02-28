@@ -1,7 +1,11 @@
 package controllers.auth;
 import controllers.BaseWindow;
+import entities.Skill;
 import entities.User;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,12 +18,15 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import service.AuthService;
+import service.EventService;
 import utils.FormValidation;
 import utils.TwilioApi;
 import utils.UI.NodeAnimation;
 import utils.UI.SceneSwitch;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SignUp {
 
@@ -66,7 +73,22 @@ public class SignUp {
     private TextField ageInput;
     @javafx.fxml.FXML
     private AnchorPane signUpPane2;
+    @javafx.fxml.FXML
+    private ComboBox<Skill> SkillsSelection;  // Specify type Skill
+    @javafx.fxml.FXML
+    private ListView<Skill> SkillBox;
+    @javafx.fxml.FXML
+    private AnchorPane skillsPane;
 
+    private User user =new User();
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 
     public Label getEmailError() {
         return emailError;
@@ -126,6 +148,10 @@ public class SignUp {
         NodeAnimation.FadeInEffect(SignUpAnchorPane);
         NodeAnimation.FadeInEffect(signUpPane2);
     }
+
+//    public boolean validateSkills(){
+//        // Retrieve and set selected skills
+//    };
 
 
     @Deprecated
@@ -216,7 +242,7 @@ public class SignUp {
 
     }
 
-    @Deprecated
+
     public boolean validateAge(KeyEvent keyEvent) {
         if (FormValidation.isValidAge(Integer.valueOf(ageInput.getText()))) {
             ageError.setVisible(false);
@@ -229,7 +255,6 @@ public class SignUp {
     }
 
 
-    @Deprecated
     public boolean validatePhoneNumber(KeyEvent keyEvent) {
         if (FormValidation.isValidPhoneNumber(phoneNumberInput.getText())) {
             phoneNumberError.setVisible(false);
@@ -249,40 +274,30 @@ public class SignUp {
     }
 
     public void onContinueRegistelClick(MouseEvent mouseEvent) throws IOException {
-        SignUp signup2 = SceneSwitch.switchScene((Pane) SignUpAnchorPane.getParent(),"/interfaces/auth/SignUp2.fxml");
+        if(validateEmail(null) && validatePassword(null) && validateConfirmPassword(null)){
+            user.setEmail(emailInput.getText());
+            user.setPassword(passwordInput.getText());
+            SignUp signup2 = SceneSwitch.switchScene((Pane) SignUpAnchorPane.getParent(),"/interfaces/auth/SignUp2.fxml");
+            signup2.setUser(user);
+        }else{
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("invalid inputs");
+            alert.show();
+        }
 
-        signup2.setEmailInput(emailInput);
-        signup2.setPasswordInput(passwordInput);
-        signup2.setConfirmPasswordInput(confirmPasswordInput);
-        signup2.setEmailError(emailError);
-        signup2.setPasswordError(passwordError);
-        signup2.setConfirmPasswordError(confirmPasswordError);
     }
 
     public void onBackToRegister1Click(MouseEvent mouseEvent) throws IOException {
         NodeAnimation.FadeOutEffect(signUpPane2);
         SignUp  signUp= SceneSwitch.switchScene((Pane) signUpPane2.getParent(),"/interfaces/auth/SignUp.fxml");
-
     }
 
 
     public void onContinueToVerifyClick(MouseEvent mouseEvent) throws IOException {
-        valid =validatePhoneNumber(null) && validateAge(null) && validateName(null) && validateSurname(null) && validateEmail(null)&& validatePassword(null)&&validateConfirmPassword(null);
-
-        System.out.println(valid);
-        if (valid) {
-            User user = new User();
-            user.setName(nameInput.getText());
-            user.setSurname(surnameInput.getText());
-            user.setAge(Integer.valueOf(ageInput.getText()));
-            user.setEmail(emailInput.getText());
-            user.setPassword(passwordInput.getText());
-            user.setPhoneNumber(phoneNumberInput.getText());
-            user.setBio(bioInput.getText());
             try{
                 TwilioApi.sendVerificationCode(user.getPhoneNumber());
-
-                VerifyUser verifyUser = SceneSwitch.switchScene((Pane) signUpPane2.getParent(),"/interfaces/auth/User_Verification_Page.fxml");
+                user.setSkills(SkillBox.getItems());
+                VerifyUser verifyUser = SceneSwitch.switchScene((Pane) skillsPane.getParent(),"/interfaces/auth/User_Verification_Page.fxml");
                 verifyUser.setUser(user);
             }catch (Exception e){
                 e.printStackTrace();
@@ -290,11 +305,67 @@ public class SignUp {
                 alert.setHeaderText(e.getMessage());
                 alert.show();
             }
+    }
+
+    public void setUpCompetences(){
+        EventService eventService = new EventService();
+
+        List<Skill> allSkills = eventService.getAllSkills();
+        ObservableList<Skill> skillsObservableList = FXCollections.observableArrayList(allSkills);
+        SkillsSelection.setItems(skillsObservableList);
+
+        // Display only the skill name in SkillsSelection
+        SkillsSelection.setCellFactory(param -> new ListCell<Skill>() {
+            @Override
+            protected void updateItem(Skill skill, boolean empty) {
+                super.updateItem(skill, empty);
+                setText(empty || skill == null ? null : skill.getName());
+            }
+        });
+
+        SkillsSelection.setButtonCell(new ListCell<Skill>() {
+            @Override
+            protected void updateItem(Skill skill, boolean empty) {
+                super.updateItem(skill, empty);
+                setText(empty || skill == null ? null : skill.getName());
+            }
+        });
+
+        // Add the selected skill to SkillBox when selected
+        SkillsSelection.setOnAction(event -> {
+            Skill selectedSkill = SkillsSelection.getValue();
+            if (selectedSkill != null && !SkillBox.getItems().contains(selectedSkill)) {
+                SkillBox.getItems().add(selectedSkill);
+            }
+        });
+
+        // Display only skill names in SkillBox
+        SkillBox.setCellFactory(param -> new ListCell<Skill>() {
+            @Override
+            protected void updateItem(Skill skill, boolean empty) {
+                super.updateItem(skill, empty);
+                setText(empty || skill == null ? null : skill.getName());
+            }
+        });
+    }
+
+
+    public void onContinueToCompetencesClick(MouseEvent mouseEvent) throws IOException {
+        if (validateAge(null) && validateName(null) && validatePhoneNumber(null) && validateSurname(null)){
+            user.setAge(Integer.parseInt(ageInput.getText()));
+            user.setPhoneNumber(phoneNumberInput.getText());
+            user.setSurname(surnameInput.getText());
+            user.setBio(bioInput.getText());
+            user.setName(nameInput.getText());
+            SignUp signup3 = SceneSwitch.switchScene((Pane) signUpPane2.getParent(),"/interfaces/auth/SignUp3.fxml");
+            signup3.setUser(user);
+            signup3.setUpCompetences();
         }
-        else {
+        else{
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("form not valid");
+            alert.setHeaderText("invalid inputs");
             alert.show();
         }
+
     }
 }

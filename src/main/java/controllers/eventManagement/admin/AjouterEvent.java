@@ -119,9 +119,7 @@ public class AjouterEvent {
         evenement.setDateFin(dateFinValue.atStartOfDay());
         evenement.setMaxParticipants(maxPart);
 
-        // Retrieve and set selected skills
-        List<Skill> selectedSkills = new ArrayList<>(SkillBox.getItems());
-        evenement.setSkillsRequired(selectedSkills);
+
 
         // Save the event using EventService
         EventService eventService = new EventService();

@@ -4,7 +4,6 @@
     import entities.Skill;
     import entities.User;
     import entities.UserSession;
-    import enums.Role;
     import enums.TypeEvenement;
     import utils.DataSource;
 
@@ -13,7 +12,6 @@
     import java.util.HashMap;
     import java.util.List;
     import java.util.Map;
-    import java.util.stream.Collectors;
 
     public class EventService implements IService<Evenement>{
         private Connection cnx;
@@ -375,7 +373,7 @@
 
 
         public void notifyUsersAboutNewEvent(Evenement event) {
-            UserServise userService = new UserServise();
+            UserService userService = new UserService();
             EmailService emailService = new EmailService();
 
             List<User> users = userService.getUsersWithMatchingSkills(event.getSkillsRequired());

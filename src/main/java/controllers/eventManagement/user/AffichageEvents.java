@@ -11,10 +11,8 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
-import service.EmailService;
 import service.EventService;
 import utils.UI.SceneSwitch;
-import service.UserServise;
 
 import java.io.IOException;
 import java.util.List;

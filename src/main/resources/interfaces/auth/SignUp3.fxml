@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="skillsPane" prefHeight="553.0" prefWidth="384.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.auth.SignUp">
+    <children>
+        <Text fill="#6433b9" layoutX="6.0" layoutY="55.0" text="🎯 Skills :" wrappingWidth="396.3027038574219">
+         <font>
+            <Font name="Arial" size="24.0" />
+         </font></Text>
+        <ComboBox fx:id="SkillsSelection" layoutX="170.0" layoutY="169.0" prefHeight="28.0" prefWidth="209.0" style="-fx-border-color: #865fc8; -fx-background-color: white; -fx-border-width: 0px 0px 2px 0px;" />
+        <ListView fx:id="SkillBox" layoutX="29.0" layoutY="235.0" prefHeight="219.0" prefWidth="350.0" style="-fx-border-color: #865fc8; -fx-border-width: 2px 0px 0px 0px;" />
+      <Label layoutX="29.0" layoutY="69.0" prefHeight="45.0" prefWidth="364.0" text="Add some Skills to get personalized feed based on your talents" wrapText="true">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <Label layoutX="29.0" layoutY="169.0" prefHeight="28.0" prefWidth="116.0" text="Add :">
+         <font>
+            <Font name="Arial" size="20.0" />
+         </font>
+      </Label>
+      <StackPane fx:id="continueToVerifyBTN" layoutX="349.0" layoutY="501.0" onMousePressed="#onContinueToVerifyClick">
+         <children>
+            <Rectangle arcHeight="5.0" fill="#865fc8" height="30.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 10; -fx-arc-height: 5;" width="30.0" />
+            <ImageView fitHeight="9.0" fitWidth="12.0">
+               <image>
+                  <Image url="@../../assets/icons/down_arrow.png" />
+               </image>
+            </ImageView>
+         </children>
+      </StackPane>
+    </children>
+
+
+</AnchorPane>

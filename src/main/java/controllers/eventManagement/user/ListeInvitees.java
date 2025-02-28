@@ -1,12 +1,10 @@
 package controllers.eventManagement.user;
 
-import service.UserServise ;
+import service.UserService;
 import entities.Evenement;
 import entities.User;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
-import javafx.event.Event;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -70,7 +68,7 @@ public class ListeInvitees {
     }
 
     private void loadInviteesForEvent(Evenement event) {
-        UserServise userService = new UserServise();
+        UserService userService = new UserService();
         List<User> invitees = userService.getUsersByEvent(event.getIdEvent()); // Récupérer les invités
 
         ObservableList<User> inviteeList = FXCollections.observableArrayList(invitees);

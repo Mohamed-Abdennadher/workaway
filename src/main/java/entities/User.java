@@ -3,9 +3,7 @@ package entities;
 import enums.Role;
 
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 public class User {
     private String id = null ;
@@ -21,11 +19,18 @@ public class User {
     private byte[] profile_photo  = null ;
     private byte[] cv  = null ;
     private String bio = null;
-    private List<Entreprise> following  = null ;
-    private List<Entreprise> representing =null ;
-    private Set<Role> roles;
+    private List<Entreprise> following  = new ArrayList<>() ;
+    private List<Entreprise> representing =new ArrayList<>() ;
+    private Set<Role> roles = new HashSet<Role>() ;
+    private List<Skill> skills = new ArrayList<>();
 
+    public List<Skill> getSkills() {
+        return skills;
+    }
 
+    public void setSkills(List<Skill> skills) {
+        this.skills = skills;
+    }
 
     public Set<Role> getRoles() {
         return roles;
@@ -78,6 +83,7 @@ public class User {
     public void setFollowing(List<Entreprise> following) {
         this.following = following;
     }
+
     public String getId() {
         return id;
     }

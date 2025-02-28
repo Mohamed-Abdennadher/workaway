@@ -12,7 +12,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.AuthService;
-import service.UserServise;
+import service.UserService;
 import utils.TwilioApi;
 import utils.UI.SceneSwitch;
 
@@ -89,8 +89,11 @@ public class VerifyUser {
         switch (status){
             case "approved" : {
                 authService.registerUser(user);
-                UserServise.getInstance().addUserRole(user,Role.USER);
-                UserServise.getInstance().verifyUser(user);
+                if(!user.getSkills().isEmpty()){
+                    UserService.getInstance().setUserSkills(user, user.getSkills());
+                }
+                UserService.getInstance().addUserRole(user,Role.USER);
+                UserService.getInstance().verifyUser(user);
                 Stage stage =SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", BaseWindow.width,BaseWindow.height);
                 SceneSwitch.closeWindow(VerifyPane.getScene().getWindow());
                 stage.setOnCloseRequest(event->{
@@ -125,4 +128,7 @@ public class VerifyUser {
         }
 
     }
+
+
+
 }

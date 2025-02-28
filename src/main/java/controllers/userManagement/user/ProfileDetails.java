@@ -1,6 +1,5 @@
 package controllers.userManagement.user;
 
-import controllers.BaseWindow;
 import entities.User;
 import entities.UserSession;
 import javafx.event.ActionEvent;
@@ -8,13 +7,12 @@ import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.input.MouseDragEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import service.UserServise;
+import service.UserService;
 import utils.FormValidation;
 import utils.UI.ImageConverter;
 import utils.UI.NodeAnimation;
@@ -22,7 +20,6 @@ import utils.UI.SceneSwitch;
 import utils.UI.ConfirmationDialog;
 import utils.UserDevice;
 
-import javax.imageio.ImageIO;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -172,7 +169,7 @@ public class ProfileDetails {
          boolean confirm = ConfirmationDialog.confirm("Confirmation","delete account?","Are you sure you want to delete this account?");
         if (confirm){
             try{
-                UserServise.getInstance().delete(user);
+                UserService.getInstance().delete(user);
                 Stage stage =SceneSwitch.setWindow("/interfaces/auth/Login.fxml","Login", UserDevice.screenWidth*0.6,UserDevice.screenHeight*0.8);
                 SceneSwitch.closeWindow(removeAccountBTN.getScene().getWindow());
                 stage.show();
@@ -199,7 +196,7 @@ public class ProfileDetails {
             boolean confirm = new ConfirmationDialog().confirm("Update","Update account?","Are you sure you want to update this account?");
             if (confirm){
                 try{
-                    UserServise.getInstance().update(user);
+                    UserService.getInstance().update(user);
                     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
                     alert.setHeaderText("update Successful");
                     alert.show();

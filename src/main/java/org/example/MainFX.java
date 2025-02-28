@@ -5,10 +5,8 @@ import controllers.auth.Parent_Login_SignUp;
 import javafx.application.Application;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-import org.java_websocket.client.WebSocketClient;
 import service.AuthService;
 import service.EmailService;
-import service.UserServise;
 import utils.DataSource;
 import utils.UI.SceneSwitch;
 import utils.WebSocketConnection;
@@ -51,9 +49,9 @@ public class MainFX extends Application {
                 stage.show();
 
             }
-      EmailService emailService = new EmailService();
-        emailService.sendEmail("mohamedomar.mrabet@esprit.tn", "Test Email", "This is a test email from Workaway!");
-        emailService.sendEmail("projflutterflow@gmail.com   ", "Test Email", "This is a test email from Workaway!");
+//      EmailService emailService = new EmailService();
+//        emailService.sendEmail("mohamedomar.mrabet@esprit.tn", "Test Email", "This is a test email from Workaway!");
+//        emailService.sendEmail("projflutterflow@gmail.com   ", "Test Email", "This is a test email from Workaway!");
 
 
     }

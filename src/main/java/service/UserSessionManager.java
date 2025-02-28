@@ -13,7 +13,7 @@ import java.util.List;
 //singleton
 public class UserSessionManager implements CrudInterface<UserSession> {
     private Connection cnx;
-    private final UserServise userServise = UserServise.getInstance();
+    private final UserService userService = UserService.getInstance();
     private static UserSessionManager instance; // Singleton instance
 
 
@@ -99,7 +99,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
                     if (rs.getTimestamp("expiration_time") != null) {
                         session.setExpiration_time(rs.getTimestamp("expiration_time").toLocalDateTime());
                     }
-                    session.setUser(userServise.findById(rs.getString("user_id")));
+                    session.setUser(userService.findById(rs.getString("user_id")));
                 }
             }
         } catch (SQLException e) {
@@ -125,7 +125,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
                     if (rs.getTimestamp("expiration_time") != null) {
                         session.setExpiration_time(rs.getTimestamp("expiration_time").toLocalDateTime());
                     }
-                    session.setUser(userServise.findById(rs.getString("user_id")));
+                    session.setUser(userService.findById(rs.getString("user_id")));
                 }
             }
         } catch (SQLException e) {
@@ -152,7 +152,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
                 if (rs.getTimestamp("expiration_time") != null) {
                     session.setExpiration_time(rs.getTimestamp("expiration_time").toLocalDateTime());
                 }
-                session.setUser(userServise.findById(rs.getString("user_id")));
+                session.setUser(userService.findById(rs.getString("user_id")));
 
                 sessions.add(session);
             }
