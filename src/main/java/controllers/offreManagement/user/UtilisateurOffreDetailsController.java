@@ -2,26 +2,34 @@ package controllers.offreManagement.user;
 
 import entities.Entreprise;
 import entities.Offre;
+import entities.User;
+import entities.UserSession;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import service.OfferService;
 import utils.UI.SceneSwitch;
+
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class UtilisateurOffreDetailsController {
 
     @FXML
     private Label labelTitre, labelDescription, labelSalaire, labelTypeContrat, labelLocalisation,
-            labelDatePub, labelDateExp, labelEntrepriseNom, labelNbrEmployes; // ✅ Added new label
+            labelDatePub, labelDateExp, labelEntrepriseNom, labelNbrEmployes;
 
     @FXML
     private Button joinButton;
 
     private Offre currentOffre;
-    private boolean isJoined = false;
+    private boolean isJoined = false;  // ✅ Track user status
     @FXML
     private AnchorPane rootPane;
+
+    private final OfferService offerService = new OfferService();
+    private final User loggedInUser = UserSession.getInstance().getUser();  // ✅ Get the logged-in user
 
     public void setOffreDetails(Offre offre, Entreprise entreprise) {
         this.currentOffre = offre;
@@ -33,46 +41,53 @@ public class UtilisateurOffreDetailsController {
         labelLocalisation.setText("Localisation: " + offre.getLocalisation());
         labelDatePub.setText("Publiée le: " + offre.getDate_pub());
         labelDateExp.setText("Expire le: " + offre.getDate_exp());
-        labelNbrEmployes.setText("Nombre d'employés requis: " + offre.getNbr_employes_requis()); // ✅ Added this line
+        labelNbrEmployes.setText("Nombre d'employés requis: " + offre.getNbr_employes_requis());
 
         if (entreprise != null) {
             labelEntrepriseNom.setText("Entreprise: " + entreprise.getNom_entreprise());
         } else {
             labelEntrepriseNom.setText("Entreprise: Inconnue");
         }
+
+        // ✅ Check if user has already joined the offer
+        try {
+            isJoined = offerService.isUserJoined(loggedInUser.getId(), currentOffre.getId_offre());  // 🔄 Fixed usage
+            updateJoinButton();
+        } catch (SQLException e) {
+            System.out.println("❌ Error checking join status: " + e.getMessage());
+        }
+
     }
 
+    // ✅ Handle Join/Unjoin Click
     @FXML
     private void toggleJoin() {
-        isJoined = !isJoined;
-        joinButton.setText(isJoined ? "Unjoin" : "Join");
+        try {
+            if (isJoined) {
+                offerService.unjoinOffer(loggedInUser.getId(), currentOffre.getId_offre());
+                isJoined = false;
+            } else {
+                offerService.joinOffer(loggedInUser.getId(), currentOffre.getId_offre());
+                isJoined = true;
+            }
+            updateJoinButton();
+
+        } catch (SQLException e) {
+            System.out.println("❌ Error updating join status: " + e.getMessage());
+        }
+    }
+
+    // ✅ Update Button Text
+    private void updateJoinButton() {
+        if (isJoined) {
+            joinButton.setText("Unjoin");
+        } else {
+            joinButton.setText("Join");
+        }
     }
 
     @FXML
     private void goBack() throws IOException {
-        // ✅ Find the closest AnchorPane parent
-        AnchorPane parentPane = findParentAnchorPane(joinButton);
-
-        // ✅ Switch the scene within the correct parent container
-        UtilisateurOffresController controller = SceneSwitch.switchScene(
-                parentPane, "/interfaces/offreManagement/I_A_UtilisateurOffres.fxml"
-        );
-
-        // ✅ If necessary, refresh the offers list
-        if (controller != null) {
-            controller.initialize(); // Reload the list of offers
-        } else {
-            System.out.println("❌ Failed to load UtilisateurOffresController!");
-        }
-    }
-
-    /**
-     * ✅ Finds the closest AnchorPane in the parent hierarchy.
-     */
-    private AnchorPane findParentAnchorPane(javafx.scene.Node node) {
-        while (node != null && !(node instanceof AnchorPane)) {
-            node = node.getParent();
-        }
-        return (AnchorPane) node;
+        SceneSwitch.switchScene(rootPane, "/interfaces/offreManagement/I_A_UtilisateurOffres.fxml");
     }
 }

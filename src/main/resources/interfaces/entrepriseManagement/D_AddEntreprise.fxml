@@ -10,13 +10,13 @@
 
 <AnchorPane fx:id="addEntreprisePagee" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.user.AddEntrepriseController">
 
-    <!-- Main Content Wrapper -->
+
     <VBox fx:id="addEntreprisePage" alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="646.0" prefWidth="900.0" spacing="15" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
 
-        <!-- Title -->
+
         <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Ajouter une Nouvelle Entreprise" />
 
-        <!-- Form Fields -->
+
         <VBox alignment="CENTER" spacing="10">
             <TextField fx:id="nomField" promptText="Nom de l'entreprise" styleClass="text-field-custom" />
             <TextField fx:id="emailField" promptText="Email de contact" styleClass="text-field-custom" />
@@ -27,7 +27,7 @@
             <TextArea fx:id="descriptionField" promptText="Description" styleClass="text-area-custom" />
         </VBox>
 
-        <!-- Buttons -->
+
         <HBox alignment="CENTER" spacing="15">
             <Button onAction="#handleAjouter" styleClass="button-ajouter" text="Ajouter" />
             <Button onAction="#handleAnnuler" styleClass="button-annuler" text="Annuler" />

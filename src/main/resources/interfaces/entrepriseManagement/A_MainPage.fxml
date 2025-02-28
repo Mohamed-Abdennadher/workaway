@@ -7,12 +7,12 @@
 
 <AnchorPane fx:id="baseContainer" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.MainPageController">
 
-    <!-- Middle Section -->
+
     <VBox alignment="CENTER" layoutX="400.0" layoutY="150.0" spacing="20">
-        <!-- Title -->
+
         <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Hello World !" />
 
-        <!-- Buttons for navigation -->
+
         <Button onAction="#goToAdminPage" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;                        -fx-background-color: linear-gradient(to bottom, #5c24a1, #411091);                        -fx-border-radius: 10px; -fx-padding: 10px 20px;" text="Admin" />
 
         <Button onAction="#goToUtilisateurPage" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;                        -fx-background-color: linear-gradient(to bottom, #7749b0, #5c24a1);                        -fx-border-radius: 10px; -fx-padding: 10px 20px;" text="Utilisateur" />

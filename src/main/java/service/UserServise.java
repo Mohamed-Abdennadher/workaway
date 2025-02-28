@@ -14,10 +14,14 @@ import java.util.*;
 //Singleton
 public class UserServise implements CrudInterface<User> {
     private Connection cnx ;
-    private static UserServise instance; // Singleton instance
+    private static UserServise instance;
+
+
     public UserServise() {
         this.cnx = DataSource.getInstance().getConnection();
     }
+
+
     public static UserServise getInstance() {
         if (instance == null) {
             instance = new UserServise();
@@ -388,7 +392,6 @@ public class UserServise implements CrudInterface<User> {
                 }
             }
         }
-        System.out.println(roles);
         return roles;
     }
 
@@ -423,6 +426,132 @@ public class UserServise implements CrudInterface<User> {
         return users;
     }
 
+    public boolean updateUserRole(String userId, Role newRole) {
+        String deleteOldRolesQuery = "DELETE FROM user_roles WHERE user_id = ?";
+        String insertNewRoleQuery = "INSERT INTO user_roles (user_id, role_id) VALUES (?, ?)";
+
+        try {
+            cnx.setAutoCommit(false); // Start transaction
+
+            // ✅ Step 1: Get the current roles before deleting
+            Set<Role> currentRoles = getRolesByUserId(userId);
+            System.out.println("🔎 Current user roles: " + currentRoles);
+
+            // ✅ Step 2: If user already has the correct role, skip update
+            if (currentRoles.contains(newRole) && currentRoles.size() == 1) {
+                System.out.println("✅ User already has the role " + newRole + ". No update needed.");
+                return true;
+            }
+
+            // ✅ Step 3: Delete all existing roles
+            PreparedStatement deleteStatement = cnx.prepareStatement(deleteOldRolesQuery);
+            deleteStatement.setString(1, userId);
+            deleteStatement.executeUpdate();
+            System.out.println("🗑️ Deleted old roles.");
+
+            // ✅ Step 4: Insert the new role
+            PreparedStatement insertStatement = cnx.prepareStatement(insertNewRoleQuery);
+            insertStatement.setString(1, userId);
+            insertStatement.setInt(2, newRole.getId());
+            insertStatement.executeUpdate();
+            System.out.println("✅ New role " + newRole + " assigned.");
+
+            // ✅ Step 5: Commit transaction
+            cnx.commit();
+
+            // ✅ Step 6: Verify role update
+            Set<Role> updatedRoles = getRolesByUserId(userId);
+            System.out.println("🔄 DEBUG: Updated user roles in DB: " + updatedRoles);
+
+            // ✅ Step 7: Refresh session
+            User updatedUser = findById(userId);
+            if (updatedUser != null) {
+                UserSession.getInstance().setUser(updatedUser);
+                System.out.println("✅ User session updated: " + updatedUser.getRoles());
+            } else {
+                System.out.println("❌ Failed to refresh user session.");
+            }
+
+            return updatedRoles.contains(newRole);
+
+        } catch (SQLException e) {
+            try {
+                cnx.rollback(); // Rollback transaction on failure
+                System.out.println("❌ Transaction rolled back due to an error.");
+            } catch (SQLException rollbackException) {
+                rollbackException.printStackTrace();
+            }
+            e.printStackTrace();
+            return false;
+        } finally {
+            try {
+                cnx.setAutoCommit(true); // Restore auto-commit mode
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+
+    // ✅ Get users who applied for an offer
+    public List<User> getUsersByOffer(int offerId) throws SQLException {
+        List<User> users = new ArrayList<>();
+        String query = "SELECT u.id, u.name, u.email, uo.status FROM users u " +
+                "JOIN user_offers uo ON u.id = uo.user_id " +
+                "WHERE uo.offre_id = ?";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setInt(1, offerId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                User user = new User();
+                user.setId(rs.getString("id"));
+                user.setName(rs.getString("name"));
+                user.setEmail(rs.getString("email"));
+
+                // ✅ Fetch status correctly
+                String status = rs.getString("status");
+                if (status == null || status.trim().isEmpty()) {
+                    status = "En cours"; // Default value if null
+                }
+                user.setStatus(status);
+
+                users.add(user);
+            }
+        }
+        return users;
+    }
+
+
+
+    // ✅ Update application status
+    public void updateApplicationStatus(String userId, int offerId, String status) throws SQLException {
+        String query = "UPDATE user_offers SET status = ? WHERE user_id = ? AND offre_id = ?";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setString(1, status);
+            stmt.setString(2, userId);
+            stmt.setInt(3, offerId);
+            stmt.executeUpdate();
+        }
+    }
+
+    // ✅ Get application status
+    public String getApplicationStatus(String userId, int offerId) throws SQLException {
+        String query = "SELECT status FROM user_offers WHERE user_id = ? AND offre_id = ?";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setString(1, userId);
+            stmt.setInt(2, offerId);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getString("status");
+            }
+        }
+        return "En cours"; // ✅ Default status
+    }
 
 
 

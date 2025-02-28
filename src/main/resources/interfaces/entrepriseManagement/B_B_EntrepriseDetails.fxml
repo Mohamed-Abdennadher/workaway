@@ -8,13 +8,13 @@
 
 <AnchorPane fx:id="entrepriseDetailsPagee" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.user.EntrepriseDetailsController">
 
-    <!-- Main Content Wrapper -->
+
     <VBox fx:id="entrepriseDetailsPage" alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="646.0" prefWidth="900.0" spacing="15" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
 
-        <!-- Title -->
+
         <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Détails de l'Entreprise ADMIN" />
 
-        <!-- Entreprise Details -->
+
         <Label fx:id="labelNomEntreprise" styleClass="label" text="Nom: " />
         <Label fx:id="labelEmail" styleClass="label" text="Email: " />
         <Label fx:id="labelTelephone" styleClass="label" text="Téléphone: " />
@@ -23,7 +23,7 @@
         <Label fx:id="labelSiteWeb" styleClass="label" text="Site Web: " />
         <Label fx:id="labelDescription" text="Description:" />
 
-        <!-- Buttons -->
+
         <HBox spacing="10">
             <Button onAction="#handleModifier" styleClass="button-modifier" text="Modifier" />
             <Button onAction="#handleSupprimer" styleClass="button-supprimer" text="Supprimer" />

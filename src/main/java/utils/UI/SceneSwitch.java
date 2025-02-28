@@ -24,7 +24,7 @@ public class SceneSwitch {
         childrenList.clear();
         childrenList.add(nextAnchorPane);
 
-        return loader.getController();  // Correctly return the controller
+        return loader.getController();
 
     }
 
@@ -35,21 +35,21 @@ public class SceneSwitch {
 
     public static void openWindow(String fxmlFile, String title) {
         try {
-            // Load the FXML file
+
             FXMLLoader loader = new FXMLLoader(SceneSwitch.class.getResource(fxmlFile));
             Parent root = loader.load();
-            // Create a new Stage (window)
+
             Stage stage = new Stage();
-            stage.setTitle(title); // Set window title
-            stage.setScene(new Scene(root)); // Set the scene
+            stage.setTitle(title);
+            stage.setScene(new Scene(root));
             stage.setOnCloseRequest(event -> {
                 System.out.println("closing window");
-                event.consume(); // Prevent default close action
+                event.consume();
                 System.out.println(UserServise.getInstance());
                 AuthService.getInstance().logOff();
                 stage.close();
             });
-            stage.show(); // Show the new window
+            stage.show();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -57,14 +57,14 @@ public class SceneSwitch {
 
     public static void addScene(AnchorPane parentPane, String fxmlFile) {
         try {
-            // Load the new AnchorPane from FXML
+
             FXMLLoader loader = new FXMLLoader(SceneSwitch.class.getResource(fxmlFile));
             AnchorPane newPane = loader.load();
 
-            // Add the new AnchorPane as a child
+
             parentPane.getChildren().add(newPane);
 
-            // Optional: Adjust anchors to make it fit inside the parent
+
             AnchorPane.setTopAnchor(newPane, 0.0);
             AnchorPane.setBottomAnchor(newPane, 0.0);
             AnchorPane.setLeftAnchor(newPane, 0.0);

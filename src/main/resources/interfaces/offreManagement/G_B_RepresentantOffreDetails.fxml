@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
 <AnchorPane fx:id="rootPane" prefWidth="900.0" prefHeight="700.0"
             style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
@@ -10,11 +10,9 @@
 
     <VBox alignment="CENTER" spacing="15" prefHeight="646.0" prefWidth="900.0">
 
-        <!-- Title -->
         <Label text="Détails de l'Offre"
                style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
-        <!-- Offer Details -->
         <VBox spacing="10" alignment="CENTER">
             <Label fx:id="labelTitre" text="Titre: " styleClass="label" />
             <Label fx:id="labelDescription" text="Description: " styleClass="label" />
@@ -23,10 +21,31 @@
             <Label fx:id="labelLocalisation" text="Localisation: " styleClass="label" />
             <Label fx:id="labelDatePub" text="Publiée le: " styleClass="label" />
             <Label fx:id="labelDateExp" text="Expire le: " styleClass="label" />
-            <Label fx:id="labelNbrEmployes" text="Nombre d'employés requis: " styleClass="label" /> <!-- ✅ Added -->
+            <Label fx:id="labelNbrEmployes" text="Nombre d'employés requis: " styleClass="label" />
         </VBox>
 
-        <!-- Buttons -->
+        <Label text="Utilisateurs ayant postulé"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+        <!-- 🔍 Recherche par Nom -->
+        <TextField fx:id="searchField" promptText="Rechercher un utilisateur..."
+                   style="-fx-border-color: #5c24a1; -fx-border-radius: 5px; -fx-padding: 5px; width: 600px;" />
+
+        <!-- ⬇️ Tri par Statut -->
+        <ComboBox fx:id="sortBox" promptText="Trier par statut..."
+                  style="-fx-border-color: #5c24a1; -fx-border-radius: 5px; width: 300px;" />
+
+        <ListView fx:id="userListView" prefHeight="150" prefWidth="800" />
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button fx:id="entretienButton" text="Passer au Entretien" onAction="#passerEntretien"
+                    style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"
+                    disable="true"/>
+            <Button fx:id="refuserButton" text="Refuser" onAction="#refuserUser"
+                    style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;"
+                    disable="true"/>
+        </HBox>
+
         <HBox spacing="15" alignment="CENTER">
             <Button fx:id="modifierButton" text="Modifier" onAction="#modifierOffre" styleClass="button-modifier" />
             <Button fx:id="supprimerButton" text="Supprimer" onAction="#supprimerOffre" styleClass="button-supprimer" />

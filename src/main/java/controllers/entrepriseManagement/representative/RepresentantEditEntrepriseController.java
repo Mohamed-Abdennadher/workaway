@@ -28,12 +28,12 @@ public class RepresentantEditEntrepriseController {
     private Entreprise entreprise;
     private EntrepriseService entrepriseService = new EntrepriseService();
 
-    // **Regular Expressions for Validation**
+
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,6}$");
     private static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{8}$"); // Exactly 8 digits
     private static final Pattern WEBSITE_PATTERN = Pattern.compile("^(https?://)?(www\\.)?[a-zA-Z0-9-]+\\.[a-zA-Z]{2,6}(/.*)?$");
 
-    // **Set entreprise details before modification**
+
     public void setEntrepriseDetails(Entreprise entreprise) {
         this.entreprise = entreprise;
         nomField.setText(entreprise.getNom_entreprise());
@@ -47,12 +47,12 @@ public class RepresentantEditEntrepriseController {
 
     @FXML
     private void handleModifier() {
-        // ✅ Validate input fields before updating
+
         if (!validateInputs()) {
             return;
         }
 
-        // ✅ Check uniqueness before updating (ignore current entreprise's data)
+
         if (!entreprise.getEmail_contact().equals(emailField.getText()) && entrepriseService.existsByEmail(emailField.getText())) {
             showAlert("Erreur", "Cet email existe déjà. Veuillez en choisir un autre.", Alert.AlertType.ERROR);
             return;
@@ -66,7 +66,7 @@ public class RepresentantEditEntrepriseController {
             return;
         }
 
-        // ✅ Update entreprise details
+
         entreprise.setNom_entreprise(nomField.getText());
         entreprise.setEmail_contact(emailField.getText());
         entreprise.setTel_contact(telField.getText());
@@ -75,12 +75,12 @@ public class RepresentantEditEntrepriseController {
         entreprise.setSite_web(siteWebField.getText());
         entreprise.setDescription(descriptionField.getText());
 
-        // ✅ Save the updated entreprise to the database
+
         entrepriseService.modifier(entreprise);
 
         showAlert("Succès", "Entreprise mise à jour avec succès !", Alert.AlertType.INFORMATION);
 
-        // ✅ Return to entreprise details page
+
         returnToDetailsPage();
     }
 
@@ -89,16 +89,16 @@ public class RepresentantEditEntrepriseController {
         try {
             System.out.println("✅ Returning to RepresentantDetails Page...");
 
-            // ✅ Fetch the updated entreprise details
+
             Entreprise updatedEntreprise = entrepriseService.getById(entreprise.getId_entreprise());
 
-            // ✅ Ensure the rootPane is correctly linked
+
             if (rootPane == null) {
                 System.out.println("❌ Error: rootPane is NULL!");
                 return;
             }
 
-            // ✅ Switch scene and pass updated entreprise data
+
             RepresentantDetailsController controller = SceneSwitch.switchScene(
                     rootPane, "/interfaces/entrepriseManagement/F_B_RepresentantDetails.fxml"
             );
@@ -118,21 +118,21 @@ public class RepresentantEditEntrepriseController {
         }
     }
 
-    // ✅ Use SceneSwitch for smooth scene transition
+
     private void returnToDetailsPage() {
         try {
             System.out.println("✅ Returning to RepresentantDetails Page...");
 
-            // ✅ Fetch the updated entreprise details
+
             Entreprise updatedEntreprise = entrepriseService.getById(entreprise.getId_entreprise());
 
-            // ✅ Ensure the rootPane is correctly linked
+
             if (rootPane == null) {
                 System.out.println("❌ Error: rootPane is NULL!");
                 return;
             }
 
-            // ✅ Switch scene and pass updated entreprise data
+
             RepresentantDetailsController controller = SceneSwitch.switchScene(
                     rootPane, "/interfaces/entrepriseManagement/F_B_RepresentantDetails.fxml"
             );
@@ -152,9 +152,7 @@ public class RepresentantEditEntrepriseController {
         }
     }
 
-    /**
-     * ✅ **Validates all inputs before updating.**
-     */
+
     private boolean validateInputs() {
         if (nomField.getText().isEmpty() || emailField.getText().isEmpty() || telField.getText().isEmpty()
                 || secteurField.getText().isEmpty() || adresseField.getText().isEmpty()
@@ -181,9 +179,6 @@ public class RepresentantEditEntrepriseController {
         return true;
     }
 
-    /**
-     * ✅ Displays an alert message.
-     */
     private void showAlert(String title, String message, Alert.AlertType type) {
         Alert alert = new Alert(type, message, ButtonType.OK);
         alert.setTitle(title);

@@ -5,35 +5,51 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
 
+<?import javafx.scene.chart.PieChart?>
 <AnchorPane fx:id="offreDetailsPagee" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.offreManagement.user.OffreDetailsController">
 
-    <!-- Main Content Wrapper -->
-    <VBox fx:id="offreDetailsPage" alignment="CENTER" layoutX="50.0" layoutY="50.0" prefHeight="600.0" prefWidth="800.0" spacing="10" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef); -fx-border-radius: 10px; -fx-padding: 20px;">
 
-        <!-- Title -->
-        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Détails de l'Offre Adminnn" />
+    <VBox fx:id="offreDetailsPage" alignment="CENTER" layoutX="50.0" layoutY="30.0" prefHeight="640.0" prefWidth="800.0" spacing="15"
+          style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef); -fx-border-radius: 10px; -fx-padding: 20px; -fx-border-color: #5c24a1; -fx-border-width: 2px;">
 
-        <!-- Offer Details -->
-        <Label fx:id="labelTitre" styleClass="label" text="Titre: " />
-        <Label fx:id="labelDescription" styleClass="label" text="Description: " />
-        <Label fx:id="labelSalaire" styleClass="label" text="Salaire: " />
-        <Label fx:id="labelTypeContrat" styleClass="label" text="Type de Contrat: " />
-        <Label fx:id="labelLocalisation" styleClass="label" text="Localisation: " />
-        <Label fx:id="labelDatePub" styleClass="label" text="Date de Publication: " />
-        <Label fx:id="labelDateExp" styleClass="label" text="Date d'Expiration: " />
-        <Label fx:id="labelNbrEmployesRequis" text="Nombre d'employés requis:" />
-        <Label fx:id="labelEntrepriseId" styleClass="label" text="ID Entreprise: " />
-        <Label fx:id="labelEntrepriseNom" styleClass="label" text="Nom Entreprise: " />
 
-        <!-- Buttons Section -->
-        <HBox alignment="CENTER" spacing="10">
-            <Button fx:id="modifierButton" onAction="#modifierOffre" styleClass="button-modifier" text="Modifier" />
-            <Button fx:id="supprimerButton" onAction="#supprimerOffre" styleClass="button-supprimer" text="Supprimer" />
+        <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Détails de l'Offre Admin" />
+
+
+        <VBox spacing="5" alignment="CENTER_LEFT">
+            <Label fx:id="labelTitre" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Titre: " />
+            <Label fx:id="labelDescription" style="-fx-font-size: 14px;" text="Description: " />
+            <Label fx:id="labelSalaire" text="Salaire: " />
+            <Label fx:id="labelTypeContrat" text="Type de Contrat: " />
+            <Label fx:id="labelLocalisation" text="Localisation: " />
+            <Label fx:id="labelDatePub" text="Date de Publication: " />
+            <Label fx:id="labelDateExp" text="Date d'Expiration: " />
+            <Label fx:id="labelNbrEmployesRequis" text="Nombre d'employés requis:" />
+
+            <Label fx:id="labelEntrepriseNom" text="Nom Entreprise: " />
+        </VBox>
+
+
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Statistique d'utilisateurs age ayant postulé" />
+
+        <PieChart fx:id="offreUserStatsChart" layoutX="250" layoutY="400" prefHeight="250" prefWidth="500"/>
+
+
+        <VBox fx:id="userListContainer" spacing="8" alignment="CENTER" prefWidth="780.0" style="-fx-padding: 10px;">
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Utilisateurs ayant postulé :" />
+            <VBox fx:id="userApplications" spacing="5" alignment="CENTER_LEFT" style="-fx-background-color: #f5f2fa; -fx-border-color: #5c24a1; -fx-border-radius: 5px; -fx-padding: 10px; -fx-pref-width: 750;">
+                <!-- User entries will be dynamically added here -->
+            </VBox>
+        </VBox>
+
+
+        <HBox alignment="CENTER" spacing="15">
+            <Button fx:id="modifierButton" onAction="#modifierOffre" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-font-weight: bold;" text="Modifier" />
+            <Button fx:id="supprimerButton" onAction="#supprimerOffre" style="-fx-background-color: #a12424; -fx-text-fill: white; -fx-font-weight: bold;" text="Supprimer" />
+            <Button fx:id="goBackButton" onAction="#goBack" style="-fx-background-color: #333333; -fx-text-fill: white; -fx-font-weight: bold;" text="Retour" />
         </HBox>
-
-        <!-- Back Button -->
-        <Button fx:id="goBackButton" onAction="#goBack" styleClass="button-retour" text="Retour" />
 
     </VBox>
 

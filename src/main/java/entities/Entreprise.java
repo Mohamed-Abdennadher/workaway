@@ -12,7 +12,7 @@ public class Entreprise {
     private String adresse;
     private String site_web;
     private String description;
-    private int id_utilisateur;
+    private String id_user;
 
 
     public int getId_entreprise() {
@@ -79,12 +79,12 @@ public class Entreprise {
         this.description = description;
     }
 
-    public int getId_utilisateur() {
-        return id_utilisateur;
+    public String getId_user() {
+        return id_user;
     }
 
-    public void setId_utilisateur(int id_utilisateur) {
-        this.id_utilisateur = id_utilisateur;
+    public void setId_user(String id_user) {
+        this.id_user = id_user;
     }
 
     @Override
@@ -92,12 +92,12 @@ public class Entreprise {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Entreprise that = (Entreprise) o;
-        return id_entreprise == that.id_entreprise && id_utilisateur == that.id_utilisateur && Objects.equals(nom_entreprise, that.nom_entreprise) && Objects.equals(email_contact, that.email_contact) && Objects.equals(tel_contact, that.tel_contact) && Objects.equals(secteur_activite, that.secteur_activite) && Objects.equals(adresse, that.adresse) && Objects.equals(site_web, that.site_web) && Objects.equals(description, that.description);
+        return id_entreprise == that.id_entreprise && id_user == that.id_user && Objects.equals(nom_entreprise, that.nom_entreprise) && Objects.equals(email_contact, that.email_contact) && Objects.equals(tel_contact, that.tel_contact) && Objects.equals(secteur_activite, that.secteur_activite) && Objects.equals(adresse, that.adresse) && Objects.equals(site_web, that.site_web) && Objects.equals(description, that.description);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id_entreprise, nom_entreprise, email_contact, tel_contact, secteur_activite, adresse, site_web, description, id_utilisateur);
+        return Objects.hash(id_entreprise, nom_entreprise, email_contact, tel_contact, secteur_activite, adresse, site_web, description, id_user);
     }
 
     @Override
@@ -111,7 +111,7 @@ public class Entreprise {
                 ", adresse='" + adresse + '\'' +
                 ", site_web='" + site_web + '\'' +
                 ", description='" + description + '\'' +
-                ", id_utilisateur=" + id_utilisateur +
+                ", id_user=" + id_user +
                 '}';
     }
 }

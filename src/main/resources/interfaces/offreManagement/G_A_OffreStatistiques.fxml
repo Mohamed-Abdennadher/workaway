@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane fx:id="statsPage" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.offreManagement.admin.OffreStatistiquesController">
+
+    <Label fx:id="totalOffresLabel" layoutX="50" layoutY="20" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Total Offres: 0" />
+
+    <PieChart fx:id="offresByContractChart" layoutX="50" layoutY="70" prefHeight="300" prefWidth="400" />
+
+    <PieChart fx:id="offresByStatusChart" layoutX="500" layoutY="70" prefHeight="300" prefWidth="400" />
+
+    <!-- Fixed BarChart initialization issue -->
+    <BarChart fx:id="salaryByContractChart" layoutX="250" layoutY="400" prefHeight="250" prefWidth="500">
+        <xAxis>
+            <CategoryAxis fx:id="categoryAxis" label="Type de Contrat" />
+        </xAxis>
+        <yAxis>
+            <NumberAxis fx:id="numberAxis" label="Salaire Moyen (€)" />
+        </yAxis>
+    </BarChart>
+
+    <!-- Retour Button -->
+    <Button fx:id="btnRetour" layoutX="459.0" layoutY="659.0" onAction="#handleRetour" prefHeight="26.0" prefWidth="82.0" text="Retour" />
+</AnchorPane>

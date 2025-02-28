@@ -1,6 +1,9 @@
 package controllers.entrepriseManagement.representative;
 
 import entities.Entreprise;
+import entities.User;
+import entities.UserSession;
+import enums.Role;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -8,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import service.EntrepriseService;
+import service.UserServise;
 import utils.UI.SceneSwitch;
 
 import java.io.IOException;
@@ -16,23 +20,24 @@ import java.util.Optional;
 public class RepresentantDetailsController {
 
     private Entreprise entreprise;
-    private EntrepriseService entrepriseService = new EntrepriseService();
+    private final EntrepriseService entrepriseService = new EntrepriseService();
+    private final UserServise userService = UserServise.getInstance();
 
     @FXML
     private Label labelNomEntreprise, labelEmail, labelTelephone, labelSecteur, labelAdresse,
-            labelSiteWeb, labelDescription; // ✅ Added description label
+            labelSiteWeb, labelDescription;
 
     @FXML
     private AnchorPane rootPane;
     @FXML
     private VBox representantDetailsPage;
 
-    // Method to set entreprise details
+
     public void setEntrepriseDetails(Entreprise entreprise) {
-        // Fetch latest entreprise details from the database
+
         this.entreprise = entrepriseService.getById(entreprise.getId_entreprise());
 
-        // Update UI with fresh data
+
         if (this.entreprise != null) {
             labelNomEntreprise.setText("Nom: " + this.entreprise.getNom_entreprise());
             labelEmail.setText("Email: " + this.entreprise.getEmail_contact());
@@ -40,7 +45,7 @@ public class RepresentantDetailsController {
             labelSecteur.setText("Secteur: " + this.entreprise.getSecteur_activite());
             labelAdresse.setText("Adresse: " + this.entreprise.getAdresse());
             labelSiteWeb.setText("Site Web: " + this.entreprise.getSite_web());
-            labelDescription.setText("Description: " + this.entreprise.getDescription()); // ✅ Added description
+            labelDescription.setText("Description: " + this.entreprise.getDescription());
         } else {
             showAlert("Erreur", "Entreprise introuvable après la modification.", Alert.AlertType.ERROR);
         }
@@ -100,26 +105,39 @@ public class RepresentantDetailsController {
         Optional<ButtonType> result = confirmAlert.showAndWait();
 
         if (result.isPresent() && result.get() == ButtonType.OK) {
+
+            User loggedInUser = UserSession.getInstance().getUser();
+
+
             entrepriseService.supprimer(entreprise.getId_entreprise());
+
+
+            userService.updateUserRole(loggedInUser.getId(), Role.USER);
+            loggedInUser.getRoles().clear();
+            loggedInUser.getRoles().add(Role.USER);
+
+
             showAlert("Succès", "Entreprise supprimée avec succès. Vous allez être redirigé vers la page principale.", Alert.AlertType.INFORMATION);
-            returnToMainPage();
+
+
+            returnToUserOfferPage();
         }
     }
 
-    private void returnToMainPage() {
+    private void returnToUserOfferPage() {
         try {
-            System.out.println("✅ Redirecting to Main Page...");
+            System.out.println("✅ Redirecting to User Offer Page...");
 
             if (rootPane == null) {
                 System.out.println("❌ Error: rootPane is NULL!");
                 return;
             }
 
-            SceneSwitch.switchScene(rootPane, "/interfaces/entrepriseManagement/A_MainPage.fxml");
+            SceneSwitch.switchScene(rootPane, "/interfaces/offreManagement/I_A_UtilisateurOffres.fxml");
 
         } catch (IOException e) {
             showAlert("Erreur", "Échec du retour à la page principale.", Alert.AlertType.ERROR);
-            System.out.println("❌ Error: Unable to return to Main Page!");
+            System.out.println("❌ Error: Unable to return to User Offer Page!");
             e.printStackTrace();
         }
     }

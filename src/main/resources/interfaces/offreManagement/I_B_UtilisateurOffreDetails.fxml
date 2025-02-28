@@ -9,11 +9,11 @@
             fx:controller="controllers.offreManagement.user.UtilisateurOffreDetailsController">
 
     <VBox alignment="CENTER" spacing="15" prefHeight="646.0" prefWidth="900.0">
-        <!-- Title -->
+
         <Label text="Détails de l'Offre"
                style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
-        <!-- Offer Details -->
+
         <VBox spacing="10" alignment="CENTER">
             <Label fx:id="labelTitre" text="Titre: " styleClass="label" />
             <Label fx:id="labelDescription" text="Description: " styleClass="label" />
@@ -22,13 +22,13 @@
             <Label fx:id="labelLocalisation" text="Localisation: " styleClass="label" />
             <Label fx:id="labelDatePub" text="Publiée le: " styleClass="label" />
             <Label fx:id="labelDateExp" text="Expire le: " styleClass="label" />
-            <Label fx:id="labelNbrEmployes" text="Nombre d'employés requis: " styleClass="label" />  <!-- ✅ NEW -->
+            <Label fx:id="labelNbrEmployes" text="Nombre d'employés requis: " styleClass="label" />
             <Label fx:id="labelEntrepriseNom" text="Entreprise: " styleClass="label" />
         </VBox>
 
-        <!-- Buttons -->
+
         <HBox spacing="15" alignment="CENTER">
-            <Button fx:id="joinButton" text="Postuler" onAction="#toggleJoin" styleClass="button-join" />
+            <Button fx:id="joinButton" text="Join" onAction="#toggleJoin" styleClass="button-join" />
             <Button text="Retour" onAction="#goBack" styleClass="button-retour" />
         </HBox>
     </VBox>

@@ -30,10 +30,10 @@ public class CheckEntrepriseController {
 
     @FXML
     private void handleVerify() {
-        // Get ID from the text field
+
         String idText = idEntrepriseField.getText();
 
-        // Validate input
+
         if (idText.isEmpty() || !idText.matches("\\d+")) {
             showAlert("Erreur", "Veuillez entrer un ID valide.", Alert.AlertType.ERROR);
             return;
@@ -42,9 +42,9 @@ public class CheckEntrepriseController {
         int id = Integer.parseInt(idText);
         Entreprise entreprise = entrepriseService.getById(id);
 
-        // Check if entreprise exists
+
         if (entreprise != null) {
-            openRepresentantPage(entreprise);  // ✅ Open the correct page
+            openRepresentantPage(entreprise);
         } else {
             showAlert("Erreur", "ID entreprise introuvable.", Alert.AlertType.ERROR);
         }
@@ -54,15 +54,15 @@ public class CheckEntrepriseController {
         try {
             System.out.println("✅ Opening F_A_RepresentantPage.fxml...");
 
-            // ✅ Find the correct parent container dynamically
-            Parent parentContainer = checkEntreprisePagee; // Ensure this is correctly assigned to your AnchorPane
+
+            Parent parentContainer = checkEntreprisePagee;
 
             RepresentantPageController controller = SceneSwitch.switchScene(
                     (AnchorPane) parentContainer,
                     "/interfaces/entrepriseManagement/F_A_RepresentantPage.fxml"
             );
 
-            // ✅ Pass entreprise details to the controller
+
             if (controller != null) {
                 controller.setEntrepriseDetails(entreprise);
             } else {
@@ -72,10 +72,6 @@ public class CheckEntrepriseController {
             e.printStackTrace();
         }
     }
-
-
-
-
 
     @FXML
     private void handleCancel() throws IOException {

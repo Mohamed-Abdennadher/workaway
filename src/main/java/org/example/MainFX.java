@@ -32,7 +32,7 @@ public class MainFX extends Application {
             Scene scene = new Scene(root);
             primaryStage.setScene(scene);
             primaryStage.setOnCloseRequest(event -> {
-                event.consume(); // Prevent default close action
+                event.consume();
                 AuthService.getInstance().logOff();
                 primaryStage.close();
             });
