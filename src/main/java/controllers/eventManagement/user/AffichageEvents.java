@@ -11,8 +11,10 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
+import service.EmailService;
 import service.EventService;
 import utils.UI.SceneSwitch;
+import service.UserServise;
 
 import java.io.IOException;
 import java.util.List;
@@ -48,6 +50,9 @@ public class AffichageEvents  {
     private Label labelDescription;
     @javafx.fxml.FXML
     private Label nombre_deParticipantsLabel;
+
+
+
 
     public void initialize() {
         loadEventNames();
@@ -243,5 +248,12 @@ public class AffichageEvents  {
         SceneSwitch.switchScene((AnchorPane) AfficheEventPage.getParent(), "/interfaces/eventManagement/ListeInvitees.fxml");
 
     }
+
+
+
+
+
+
+
 }
 

@@ -1,14 +1,15 @@
 package service;
 
 import entities.Entreprise;
+import entities.Skill;
 import entities.User;
-import entities.UserSession;
 import enums.Role;
 import utils.DataSource;
 
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.stream.Collectors;
 
 
 //Singleton
@@ -446,7 +447,44 @@ public class UserServise implements CrudInterface<User> {
             e.printStackTrace();
         }
 
+
+
         return users;
+    }
+
+
+    public List<User> getUsersWithMatchingSkills(List<Skill> requiredSkills) {
+        List<User> matchedUsers = new ArrayList<>();
+
+        if (requiredSkills.isEmpty()) {
+            return matchedUsers; // Retourner une liste vide si aucune compétence requise
+        }
+
+        String sql = "SELECT DISTINCT u.* FROM users u " +
+                "JOIN user_skill us ON u.id = us.user_id " +
+                "WHERE us.skill_id IN (" +
+                requiredSkills.stream().map(skill -> "?").collect(Collectors.joining(",")) +
+                ")";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(sql)) {
+            for (int i = 0; i < requiredSkills.size(); i++) {
+                stmt.setInt(i + 1, requiredSkills.get(i).getId());
+            }
+
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                User user = new User();
+                user.setId(rs.getString("id"));
+                user.setName(rs.getString("name"));
+                user.setSurname(rs.getString("surname"));
+                user.setAge(rs.getInt("age"));
+                user.setEmail(rs.getString("email"));
+                matchedUsers.add(user);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return matchedUsers;
     }
 
 

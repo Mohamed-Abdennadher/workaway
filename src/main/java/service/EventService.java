@@ -13,9 +13,12 @@
     import java.util.HashMap;
     import java.util.List;
     import java.util.Map;
+    import java.util.stream.Collectors;
 
     public class EventService implements IService<Evenement>{
         private Connection cnx;
+        List<User> users = new ArrayList<>() ;
+
         public EventService() {
             this.cnx = DataSource.getInstance().getConnection();
         }
@@ -49,6 +52,8 @@
                     e.setIdEvent(eventId);
                     ajouterSkills(e);
                 }
+
+
 
             } catch (SQLException ex) {
                 System.out.println("Erreur lors de l'ajout de l'événement : " + ex.getMessage());
@@ -332,6 +337,82 @@
             }
             return events;
         }
+
+
+        //////PI mailling Notification
+
+
+
+        /////evenement cherche skiilll
+        public List<Evenement> getEventsMatchingUserSkills(String userId) {
+            List<Evenement> matchedEvents = new ArrayList<>();
+
+            String sql = "SELECT DISTINCT e.* FROM evenement e " +
+                    "JOIN evenement_skills es ON e.idEvent = es.evenement_id " +
+                    "JOIN user_skill us ON es.skill_id = us.skill_id " +
+                    "WHERE us.user_id = ?";
+
+            try (PreparedStatement stmt = cnx.prepareStatement(sql)) {
+                stmt.setString(1, userId);
+
+                ResultSet rs = stmt.executeQuery();
+                while (rs.next()) {
+                    Evenement event = new Evenement(
+                            rs.getInt("idEvent"),
+                            rs.getString("nomEvent"),
+                            TypeEvenement.valueOf(rs.getString("type")),
+                            rs.getString("description"),
+                            rs.getTimestamp("dateDebut").toLocalDateTime(),
+                            rs.getTimestamp("dateFin").toLocalDateTime()
+                    );
+                    matchedEvents.add(event);
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            return matchedEvents;
+        }
+
+
+        public void notifyUsersAboutNewEvent(Evenement event) {
+            UserServise userService = new UserServise();
+            EmailService emailService = new EmailService();
+
+            List<User> users = userService.getUsersWithMatchingSkills(event.getSkillsRequired());
+
+            if (users.isEmpty()) {
+                System.out.println("🚨 No users found with matching skills!");
+            } else {
+                System.out.println("✅ Users found: " + users.size());
+            }
+
+            System.out.println("Users to notify for event: " + event.getNomEvent());
+            for (User user : users) {
+                System.out.println("Notifying: " + user.getName() + " " + user.getEmail());
+
+                // 📧 Email details
+                String subject = "🚀 New Event: " + event.getNomEvent();
+                String emailBody = "Dear " + user.getName() + ",\n\n" +
+                        "We are excited to inform you that a new event aligning with your skills has just been created on Workaway!\n\n" +
+                        "🔹 Event Name: " + event.getNomEvent() + "\n" +
+                        "📅 Date: " + event.getDateDebut().toLocalDate() + " - " + event.getDateFin().toLocalDate() + "\n" +
+                        "📝 Description: " + event.getDescription() + "\n" +
+                        "👥 Max Participants: " + event.getMaxParticipants() + "\n\n" +
+                        "This is a great opportunity for you to expand your knowledge, connect with professionals, and showcase your skills.\n\n" +
+                        "Seats are limited! Secure your spot now by registering through the platform.\n\n" +
+                        "If you have any questions, feel free to reach out to us.\n\n" +
+                        "Best regards,\n" +
+                        "The Workaway Team\n" +
+                        "📩 support@workaway.com | 🌍 www.workaway.com";
+
+                emailService.sendEmail(user.getEmail(), "🚀 Exciting Opportunity! A New Event Matches Your Skills", emailBody);
+
+            }
+        }
+
+
+
+
 
 
     }

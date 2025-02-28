@@ -126,6 +126,7 @@ public class AjouterEvent {
         // Save the event using EventService
         EventService eventService = new EventService();
         eventService.ajouter(evenement);
+        eventService.notifyUsersAboutNewEvent(evenement);
 
         // Show success message and clear fields
         showAlert("Succès", "L'événement a été ajouté avec succès.");
