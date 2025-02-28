@@ -2,6 +2,7 @@ package controllers.auth;
 
 import controllers.BaseWindow;
 import entities.User;
+import entities.UserSession;
 import enums.Role;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Alert;
@@ -88,12 +89,12 @@ public class VerifyUser {
         System.out.println(status);
         switch (status){
             case "approved" : {
-                authService.registerUser(user);
+                UserSession userSession = authService.registerUser(user);
                 if(!user.getSkills().isEmpty()){
-                    UserService.getInstance().setUserSkills(user, user.getSkills());
+                    UserService.getInstance().setUserSkills(userSession.getUser(), user.getSkills());
                 }
-                UserService.getInstance().addUserRole(user,Role.USER);
-                UserService.getInstance().verifyUser(user);
+                System.out.println(UserService.getInstance().addUserRole(userSession.getUser(),Role.USER));
+                UserService.getInstance().verifyUser(userSession.getUser());
                 Stage stage =SceneSwitch.setWindow("/interfaces/Base_Window.fxml", "Dashboard", BaseWindow.width,BaseWindow.height);
                 SceneSwitch.closeWindow(VerifyPane.getScene().getWindow());
                 stage.setOnCloseRequest(event->{

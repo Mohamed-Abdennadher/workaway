@@ -6,35 +6,34 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import service.EntrepriseService;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
+import java.util.regex.Pattern;
 
 public class RepresentantEditEntrepriseController {
 
     @FXML
-    private TextField nomField;
-    @FXML
-    private TextField emailField;
-    @FXML
-    private TextField telField;
-    @FXML
-    private TextField secteurField;
-    @FXML
-    private TextField adresseField;
-    @FXML
-    private TextField siteWebField;
+    private TextField nomField, emailField, telField, secteurField, adresseField, siteWebField;
     @FXML
     private TextArea descriptionField;
+    @FXML
+    private VBox representantEditPage;
+    @FXML
+    private AnchorPane rootPane;
 
     private Entreprise entreprise;
     private EntrepriseService entrepriseService = new EntrepriseService();
 
-    // Method to set entreprise details before modification
+
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,6}$");
+    private static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{8}$"); // Exactly 8 digits
+    private static final Pattern WEBSITE_PATTERN = Pattern.compile("^(https?://)?(www\\.)?[a-zA-Z0-9-]+\\.[a-zA-Z]{2,6}(/.*)?$");
+
+
     public void setEntrepriseDetails(Entreprise entreprise) {
         this.entreprise = entreprise;
         nomField.setText(entreprise.getNom_entreprise());
@@ -48,13 +47,26 @@ public class RepresentantEditEntrepriseController {
 
     @FXML
     private void handleModifier() {
-        // Validate input
-        if (nomField.getText().isEmpty() || emailField.getText().isEmpty() || telField.getText().isEmpty()) {
-            showAlert("Erreur", "Veuillez remplir tous les champs obligatoires.", Alert.AlertType.ERROR);
+
+        if (!validateInputs()) {
             return;
         }
 
-        // Update entreprise details
+
+        if (!entreprise.getEmail_contact().equals(emailField.getText()) && entrepriseService.existsByEmail(emailField.getText())) {
+            showAlert("Erreur", "Cet email existe déjà. Veuillez en choisir un autre.", Alert.AlertType.ERROR);
+            return;
+        }
+        if (!entreprise.getTel_contact().equals(telField.getText()) && entrepriseService.existsByPhone(telField.getText())) {
+            showAlert("Erreur", "Ce numéro de téléphone existe déjà. Veuillez en choisir un autre.", Alert.AlertType.ERROR);
+            return;
+        }
+        if (!entreprise.getSite_web().equals(siteWebField.getText()) && entrepriseService.existsByWebsite(siteWebField.getText())) {
+            showAlert("Erreur", "Ce site Web existe déjà. Veuillez en choisir un autre.", Alert.AlertType.ERROR);
+            return;
+        }
+
+
         entreprise.setNom_entreprise(nomField.getText());
         entreprise.setEmail_contact(emailField.getText());
         entreprise.setTel_contact(telField.getText());
@@ -63,38 +75,109 @@ public class RepresentantEditEntrepriseController {
         entreprise.setSite_web(siteWebField.getText());
         entreprise.setDescription(descriptionField.getText());
 
-        // Update in the database
+
         entrepriseService.modifier(entreprise);
 
-        // Show success message
         showAlert("Succès", "Entreprise mise à jour avec succès !", Alert.AlertType.INFORMATION);
 
-        // Return to details page and reload data
+
         returnToDetailsPage();
-    }
-
-    // ✅ Method to return to RepresentantDetails page with updated entreprise data
-    private void returnToDetailsPage() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/entrepriseManagement/F_B_RepresentantDetails.fxml"));
-            Parent root = loader.load();
-
-            RepresentantDetailsController controller = loader.getController();
-            controller.setEntrepriseDetails(entrepriseService.getById(entreprise.getId_entreprise())); // ✅ Fetch fresh data
-
-            Stage stage = (Stage) nomField.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
     }
 
     @FXML
     private void handleAnnuler() {
-        returnToDetailsPage(); // ✅ Ensure fresh data is loaded when returning
+        try {
+            System.out.println("✅ Returning to RepresentantDetails Page...");
+
+
+            Entreprise updatedEntreprise = entrepriseService.getById(entreprise.getId_entreprise());
+
+
+            if (rootPane == null) {
+                System.out.println("❌ Error: rootPane is NULL!");
+                return;
+            }
+
+
+            RepresentantDetailsController controller = SceneSwitch.switchScene(
+                    rootPane, "/interfaces/entrepriseManagement/F_B_RepresentantDetails.fxml"
+            );
+
+            if (controller != null && updatedEntreprise != null) {
+                controller.setEntrepriseDetails(updatedEntreprise);
+                System.out.println("✅ Updated entreprise data passed: " + updatedEntreprise.getNom_entreprise());
+            } else {
+                showAlert("Erreur", "Impossible de charger les détails mis à jour de l'entreprise !", Alert.AlertType.ERROR);
+                System.out.println("❌ Error: Updated entreprise data is NULL!");
+            }
+
+        } catch (IOException e) {
+            showAlert("Erreur", "Échec du retour à la page des détails de l'entreprise.", Alert.AlertType.ERROR);
+            System.out.println("❌ Error: Unable to return to RepresentantDetails Page!");
+            e.printStackTrace();
+        }
     }
 
+
+    private void returnToDetailsPage() {
+        try {
+            System.out.println("✅ Returning to RepresentantDetails Page...");
+
+
+            Entreprise updatedEntreprise = entrepriseService.getById(entreprise.getId_entreprise());
+
+
+            if (rootPane == null) {
+                System.out.println("❌ Error: rootPane is NULL!");
+                return;
+            }
+
+
+            RepresentantDetailsController controller = SceneSwitch.switchScene(
+                    rootPane, "/interfaces/entrepriseManagement/F_B_RepresentantDetails.fxml"
+            );
+
+            if (controller != null && updatedEntreprise != null) {
+                controller.setEntrepriseDetails(updatedEntreprise);
+                System.out.println("✅ Updated entreprise data passed: " + updatedEntreprise.getNom_entreprise());
+            } else {
+                showAlert("Erreur", "Impossible de charger les détails mis à jour de l'entreprise !", Alert.AlertType.ERROR);
+                System.out.println("❌ Error: Updated entreprise data is NULL!");
+            }
+
+        } catch (IOException e) {
+            showAlert("Erreur", "Échec du retour à la page des détails de l'entreprise.", Alert.AlertType.ERROR);
+            System.out.println("❌ Error: Unable to return to RepresentantDetails Page!");
+            e.printStackTrace();
+        }
+    }
+
+
+    private boolean validateInputs() {
+        if (nomField.getText().isEmpty() || emailField.getText().isEmpty() || telField.getText().isEmpty()
+                || secteurField.getText().isEmpty() || adresseField.getText().isEmpty()
+                || siteWebField.getText().isEmpty() || descriptionField.getText().isEmpty()) {
+            showAlert("Erreur", "Tous les champs doivent être remplis.", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        if (!EMAIL_PATTERN.matcher(emailField.getText()).matches()) {
+            showAlert("Erreur", "Format de l'email invalide. Exemple: example@email.com", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        if (!PHONE_PATTERN.matcher(telField.getText()).matches()) {
+            showAlert("Erreur", "Le numéro de téléphone doit contenir exactement 8 chiffres.", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        if (!WEBSITE_PATTERN.matcher(siteWebField.getText()).matches()) {
+            showAlert("Erreur", "Format du site web invalide. Exemple: https://www.example.com", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        return true;
+    }
 
     private void showAlert(String title, String message, Alert.AlertType type) {
         Alert alert = new Alert(type, message, ButtonType.OK);

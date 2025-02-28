@@ -1,47 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="adminPage" alignment="CENTER" spacing="15" prefHeight="646.0" prefWidth="900.0"
-      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
-      xmlns="http://javafx.com/javafx/20.0.1"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="controllers.entrepriseManagement.admin.AdminPageController">
+<AnchorPane fx:id="adminePage" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.admin.AdminPageController">
 
-    <!-- Title -->
-    <Label text="Liste des Entreprises et Offres ADMIN"
-           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+   <VBox fx:id="adminPage" alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="700.0" prefWidth="1000.0" spacing="15" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
 
-    <!-- Main Content -->
-    <HBox spacing="30" alignment="CENTER">
+      <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Liste des Entreprises et Offres ADMIN" />
 
-        <!-- Left Side: Entreprises -->
-        <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;">
-            <Label text="Entreprises"
-                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #7749b0;" />
-            <ScrollPane fitToWidth="true" fitToHeight="true"
-                        style="-fx-border-color: #7749b0; -fx-border-radius: 10px;">
-                <VBox fx:id="entrepriseContainer" spacing="10" />
+      <TextField fx:id="searchField" promptText="Rechercher par Nom Entreprise ou Titre Offre..." style="-fx-border-color: #5c24a1; -fx-border-radius: 5px; -fx-padding: 5px; width: 600px;" />
+
+      <ComboBox fx:id="sortBox" promptText="Trier par..." style="-fx-border-color: #5c24a1; -fx-border-radius: 5px; width: 300px;" />
+
+      <HBox alignment="CENTER" spacing="30">
+
+         <!-- ✅ Section Entreprises -->
+         <VBox prefHeight="264.0" prefWidth="251.0" spacing="10" style="-fx-background-color: white; -fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;">
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #7749b0;" text="Entreprises" />
+            <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="228.0" prefWidth="229.0" style="-fx-border-color: #7749b0; -fx-border-radius: 10px;">
+               <VBox fx:id="entrepriseContainer" prefHeight="201.0" prefWidth="224.0" spacing="10">
+                  <Label text="Nom: [Nom Entreprise]" />
+               </VBox>
             </ScrollPane>
-        </VBox>
+         </VBox>
 
-        <!-- Right Side: Offres -->
-        <VBox spacing="10" style="-fx-background-color: white; -fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;">
-            <Label text="Offres"
-                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
-            <ScrollPane fitToWidth="true" fitToHeight="true"
-                        style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
-                <VBox fx:id="offreContainer" spacing="10" />
+         <!-- ✅ Section Offres (With Status) -->
+         <VBox prefHeight="264.0" prefWidth="256.0" spacing="10" style="-fx-background-color: white; -fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;">
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Offres" />
+            <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
+               <VBox fx:id="offreContainer" prefHeight="222.0" prefWidth="229.0" spacing="10">
+                  <Label text="Titre: [Titre Offre] | Statut: [Statut]" />
+               </VBox>
             </ScrollPane>
-        </VBox>
+         </VBox>
 
-    </HBox>
+      </HBox>
 
-    <!-- Retour Button -->
-    <Button text="Retour" onAction="#goBack"
-            style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: white;
-                   -fx-background-color: linear-gradient(to bottom, #5c24a1, #411091);
-                   -fx-border-radius: 10px; -fx-padding: 8px 15px;" />
+      <!-- ✅ New Buttons for Statistics -->
+      <HBox alignment="CENTER" spacing="20">
+         <Button fx:id="entrepriseStatButton" text="Statistiques Entreprises"
+                 onAction="#handleEntrepriseStatistique"
+                 style="-fx-background-color: #7749b0; -fx-text-fill: white;" />
 
-</VBox>
+         <Button fx:id="offreStatButton" text="Statistiques Offres"
+                 onAction="#handleOffreStatistique"
+                 style="-fx-background-color: #5c24a1; -fx-text-fill: white;" />
+      </HBox>
+
+   </VBox>
+
+</AnchorPane>

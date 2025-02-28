@@ -4,44 +4,40 @@ import controllers.entrepriseManagement.representative.RepresentantPageControlle
 import entities.Entreprise;
 import entities.Offre;
 import enums.Type_contrat;
-import service.OfferService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.stage.Stage;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
+import service.OfferService;
+import utils.UI.SceneSwitch;
+
 import java.io.IOException;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class AddOffreController {
 
     @FXML
-    private TextField titreField;
+    private TextField titreField, salaireField, localisationField, nbrEmployesField;
     @FXML
     private TextArea descriptionField;
     @FXML
-    private TextField salaireField;
-    @FXML
     private ComboBox<Type_contrat> contratComboBox;
     @FXML
-    private TextField localisationField;
-    @FXML
-    private DatePicker datePubField;
-    @FXML
-    private DatePicker dateExpField;
-    @FXML
-    private TextField nbrEmployesField;
+    private DatePicker datePubField, dateExpField;
 
     private OfferService offerService = new OfferService();
-    private Entreprise entreprise; //  Store the Entreprise object instead of just the ID
+    private Entreprise entreprise; // Store the Entreprise object instead of just the ID
+    @FXML
+    private VBox addOffrePage;
+    @FXML
+    private AnchorPane rootPane;
 
     @FXML
     public void initialize() {
         contratComboBox.getItems().setAll(Type_contrat.values());
     }
 
-    // Receive Entreprise details from previous page
+    // ✅ Receive Entreprise details from previous page
     public void setEntrepriseDetails(Entreprise entreprise) {
         this.entreprise = entreprise;
         System.out.println("✅ Entreprise received: " + entreprise.getNom_entreprise() + " (ID: " + entreprise.getId_entreprise() + ")");
@@ -49,28 +45,16 @@ public class AddOffreController {
 
     @FXML
     private void handleAjouter() {
-        // Validate input fields
-        if (titreField.getText().isEmpty() || descriptionField.getText().isEmpty() || salaireField.getText().isEmpty() ||
-                contratComboBox.getValue() == null || localisationField.getText().isEmpty() ||
-                datePubField.getValue() == null || dateExpField.getValue() == null ||
-                nbrEmployesField.getText().isEmpty()) {
-
-            showAlert("Erreur", "Veuillez remplir tous les champs obligatoires.", Alert.AlertType.ERROR);
+        // ✅ Validate inputs before saving
+        if (!validateInputs()) {
             return;
         }
 
-        // Ensure salary and number of employees are numeric
-        float salaire;
-        int nbrEmployes;
-        try {
-            salaire = Float.parseFloat(salaireField.getText());
-            nbrEmployes = Integer.parseInt(nbrEmployesField.getText());
-        } catch (NumberFormatException e) {
-            showAlert("Erreur", "Le salaire et le nombre d'employés doivent être des nombres.", Alert.AlertType.ERROR);
-            return;
-        }
+        // ✅ Convert validated inputs
+        float salaire = Float.parseFloat(salaireField.getText());
+        int nbrEmployes = Integer.parseInt(nbrEmployesField.getText());
 
-        // Debug: Print Entreprise ID before inserting the offer
+        // ✅ Debug: Check entreprise ID before inserting
         if (entreprise == null || entreprise.getId_entreprise() <= 0) {
             showAlert("Erreur", "ID de l'entreprise invalide. Veuillez vérifier.", Alert.AlertType.ERROR);
             return;
@@ -78,24 +62,24 @@ public class AddOffreController {
 
         System.out.println("✅ Entreprise ID used for Offer = " + entreprise.getId_entreprise());
 
-        // Create new offer
+        // ✅ Create new offer
         Offre newOffre = new Offre();
         newOffre.setTitre_offre(titreField.getText());
         newOffre.setDescription(descriptionField.getText());
         newOffre.setSalaire(salaire);
         newOffre.setType_contrat(contratComboBox.getValue());
         newOffre.setLocalisation(localisationField.getText());
-        newOffre.setDate_pub(LocalDateTime.of(datePubField.getValue().getYear(), datePubField.getValue().getMonth(), datePubField.getValue().getDayOfMonth(), 0, 0));
-        newOffre.setDate_exp(LocalDateTime.of(dateExpField.getValue().getYear(), dateExpField.getValue().getMonth(), dateExpField.getValue().getDayOfMonth(), 0, 0));
+        newOffre.setDate_pub(datePubField.getValue().atStartOfDay());
+        newOffre.setDate_exp(dateExpField.getValue().atStartOfDay());
         newOffre.setNbr_employes_requis(nbrEmployes);
         newOffre.setId_entreprise(entreprise.getId_entreprise()); // ✅ Assign entreprise ID
 
-        // Save offer to database
+        // ✅ Save offer to database
         offerService.ajouter(newOffre);
 
         showAlert("Succès", "Offre ajoutée avec succès !", Alert.AlertType.INFORMATION);
 
-        // ✅ Return to previous page with Entreprise details
+        // ✅ Navigate back to Representant Page
         goBackToRepresentantPage();
     }
 
@@ -104,29 +88,97 @@ public class AddOffreController {
         goBackToRepresentantPage();
     }
 
-    // ✅ Navigate back to RepresentantPage and pass Entreprise details
+    // ✅ Use SceneSwitch for smooth navigation
     private void goBackToRepresentantPage() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/entrepriseManagement/F_A_RepresentantPage.fxml"));
-            Parent root = loader.load();
+            System.out.println("✅ Returning to Representant Page...");
 
-            RepresentantPageController controller = loader.getController();
-
-            if (controller != null && entreprise != null) {
-                controller.setEntrepriseDetails(entreprise); // ✅ Pass entreprise details
-            } else {
-                System.out.println("❌ Controller or Entreprise is NULL in goBackToRepresentantPage()");
+            // ✅ Ensure rootPane is correctly set
+            if (rootPane == null) {
+                System.out.println("❌ Error: rootPane is NULL!");
+                return;
             }
 
-            Stage stage = (Stage) titreField.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
+            // ✅ Switch scene and pass entreprise details
+            RepresentantPageController controller = SceneSwitch.switchScene(
+                    rootPane, "/interfaces/entrepriseManagement/F_A_RepresentantPage.fxml"
+            );
+
+            // ✅ Pass entreprise details if available
+            if (controller != null && entreprise != null) {
+                controller.setEntrepriseDetails(entreprise);
+                System.out.println("✅ Entreprise data passed back: " + entreprise.getNom_entreprise());
+            } else {
+                System.out.println("❌ Error: Entreprise data is NULL when going back!");
+            }
+
         } catch (IOException e) {
+            showAlert("Erreur", "Échec du retour à la page du représentant.", Alert.AlertType.ERROR);
+            System.out.println("❌ Error: Unable to return to Representant Page!");
             e.printStackTrace();
         }
     }
 
+    /**
+     * ✅ **Validates all inputs before saving.**
+     */
+    private boolean validateInputs() {
+        if (titreField.getText().isEmpty() || descriptionField.getText().isEmpty() || salaireField.getText().isEmpty()
+                || contratComboBox.getValue() == null || localisationField.getText().isEmpty()
+                || datePubField.getValue() == null || dateExpField.getValue() == null
+                || nbrEmployesField.getText().isEmpty()) {
 
+            showAlert("Erreur", "Tous les champs doivent être remplis.", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        // ✅ Salaire must be a number and cannot be negative
+        float salaire;
+        try {
+            salaire = Float.parseFloat(salaireField.getText());
+            if (salaire < 0) {
+                showAlert("Erreur", "Le salaire ne peut pas être négatif.", Alert.AlertType.ERROR);
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            showAlert("Erreur", "Le salaire doit être un nombre valide.", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        // ✅ Nombre d'employés requis must be a positive integer (at least 1)
+        int nbrEmployes;
+        try {
+            nbrEmployes = Integer.parseInt(nbrEmployesField.getText());
+            if (nbrEmployes < 1) {
+                showAlert("Erreur", "Le nombre d'employés requis doit être d'au moins 1.", Alert.AlertType.ERROR);
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            showAlert("Erreur", "Le nombre d'employés doit être un entier valide.", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        // ✅ Date publication must be today or later, and before date expiration
+        LocalDate today = LocalDate.now();
+        LocalDate datePub = datePubField.getValue();
+        LocalDate dateExp = dateExpField.getValue();
+
+        if (datePub.isBefore(today)) {
+            showAlert("Erreur", "La date de publication doit être aujourd'hui ou une date future.", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        if (dateExp.isBefore(datePub)) {
+            showAlert("Erreur", "La date d'expiration doit être après la date de publication.", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * ✅ Displays an alert message.
+     */
     private void showAlert(String title, String message, Alert.AlertType type) {
         Alert alert = new Alert(type, message, ButtonType.OK);
         alert.setTitle(title);

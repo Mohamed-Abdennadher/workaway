@@ -7,6 +7,7 @@ import entities.Entreprise;
 import entities.Offre;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import service.EntrepriseService;
 import service.OfferService;
@@ -16,6 +17,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
+import utils.UI.SceneSwitch;
+import service.EntrepriseService;
 
 import java.io.IOException;
 import java.util.List;
@@ -24,9 +27,12 @@ public class AdminConsulterOffresController {
 
     @FXML
     private VBox offreContainer;
+    private EntrepriseService entrepriseService = new EntrepriseService();
 
     private OfferService offerService = new OfferService();
     private Entreprise entreprise;
+    @FXML
+    private AnchorPane offfre;
 
     // ✅ Set entreprise and load offers
     public void setEntreprise(Entreprise entreprise) {
@@ -56,54 +62,39 @@ public class AdminConsulterOffresController {
             Label offreLabel = new Label("ID: " + offre.getId_offre() + " | Titre: " + offre.getTitre_offre());
 
             Button detailsButton = new Button("Détails");
-            detailsButton.setOnAction(event -> openOffreDetails(offre));
+            detailsButton.setOnAction(event -> {
+                try {
+                    openOffreDetails(offre);
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            });
 
             offreBox.getChildren().addAll(offreLabel, detailsButton);
             offreContainer.getChildren().add(offreBox);
         }
     }
 
-    // ✅ Ouvrir les détails d'une offre
-    private void openOffreDetails(Offre offre) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/offreManagement/B_D_OffreDetails.fxml"));
-            Parent root = loader.load();
+    private void openOffreDetails(Offre offre) throws IOException {
+        Entreprise entreprise = offre.getEntreprise();
 
-            OffreDetailsController controller = loader.getController();
-            EntrepriseService entrepriseService = new EntrepriseService();
-            Entreprise entreprise = entrepriseService.getById(offre.getId_entreprise());
-
-            // ✅ Pass the details to the controller
-            controller.setOffreDetails(offre, entreprise);
-
-            // ✅ Get the current stage and replace the scene
-            Stage currentStage = (Stage) offreContainer.getScene().getWindow();
-            currentStage.setScene(new Scene(root));
-            currentStage.show();
-
-        } catch (IOException e) {
-            e.printStackTrace();
+        // Fetch Entreprise manually if null
+        if (entreprise == null) {
+            entreprise = entrepriseService.getById(offre.getId_entreprise());
+            offre.setEntreprise(entreprise); // Set the entreprise in the Offre object
         }
+
+        OffreDetailsController controller = SceneSwitch.switchScene(
+                (AnchorPane) offfre.getParent(), "/interfaces/offreManagement/B_D_OffreDetails.fxml");
+
+        controller.setOffreDetails(offre, entreprise);
     }
 
 
     // ✅ Return to Admin Page
     @FXML
-    private void handleRetour() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/entrepriseManagement/B_A_AdminPage.fxml"));
-            Parent root = loader.load();
-
-            AdminPageController controller = loader.getController();
-            if (controller != null && entreprise != null) {
-                controller.setEntrepriseDetails(entreprise);
-            }
-
-            Stage stage = (Stage) offreContainer.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void handleRetour() throws IOException {
+        SceneSwitch.switchScene(offfre, "/interfaces/entrepriseManagement/B_A_AdminPage.fxml");
     }
+
 }

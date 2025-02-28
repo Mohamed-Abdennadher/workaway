@@ -34,11 +34,11 @@ public class OfferService implements IService <Offre> {
             pstmt.setTimestamp(6, Timestamp.valueOf(o.getDate_pub()));
             pstmt.setTimestamp(7, Timestamp.valueOf(o.getDate_exp()));
             pstmt.setInt(8, o.getNbr_employes_requis());
-            pstmt.setInt(9, o.getId_entreprise()); // ✅ Ensure entreprise ID is linked
+            pstmt.setInt(9, o.getId_entreprise());
 
             int affectedRows = pstmt.executeUpdate();
 
-            // Retrieve generated ID
+
             if (affectedRows > 0) {
                 ResultSet generatedKeys = pstmt.getGeneratedKeys();
                 if (generatedKeys.next()) {
@@ -69,7 +69,7 @@ public class OfferService implements IService <Offre> {
             pst.setTimestamp(6, Timestamp.valueOf(offre.getDate_pub()));
             pst.setTimestamp(7, Timestamp.valueOf(offre.getDate_exp()));
             pst.setInt(8, offre.getNbr_employes_requis());
-            pst.setInt(9, offre.getId_offre());      // Specify which offer to update
+            pst.setInt(9, offre.getId_offre());
 
             int rowsAffected = pst.executeUpdate();
 
@@ -89,11 +89,11 @@ public class OfferService implements IService <Offre> {
         String requete = "DELETE FROM offre WHERE id_offre = ?";
 
         try {
-            // Prepare the statement
-            PreparedStatement pst = cnx.prepareStatement(requete);
-            pst.setInt(1, idoffre); // Set the ID parameter
 
-            // Execute the query
+            PreparedStatement pst = cnx.prepareStatement(requete);
+            pst.setInt(1, idoffre);
+
+
             int rowsAffected = pst.executeUpdate();
 
             if (rowsAffected > 0) {
@@ -111,7 +111,7 @@ public class OfferService implements IService <Offre> {
 
     @Override
     public Offre getOne(Offre offre) {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
@@ -131,7 +131,8 @@ public class OfferService implements IService <Offre> {
                 offre.setType_contrat(Type_contrat.valueOf(rs.getString("type_contrat")));
                 offre.setLocalisation(rs.getString("localisation"));
                 offre.setDate_pub(rs.getTimestamp("date_pub").toLocalDateTime());
-                offre.setDate_exp(rs.getTimestamp("date_exp").toLocalDateTime());
+                offre.setDate_exp(rs.getTimestamp("date_exp") != null ? rs.getTimestamp("date_exp").toLocalDateTime() : null);
+
                 offre.setNbr_employes_requis(rs.getInt("nbr_employes_requis"));
                 offre.setId_entreprise(rs.getInt("id_entreprise"));
 
@@ -169,6 +170,124 @@ public class OfferService implements IService <Offre> {
         }
         return offres;
     }
+
+    public Offre getById(int id) {
+        String query = "SELECT * FROM offre WHERE id_offre = ?";
+        Offre offre = null;
+
+        try (PreparedStatement pst = cnx.prepareStatement(query)) {
+            pst.setInt(1, id);
+            ResultSet rs = pst.executeQuery();
+
+            if (rs.next()) {
+                offre = new Offre();
+                offre.setId_offre(rs.getInt("id_offre"));
+                offre.setTitre_offre(rs.getString("titre_offre"));
+                offre.setDescription(rs.getString("description"));
+                offre.setSalaire(rs.getFloat("salaire"));
+                offre.setType_contrat(Type_contrat.valueOf(rs.getString("type_contrat")));
+                offre.setLocalisation(rs.getString("localisation"));
+                offre.setDate_pub(rs.getTimestamp("date_pub").toLocalDateTime());
+                offre.setDate_exp(rs.getTimestamp("date_exp").toLocalDateTime());
+                offre.setNbr_employes_requis(rs.getInt("nbr_employes_requis"));
+                offre.setId_entreprise(rs.getInt("id_entreprise"));
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erreur lors de la récupération de l'offre : " + e.getMessage());
+        }
+
+        return offre;
+    }
+
+    public void supprimerByEntreprise(int idEntreprise) {
+        String query = "DELETE FROM offre WHERE id_entreprise = ?";
+
+        try (PreparedStatement pst = cnx.prepareStatement(query)) {
+            pst.setInt(1, idEntreprise);
+            int rows = pst.executeUpdate();
+            System.out.println("✅ " + rows + " offers deleted for entreprise ID: " + idEntreprise);
+        } catch (SQLException e) {
+            System.out.println("❌ Error deleting offers for entreprise ID: " + idEntreprise);
+            e.printStackTrace();
+        }
+    }
+
+
+    public boolean isUserJoined(String userId, int offerId) throws SQLException {
+        String query = "SELECT COUNT(*) FROM user_offers WHERE user_id = ? AND offre_id = ?";
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setString(1, userId);
+            stmt.setInt(2, offerId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        }
+        return false;
+    }
+
+
+    public void joinOffer(String userId, int offerId) throws SQLException {
+        if (isUserJoined(userId, offerId)) {
+            System.out.println("⚠ User already joined this offer.");
+            return;
+        }
+
+        String query = "INSERT INTO user_offers (user_id, offre_id) VALUES (?, ?)";
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setString(1, userId);
+            stmt.setInt(2, offerId);
+            stmt.executeUpdate();
+            System.out.println("✅ User " + userId + " joined offer " + offerId);
+        }
+    }
+
+
+    public void unjoinOffer(String userId, int offerId) throws SQLException {
+        String query = "DELETE FROM user_offers WHERE user_id = ? AND offre_id = ?";
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setString(1, userId);
+            stmt.setInt(2, offerId);
+            stmt.executeUpdate();
+            System.out.println("✅ User " + userId + " unjoined offer " + offerId);
+        }
+    }
+
+
+    public List<Offre> getOffersByUser(String userId) throws SQLException {
+        List<Offre> offres = new ArrayList<>();
+        String query = "SELECT o.*, uo.status FROM offre o " +
+                "JOIN user_offers uo ON o.id_offre = uo.offre_id " +
+                "WHERE uo.user_id = ?";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setString(1, userId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Offre offre = new Offre();
+                offre.setId_offre(rs.getInt("id_offre"));
+                offre.setTitre_offre(rs.getString("titre_offre"));
+                offre.setDescription(rs.getString("description"));
+                offre.setSalaire(rs.getFloat("salaire"));
+                offre.setType_contrat(Type_contrat.valueOf(rs.getString("type_contrat")));
+                offre.setLocalisation(rs.getString("localisation"));
+                offre.setDate_pub(rs.getTimestamp("date_pub").toLocalDateTime());
+                offre.setDate_exp(rs.getTimestamp("date_exp").toLocalDateTime());
+                offre.setNbr_employes_requis(rs.getInt("nbr_employes_requis"));
+                offre.setId_entreprise(rs.getInt("id_entreprise"));
+
+
+                String status = rs.getString("status");
+                System.out.println("📌 Offer ID: " + offre.getId_offre() + " | Status: " + status);
+
+                offres.add(offre);
+            }
+        }
+        return offres;
+    }
+
 
 
 }

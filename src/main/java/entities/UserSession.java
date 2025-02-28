@@ -106,4 +106,9 @@ public class UserSession {
                     ", User=" + User +
                     '}';
         }
+        public void clearSession() {
+            System.out.println("✅ Clearing user session...");
+            instance = null;  // Removes the user session
+        }
+
     }

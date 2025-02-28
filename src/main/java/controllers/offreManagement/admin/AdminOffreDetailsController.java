@@ -36,7 +36,7 @@ public class AdminOffreDetailsController {
     @FXML
     private void goBack() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/offreManagement/B_C_AdminConsulterOffres.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/offreManagement/B_A_AdminConsulterOffres.fxml"));
             Parent root = loader.load();
 
             AdminConsulterOffresController controller = loader.getController();

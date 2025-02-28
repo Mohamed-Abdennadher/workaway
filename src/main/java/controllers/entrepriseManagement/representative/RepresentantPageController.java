@@ -6,10 +6,14 @@ import entities.Entreprise;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import service.EntrepriseService;
+import utils.UI.SceneSwitch;
 
 import java.io.IOException;
 
@@ -17,18 +21,30 @@ import java.io.IOException;
 public class RepresentantPageController {
 
     @FXML
-    private Label labelNomEntreprise; // Ensure this is linked to FXML
+    private Label labelNomEntreprise;
 
     @FXML
     private Button consulterOffreButton;
 
     private Entreprise entreprise;
+    @FXML
+    private VBox representantPage;
+    @FXML
+    private AnchorPane rootPane;
 
     public void setEntrepriseDetails(Entreprise entreprise) {
         if (entreprise != null) {
             this.entreprise = entreprise;
-            labelNomEntreprise.setText(entreprise.getNom_entreprise()); // ✅ Update UI
-            System.out.println("✅ Entreprise set: " + entreprise.getNom_entreprise());
+
+            EntrepriseService entrepriseService = new EntrepriseService();
+            this.entreprise = entrepriseService.getById(entreprise.getId_entreprise());
+
+            if (this.entreprise != null) {
+                labelNomEntreprise.setText(this.entreprise.getNom_entreprise());
+                System.out.println("✅ Entreprise details updated in UI: " + this.entreprise.getNom_entreprise());
+            } else {
+                System.out.println("❌ Entreprise introuvable!");
+            }
         } else {
             System.out.println("❌ Entreprise is NULL when setting details!");
         }
@@ -36,88 +52,99 @@ public class RepresentantPageController {
 
 
 
+
     @FXML
     private void handleDetails() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/entrepriseManagement/F_B_RepresentantDetails.fxml"));
-            Parent root = loader.load();
+            System.out.println("✅ Opening F_B_RepresentantDetails.fxml...");
 
-            RepresentantDetailsController controller = loader.getController();
-            controller.setEntrepriseDetails(entreprise); // Send entreprise details
 
-            Stage stage = (Stage) labelNomEntreprise.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
+            Parent parentNode = rootPane != null ? rootPane : representantPage;
+
+
+            RepresentantDetailsController controller = SceneSwitch.switchScene(
+                    (AnchorPane) parentNode,
+                    "/interfaces/entrepriseManagement/F_B_RepresentantDetails.fxml"
+            );
+
+
+            if (entreprise != null) {
+                controller.setEntrepriseDetails(entreprise);
+            } else {
+                System.out.println("❌ Entreprise is NULL! Cannot load details.");
+            }
+
         } catch (IOException e) {
             e.printStackTrace();
+            System.out.println("❌ Error: Could not load F_B_RepresentantDetails.fxml!");
         }
     }
+
+
 
     @FXML
     private void handleAddOffre() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/offreManagement/F_C_AddOffre.fxml"));
-            Parent root = loader.load();
+            System.out.println("✅ Opening F_C_AddOffre.fxml...");
 
-            // ✅ Get the controller of AddOffreController
-            AddOffreController controller = loader.getController();
+            AddOffreController controller = SceneSwitch.switchScene(
+                    rootPane, "/interfaces/offreManagement/F_C_AddOffre.fxml"
+            );
 
-            // ✅ Ensure entreprise is passed correctly
             if (controller != null && entreprise != null) {
                 controller.setEntrepriseDetails(entreprise);
-                System.out.println("✅ Entreprise passed to AddOffreController: " + entreprise.getNom_entreprise());
+                System.out.println("✅ Entreprise details passed to AddOffreController: " + entreprise.getNom_entreprise());
             } else {
-                System.out.println("❌ Controller or Entreprise is NULL in handleAddOffre()");
+                System.out.println("❌ Error: Entreprise or controller is NULL!");
             }
-
-            Stage stage = (Stage) labelNomEntreprise.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
         } catch (IOException e) {
             e.printStackTrace();
+            System.out.println("❌ Error: Could not load F_C_AddOffre.fxml!");
         }
     }
+
+
 
 
     @FXML
     private void handleLogout() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/entrepriseManagement/A_MainPage.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) labelNomEntreprise.getScene().getWindow();
-            stage.setScene(new Scene(root));
+            System.out.println("✅ Logging out and returning to main page...");
+
+
+            SceneSwitch.switchScene(rootPane, "/interfaces/entrepriseManagement/A_MainPage.fxml");
+
+            System.out.println("✅ Logout successful! Returned to main page.");
+
         } catch (IOException e) {
+            System.out.println("❌ Error: Unable to load the main page!");
             e.printStackTrace();
         }
     }
+
 
     @FXML
     private void handleConsulterOffres() {
         try {
             System.out.println("✅ Opening F_D_ConsulterOffresRepresentant.fxml...");
 
-            // ✅ Ensure the correct file path is used
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/offreManagement/F_D_ConsulterOffresRepresentant.fxml"));
-            Parent root = loader.load();
+            ConsulterOffresRepresentantController controller = SceneSwitch.switchScene(
+                    rootPane, "/interfaces/offreManagement/F_D_ConsulterOffresRepresentant.fxml"
+            );
 
-            ConsulterOffresRepresentantController controller = loader.getController();
-
-            // ✅ Pass entreprise details
             if (controller != null && entreprise != null) {
                 controller.setEntreprise(entreprise);
                 System.out.println("✅ Entreprise set in ConsulterOffresRepresentantController: " + entreprise.getNom_entreprise());
             } else {
                 System.out.println("❌ Error: Entreprise is NULL in ConsulterOffresRepresentantController");
             }
-
-            // ✅ Set scene
-            Stage stage = (Stage) consulterOffreButton.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
         } catch (IOException e) {
             e.printStackTrace();
             System.out.println("❌ Error: Could not load F_D_ConsulterOffresRepresentant.fxml!");
         }
     }
+
+
+
 
 }

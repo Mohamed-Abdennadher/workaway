@@ -10,5 +10,8 @@
         <module name="Event_Formation" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Workaway_Project (1)" target="17" />
+    </bytecodeTargetLevel>
   </component>
 </project>
