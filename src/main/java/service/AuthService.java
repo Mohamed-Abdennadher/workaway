@@ -58,11 +58,7 @@ public class AuthService {
             throw new RuntimeException("invalid credentials");
         }
         if (user.isDisabled()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Warning");
-            alert.setHeaderText("Your account has been disabled until " + user.getTimeDisabled().toString());
-            logOff();
-            throw new RuntimeException();
+            throw new RuntimeException("Your account has been disabled until " + user.getTimeDisabled().toString() );
         } else {
             UserSession session = userSessionManager.findByUserId(user.getId());
 
