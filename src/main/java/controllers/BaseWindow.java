@@ -4,13 +4,13 @@ import controllers.auth.Parent_Login_SignUp;
 import entities.User;
 import controllers.entrepriseManagement.representative.RepresentantPageController;
 import entities.Entreprise;
-import entities.User;
 import entities.UserSession;
 import enums.Role;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -18,16 +18,18 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import service.AuthService;
 import service.EntrepriseService;
+import service.UserService;
+import utils.UI.NodeAnimation;
 import utils.UI.SceneSwitch;
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.Node;
 import utils.UserDevice;
+import utils.WebSocketConnection;
 
 
 import java.io.IOException;
 import java.util.Set;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class BaseWindow {
 
@@ -56,11 +58,50 @@ public class BaseWindow {
     private HBox logOutBTN;
     @FXML
     private HBox HomeBTN;
+    @javafx.fxml.FXML
+    private Pane notificationCont;
+    @javafx.fxml.FXML
+
+    private Label notifTitle;
+    @javafx.fxml.FXML
+    private Label notifContent;
 
     private User user = UserSession.getInstance().getUser();
 
+
+
+    private void handleMessage(String message) {
+        // Do something with the message, e.g., update a UI element or process data
+        Executors.newSingleThreadScheduledExecutor().schedule(() -> {
+            // This block will be executed after 4 seconds
+
+            // The logic you provided for processing the message
+            Platform.runLater(() -> {
+                notificationCont.setVisible(true);
+                NodeAnimation.FadeInEffect(notificationCont);
+                System.out.println("Processing received message: " + message);
+                String[] parts = message.split("\\|");
+                User user = UserService.getInstance().findById(parts[2]);
+
+                if (parts[1].equals("INSERT")) {
+                    notifTitle.setText("New User Joined!");
+                    notifContent.setText(user.getName() + " " + user.getSurname() + " has joined the app!");
+                }
+                if (parts[1].equals("DELETE")) {
+                    notifTitle.setText("User Left the App");
+                    notifContent.setText("A user has removed their account from the app!");
+                }
+            });
+        }, 4, TimeUnit.SECONDS);
+        NodeAnimation.FadeOutEffect(notificationCont);
+        NodeAnimation.FadeOutEffect(notifTitle);
+        NodeAnimation.FadeOutEffect(notifContent);
+    }
+
+
     public void initialize() throws IOException {
         System.out.println(user.getRoles());
+        notificationCont.setVisible(false);
         if (user.getRoles().contains(Role.ADMIN)){
             System.out.println("admin works");
             SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
@@ -74,6 +115,27 @@ public class BaseWindow {
         System.out.println("nothing works");
 
         SceneSwitch.switchScene(MiniProfileCont,"/interfaces/MiniProfileContainer.fxml");
+
+        try {
+            WebSocketConnection ws = WebSocketConnection.getInstance();
+            ws.connect();
+
+            ws.setMessageListener(new WebSocketConnection.MessageListener() {
+                @Override
+                public void onMessageReceived(String message) {
+                    // Handle the message received
+                    System.out.println("Received message: " + message);
+                    // You can update the UI or handle the message as needed
+                    Platform.runLater(() -> {
+                        handleMessage(message); // Ensure UI update happens on the JavaFX thread
+                    });
+                }
+            });
+            // Keep the program running to receive messages
+            Thread.sleep(10000); // Adjust the time as needed
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
     }
 

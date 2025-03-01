@@ -17,12 +17,6 @@ import java.sql.Connection;
 
 public class MainFX extends Application {
     private final Connection cnx = DataSource.getInstance().getConnection();
-    WebSocketConnection socketConnection = WebSocketConnection.getInstance();
-
-    public MainFX() throws URISyntaxException {
-        socketConnection.connect();
-
-    }
 
 
     public static void main(String[] args) {

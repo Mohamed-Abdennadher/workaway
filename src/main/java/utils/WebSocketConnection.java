@@ -1,5 +1,6 @@
 package utils;
 
+import com.mysql.cj.protocol.MessageListener;
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
@@ -10,6 +11,8 @@ public class WebSocketConnection {
     private static WebSocketConnection instance;
 
     private WebSocketClient client;
+    private MessageListener listener;
+
 
     public WebSocketConnection() throws URISyntaxException {
         client = new WebSocketClient(new URI("ws://localhost:80")) {
@@ -20,7 +23,10 @@ public class WebSocketConnection {
 
             @Override
             public void onMessage(String message) {
-                System.out.println("Message received: " + message);
+
+                if (listener != null) {
+                    listener.onMessageReceived(message);
+                }
             }
 
             @Override
@@ -42,8 +48,21 @@ public class WebSocketConnection {
     }
 
     public void connect() {
-            if (client != null && !client.isOpen()) {
-                client.connect();
+        if (client != null && !client.isOpen()) {
+            try {
+                client.connectBlocking();
+                System.out.println("WebSocket connected!");
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
+        }
+    }
+
+    public void setMessageListener(MessageListener listener) {
+        this.listener = listener;
+    }
+
+    public interface MessageListener {
+        void onMessageReceived(String message);
     }
 }
