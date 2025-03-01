@@ -113,23 +113,29 @@ public class UserService implements CrudInterface<User> {
 
     @Override
     public boolean delete(User user) {
-        String req = "DELETE FROM users WHERE id = ?"; //followers are delete by cascade
-        try {
-            PreparedStatement stm = cnx.prepareStatement(req);
+        String req = "DELETE FROM users WHERE id=?"; // Assuming foreign key cascade handles followers
+        try (PreparedStatement stm = cnx.prepareStatement(req)) {
+            System.out.println(user.getId());
             stm.setString(1, user.getId());
+            System.out.println("Executing SQL: " + req + " with ID: " + user.getId());
 
-            // Execute the query
+            // Execute the delete query
             int rowsAffected = stm.executeUpdate();
-            if (rowsAffected < 0) {
-                System.out.println("user with ID " + user.getId() + " not found.");
+            if (rowsAffected == 0) {
+                System.out.println("User with ID " + user.getId() + " not found.");
+                return false;
             }
-            System.out.println("user with ID " + user.getId() + " has been deleted.");
+
+            // Successfully deleted
+            System.out.println("User with ID " + user.getId() + " has been deleted.");
             return true;
+
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
     }
+
 
     @Override
     public List<User> findAll() {
@@ -605,7 +611,7 @@ public class UserService implements CrudInterface<User> {
 
     public List<Skill> getUserSkills(String userId) {
         List<Skill> skills = new ArrayList<>();
-        String sql = "SELECT s.id s.nom FROM skill s " +
+        String sql = "SELECT s.id, s.nom FROM skill s " +
                 "JOIN user_skill us ON s.id = us.skill_id " +
                 "WHERE us.user_id=?";
 

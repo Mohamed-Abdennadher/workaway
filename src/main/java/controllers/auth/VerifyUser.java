@@ -85,7 +85,8 @@ public class VerifyUser {
     public void onRegisterClick(ActionEvent actionEvent) throws IOException {
 
         String code ="" + digit1.getText() + digit2.getText() + digit3.getText() + digit4.getText() + digit5.getText();
-        String status = TwilioApi.VerificationCheckCode(user.getPhoneNumber(), code);
+        //String status = TwilioApi.VerificationCheckCode(user.getPhoneNumber(), code);
+        String status = "approved";
         System.out.println(status);
         switch (status){
             case "approved" : {
@@ -105,7 +106,7 @@ public class VerifyUser {
                 stage.show();
                 break;
             }
-            case "pendind" : {
+            case "pending" : {
                 errorLabel.setVisible(true);
                 errorLabel.setText("Invalid Code. Please try again");
                 break;

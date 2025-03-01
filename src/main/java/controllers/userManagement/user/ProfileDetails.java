@@ -1,5 +1,6 @@
 package controllers.userManagement.user;
 
+import controllers.auth.Parent_Login_SignUp;
 import entities.User;
 import entities.UserSession;
 import javafx.event.ActionEvent;
@@ -12,6 +13,7 @@ import javafx.scene.layout.*;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import service.UserService;
 import utils.FormValidation;
 import utils.UI.ImageConverter;
@@ -170,7 +172,9 @@ public class ProfileDetails {
         if (confirm){
             try{
                 UserService.getInstance().delete(user);
-                Stage stage =SceneSwitch.setWindow("/interfaces/auth/Login.fxml","Login", UserDevice.screenWidth*0.6,UserDevice.screenHeight*0.8);
+                Stage stage =SceneSwitch.setWindow("/interfaces/auth/Parent_Login_SignUp.fxml","Login", Parent_Login_SignUp.width,Parent_Login_SignUp.height);
+                stage.setResizable(false);
+                stage.initStyle(StageStyle.UNDECORATED);
                 SceneSwitch.closeWindow(removeAccountBTN.getScene().getWindow());
                 stage.show();
             }catch (Exception e) {

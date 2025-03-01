@@ -177,6 +177,7 @@ public class ADMINUserManagement {
         if (selectedUser.isDisabled()) {
             userDisabledPane.setVisible(true);
             disabledOutput.setText(selectedUser.getTimeDisabled().toString());
+            nonDisabledPane.setVisible(false);
         }
         else {
             userDisabledPane.setVisible(false);

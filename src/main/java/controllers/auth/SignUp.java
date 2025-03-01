@@ -295,7 +295,8 @@ public class SignUp {
 
     public void onContinueToVerifyClick(MouseEvent mouseEvent) throws IOException {
             try{
-                TwilioApi.sendVerificationCode(user.getPhoneNumber());
+                //enable for sms api
+                //TwilioApi.sendVerificationCode(user.getPhoneNumber());
                 user.setSkills(SkillBox.getItems());
                 VerifyUser verifyUser = SceneSwitch.switchScene((Pane) skillsPane.getParent(),"/interfaces/auth/User_Verification_Page.fxml");
                 verifyUser.setUser(user);
