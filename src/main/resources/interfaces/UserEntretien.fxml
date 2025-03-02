@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="450.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.entretienManagement.UserController">
+
+    <Label layoutX="20" layoutY="20" text="Mes Entretiens" />
+
+    <ListView fx:id="entretienListView" layoutX="20" layoutY="50" prefHeight="300" prefWidth="560" />
+
+    <Button fx:id="refreshButton" layoutX="250" layoutY="370" onAction="#loadUserEntretiens" text="Actualiser" />
+</AnchorPane>

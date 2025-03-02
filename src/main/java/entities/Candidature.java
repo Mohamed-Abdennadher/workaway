@@ -4,30 +4,39 @@ import java.util.Arrays;
 
 public class Candidature {
     private int idCandidature;
+    private String userId;  // ✅ Add userId as a String
     private int idCv;
-    private byte[] lienCv;  // Utilisation de byte[] pour stocker le fichier
+    private byte[] lienCv;
 
-    // Constructors
     public Candidature() {}
 
-    public Candidature(int idCv, byte[] lienCv) {
+    public Candidature(String userId, int idCv, byte[] lienCv) {  // ✅ Include userId
+        this.userId = userId;
         this.idCv = idCv;
         this.lienCv = lienCv;
     }
 
-    public Candidature(int idCandidature, int idCv, byte[] lienCv) {
+    public Candidature(int idCandidature, String userId, int idCv, byte[] lienCv) {  // ✅ Include userId
         this.idCandidature = idCandidature;
+        this.userId = userId;
         this.idCv = idCv;
         this.lienCv = lienCv;
     }
 
-    // Getters and Setters
     public int getIdCandidature() {
         return idCandidature;
     }
 
     public void setIdCandidature(int idCandidature) {
         this.idCandidature = idCandidature;
+    }
+
+    public String getUserId() {  // ✅ Ensure userId is a String
+        return userId;
+    }
+
+    public void setUserId(String userId) {  // ✅ Ensure userId is a String
+        this.userId = userId;
     }
 
     public int getIdCv() {
@@ -50,6 +59,7 @@ public class Candidature {
     public String toString() {
         return "Candidature{" +
                 "idCandidature=" + idCandidature +
+                ", userId='" + userId + '\'' +  // ✅ Include userId in toString()
                 ", idCv=" + idCv +
                 ", lienCv=" + Arrays.toString(lienCv) +
                 '}';

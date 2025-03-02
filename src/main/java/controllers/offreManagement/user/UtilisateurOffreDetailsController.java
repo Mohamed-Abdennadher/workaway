@@ -1,5 +1,6 @@
 package controllers.offreManagement.user;
 
+import controllers.candidatureManagement.representative.ajouterCandidature;
 import entities.Entreprise;
 import entities.Offre;
 import entities.User;
@@ -24,12 +25,12 @@ public class UtilisateurOffreDetailsController {
     private Button joinButton;
 
     private Offre currentOffre;
-    private boolean isJoined = false;  // ✅ Track user status
+    private boolean isJoined = false;
     @FXML
     private AnchorPane rootPane;
 
     private final OfferService offerService = new OfferService();
-    private final User loggedInUser = UserSession.getInstance().getUser();  // ✅ Get the logged-in user
+    private final User loggedInUser = UserSession.getInstance().getUser();
 
     public void setOffreDetails(Offre offre, Entreprise entreprise) {
         this.currentOffre = offre;
@@ -49,41 +50,40 @@ public class UtilisateurOffreDetailsController {
             labelEntrepriseNom.setText("Entreprise: Inconnue");
         }
 
-        // ✅ Check if user has already joined the offer
         try {
-            isJoined = offerService.isUserJoined(loggedInUser.getId(), currentOffre.getId_offre());  // 🔄 Fixed usage
+            isJoined = offerService.isUserJoined(loggedInUser.getId(), currentOffre.getId_offre());
             updateJoinButton();
         } catch (SQLException e) {
             System.out.println("❌ Error checking join status: " + e.getMessage());
         }
-
     }
 
-    // ✅ Handle Join/Unjoin Click
     @FXML
     private void toggleJoin() {
         try {
-            if (isJoined) {
+            if (!isJoined) {
+                // ✅ Open ajouterCandidature.fxml using SceneSwitch
+                ajouterCandidature controller = SceneSwitch.switchScene(rootPane, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
+
+                if (controller != null) {
+                    controller.setOfferId(currentOffre.getId_offre());  // ✅ Pass the offer ID
+                } else {
+                    System.out.println("❌ Failed to load ajouterCandidature.fxml");
+                }
+            } else {
+                // ✅ Unjoin offer
                 offerService.unjoinOffer(loggedInUser.getId(), currentOffre.getId_offre());
                 isJoined = false;
-            } else {
-                offerService.joinOffer(loggedInUser.getId(), currentOffre.getId_offre());
-                isJoined = true;
+                updateJoinButton();
             }
-            updateJoinButton();
 
-        } catch (SQLException e) {
-            System.out.println("❌ Error updating join status: " + e.getMessage());
+        } catch (IOException | SQLException e) {
+            System.out.println("❌ Error handling join/unjoin: " + e.getMessage());
         }
     }
 
-    // ✅ Update Button Text
     private void updateJoinButton() {
-        if (isJoined) {
-            joinButton.setText("Unjoin");
-        } else {
-            joinButton.setText("Join");
-        }
+        joinButton.setText(isJoined ? "Unjoin" : "Join");
     }
 
     @FXML

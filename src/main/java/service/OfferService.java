@@ -2,6 +2,7 @@ package service;
 
 
 import entities.Offre;
+import entities.User;
 import enums.Type_contrat;
 import utils.DataSource;
 
@@ -286,6 +287,30 @@ public class OfferService implements IService <Offre> {
             }
         }
         return offres;
+    }
+
+    public List<User> getUsersWhoJoinedOffer(int offerId) throws SQLException {
+        List<User> users = new ArrayList<>();
+        String sql = "SELECT u.* FROM users u " +
+                "INNER JOIN user_offre jo ON u.id = jo.id_user " +
+                "WHERE jo.id_offre = ?";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(sql)) {
+            stmt.setInt(1, offerId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                User user = new User();
+                user.setId(rs.getString("id"));
+                user.setName(rs.getString("name"));
+                user.setSurname(rs.getString("surname"));
+                user.setEmail(rs.getString("email"));
+                user.setPhoneNumber(rs.getString("phone_number"));
+
+                users.add(user);
+            }
+        }
+        return users;
     }
 
 

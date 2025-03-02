@@ -3,6 +3,7 @@ package service;
 import entities.Entreprise;
 import entities.Skill;
 import entities.User;
+import entities.UserSession;
 import enums.Role;
 import utils.DataSource;
 
@@ -240,8 +241,8 @@ public class UserServise implements CrudInterface<User> {
                 }
             }
         } catch (SQLException e) {
-        e.printStackTrace();
-    }
+            e.printStackTrace();
+        }
         return user; // Return null if no user found or return the User object
     }
 
@@ -401,9 +402,9 @@ public class UserServise implements CrudInterface<User> {
         try{
             Statement stm = cnx.createStatement();
             ResultSet rs = stm.executeQuery(sql);
-             if(rs.next()){
-                 return rs.getLong("active_users");
-             }
+            if(rs.next()){
+                return rs.getLong("active_users");
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -417,7 +418,7 @@ public class UserServise implements CrudInterface<User> {
             ResultSet rs = stm.executeQuery();
             user.getRoles().add(role);
         }
-         catch (SQLException e) {
+        catch (SQLException e) {
             throw new RuntimeException(e);
         }
         return true;
@@ -433,7 +434,7 @@ public class UserServise implements CrudInterface<User> {
                 "WHERE ue.id_event = ?";
 
         try (
-             PreparedStatement stmt = cnx.prepareStatement(query)) {
+                PreparedStatement stmt = cnx.prepareStatement(query)) {
 
             stmt.setInt(1, eventId);
             ResultSet rs = stmt.executeQuery();
@@ -583,6 +584,8 @@ public class UserServise implements CrudInterface<User> {
         return "En cours"; // ✅ Default status
     }
 
+
+
     public List<User> getUsersWithMatchingSkills(List<Skill> requiredSkills) {
         List<User> matchedUsers = new ArrayList<>();
 
@@ -619,6 +622,37 @@ public class UserServise implements CrudInterface<User> {
 
 
 
+    public List<User> getUsersForEntretien(int entrepriseId) {
+        List<User> users = new ArrayList<>();
+        String query = "SELECT u.id, u.name, u.email, uo.status, uo.offre_id " +
+                "FROM users u " +
+                "JOIN user_offers uo ON u.id = uo.user_id " +
+                "JOIN offre o ON uo.offre_id = o.id_offre " +
+                "WHERE o.id_entreprise = ? AND uo.status = 'P²'";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setInt(1, entrepriseId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                User user = new User();
+                user.setId(rs.getString("id"));
+                user.setName(rs.getString("name"));
+                user.setEmail(rs.getString("email"));
+                user.setStatus(rs.getString("status"));
+                user.setOfferId(rs.getInt("offre_id"));  // ✅ Ensure offerId is retrieved
+
+                users.add(user);
+            }
+
+            System.out.println("✅ Users fetched for entretien: " + users.size());
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return users;
+    }
 
 
 

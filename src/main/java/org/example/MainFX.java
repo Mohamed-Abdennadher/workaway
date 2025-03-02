@@ -51,10 +51,6 @@ public class MainFX extends Application {
                 stage.show();
 
             }
-      EmailService emailService = new EmailService();
-        emailService.sendEmail("mohamedomar.mrabet@esprit.tn", "Test Email", "This is a test email from Workaway!");
-        emailService.sendEmail("projflutterflow@gmail.com   ", "Test Email", "This is a test email from Workaway!");
-
 
     }
 

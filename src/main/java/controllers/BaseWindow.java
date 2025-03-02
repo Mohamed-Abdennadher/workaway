@@ -56,13 +56,27 @@ public class BaseWindow {
     private HBox logOutBTN;
     @FXML
     private HBox HomeBTN;
+    @FXML
+    private Button buttonEn1;
+    @FXML
+    private Button ButtonCalendar;
 
     public void initialize() throws IOException {
         SceneSwitch.switchScene(MiniProfileCont,"/interfaces/MiniProfileContainer.fxml");
         SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/HomePageUser.fxml");
+        hideGoCvForUser();
     }
 
+    private void hideGoCvForUser() {
+        User loggedInUser = UserSession.getInstance().getUser();
+        Set<Role> roles = loggedInUser.getRoles();
 
+        if (roles.contains(Role.USER)) {
+            if (buttonCV != null) {
+                buttonCV.setVisible(false);
+            }
+        }
+    }
     @javafx.fxml.FXML
     public void GoEvent_0(ActionEvent actionEvent) throws IOException {
 
@@ -135,11 +149,28 @@ public class BaseWindow {
 
     @FXML
     public void Go_visa(ActionEvent actionEvent) throws IOException {
-        SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/ajouterVisa.fxml");
+        User loggedInUser = UserSession.getInstance().getUser();
+        Set<Role> roles = loggedInUser.getRoles();
+
+        if (roles.contains(Role.ADMIN) || roles.contains(Role.REPRESENTATIVE)) {
+            SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/afficherVisa.fxml");
+        } else {
+
+            SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/ajouterVisa.fxml");
+        }
+
     }
 
+    @FXML
     public void Go_cv(ActionEvent actionEvent) throws IOException {
-        SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
+        User loggedInUser = UserSession.getInstance().getUser();
+        Set<Role> roles = loggedInUser.getRoles();
+
+        if (roles.contains(Role.ADMIN) || roles.contains(Role.REPRESENTATIVE)) {
+            SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/afficherCandidature.fxml");
+        } else {
+            SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
+        }
     }
 
     @FXML
@@ -162,6 +193,27 @@ public class BaseWindow {
     public void Go_Calendar(ActionEvent actionEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/eventManagement/Calendar.fxml");
 
+    }
+
+
+    @FXML
+    public void Go_ent(ActionEvent actionEvent) throws IOException {
+        User loggedInUser = UserSession.getInstance().getUser();
+        Set<Role> roles = loggedInUser.getRoles();
+
+        if (roles.contains(Role.ADMIN)) {
+            // Redirect to Admin Interface
+            SceneSwitch.switchScene(mainRouter, "/interfaces/AdminView.fxml");
+        } else if (roles.contains(Role.REPRESENTATIVE)) {
+            // Redirect to Representative Interface
+            SceneSwitch.switchScene(mainRouter, "/interfaces/Entretien.fxml");
+        } else if (roles.contains(Role.USER)) {
+            // Redirect Users to see their interview responses
+            SceneSwitch.switchScene(mainRouter, "/interfaces/UserEntretien.fxml");
+        } else {
+            // Show alert for unauthorized access
+            utils.UI.AlertHelper.showAlert("Accès refusé", "Vous n'avez pas accès à cette fonctionnalité.", javafx.scene.control.Alert.AlertType.ERROR);
+        }
     }
 
 

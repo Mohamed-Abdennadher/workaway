@@ -2,11 +2,11 @@ package service;
 
 import java.util.List;
 
-public interface IService <T>{
-    public void ajouter(T t);
-    public void modifier(T t);
-    public void supprimer(int id);
-    public T getOne(T t);
-    public List<T> getAll();
-
+public interface IService<T> {
+    void ajouter(T t);
+    void modifier(T t);
+    void supprimer(int id);
+    T getOne(T t);
+    List<T> getAll();
 }
+

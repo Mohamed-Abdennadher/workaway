@@ -17,14 +17,13 @@
    <left>
       <AnchorPane prefHeight="810.0" prefWidth="247.0" style="-fx-background-color: #5c24a1;" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="ButtonEvent_0" layoutX="47.0" layoutY="199.0" mnemonicParsing="false" onAction="#GoEvent_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Les Evenements" />
-            <Button fx:id="ButtonFormation_0" layoutX="49.0" layoutY="272.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
-            <Button fx:id="gestionEtrepriseBTN" layoutX="49.0" layoutY="340.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
-            <Button fx:id="userNavBTN" layoutX="47.0" layoutY="132.0" mnemonicParsing="false" onAction="#onUserNavBTNClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Utilisateurs" />
-            <Button fx:id="ButtonVisa" layoutX="51.0" layoutY="478.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
-            <Button fx:id="buttonCV" layoutX="49.0" layoutY="409.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
-             <Button fx:id="ButtonCalendar" layoutX="51.0" layoutY="543.0" mnemonicParsing="false" onAction="#Go_Calendar" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Calendar" />
-             <HBox fx:id="logOutBTN" layoutX="51.0" layoutY="619.0" onMouseReleased="#onLogOutBTNClick" prefHeight="24.0" prefWidth="87.0">
+            <Button fx:id="ButtonEvent_0" layoutX="46.0" layoutY="112.0" mnemonicParsing="false" onAction="#GoEvent_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Les Evenements" />
+            <Button fx:id="ButtonFormation_0" layoutX="47.0" layoutY="162.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
+            <Button fx:id="gestionEtrepriseBTN" layoutX="46.0" layoutY="215.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
+            <Button fx:id="userNavBTN" layoutX="47.0" layoutY="58.0" mnemonicParsing="false" onAction="#onUserNavBTNClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Utilisateurs" />
+            <Button fx:id="ButtonVisa" layoutX="48.0" layoutY="328.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
+             <Button fx:id="ButtonCalendar" layoutX="50.0" layoutY="386.0" mnemonicParsing="false" onAction="#Go_Calendar" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Calendar" />
+             <HBox fx:id="logOutBTN" layoutX="61.0" layoutY="568.0" onMouseReleased="#onLogOutBTNClick" prefHeight="24.0" prefWidth="87.0">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0">
                      <image>
@@ -41,7 +40,7 @@
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="HomeBTN" layoutX="47.0" layoutY="79.0" onMouseReleased="#onHomeClick" prefHeight="24.0" prefWidth="87.0">
+            <HBox fx:id="HomeBTN" layoutX="51.0" layoutY="14.0" onMouseReleased="#onHomeClick" prefHeight="24.0" prefWidth="87.0">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0">
                      <image>
@@ -58,6 +57,8 @@
                   </Label>
                </children>
             </HBox>
+            <Button fx:id="buttonEn1" layoutX="46.0" layoutY="270.0" mnemonicParsing="false" onAction="#Go_ent" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Entretiens" />
+            <Button fx:id="buttonCV" layoutX="48.0" layoutY="443.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
          </children>
       </AnchorPane>
    </left>

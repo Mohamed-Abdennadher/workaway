@@ -25,7 +25,7 @@ public class User {
     private List<Entreprise> representing =null ;
     private Set<Role> roles;
     private String status;
-
+    private int offerId;
 
 
     public Set<Role> getRoles() {
@@ -182,6 +182,14 @@ public class User {
 
     public void setBio(String bio) {
         this.bio = bio;
+    }
+
+    public int getOfferId() {
+        return offerId;
+    }
+
+    public void setOfferId(int offerId) {
+        this.offerId = offerId;
     }
 
     @Override
