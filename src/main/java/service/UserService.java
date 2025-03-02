@@ -5,6 +5,7 @@ import entities.Skill;
 import entities.User;
 import entities.UserSession;
 import enums.Role;
+import javafx.scene.chart.XYChart;
 import utils.DataSource;
 
 import java.sql.*;
@@ -669,6 +670,46 @@ public class UserService implements CrudInterface<User> {
     }
 
 
+
+    public XYChart.Series<String, Number> loadUserStatistics() {
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName("New Users per Month");
+        String req = "SELECT DATE_FORMAT(created_at, '%Y-%m') AS month, COUNT(*) AS count FROM users GROUP BY month ORDER BY month ASC";
+        try {
+             Statement stmt = cnx.createStatement();
+             ResultSet rs = stmt.executeQuery(req);
+            while (rs.next()) {
+                series.getData().add(new XYChart.Data<>(rs.getString("month"), rs.getInt("count")));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return series;
+    }
+
+    public Map<String, Integer> getRoleCounts()  {
+        Map<String, Integer> roleCounts = new HashMap<>();
+
+        String query = "SELECT r.role_name AS role, COUNT(ur.user_id) AS user_count"+
+        " FROM roles r "+
+        "LEFT JOIN user_roles ur ON r.role_id = ur.role_id" +
+        " GROUP BY r.role_name";
+
+        try {
+             Statement stmt = cnx.createStatement();
+             ResultSet rs = stmt.executeQuery(query);
+
+                while (rs.next()) {
+                    roleCounts.put(rs.getString("role"), rs.getInt("user_count"));
+                }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return roleCounts;
+    }
 
 
 

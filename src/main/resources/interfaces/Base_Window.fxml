@@ -20,7 +20,6 @@
             <Button fx:id="ButtonEvent_0" layoutX="47.0" layoutY="199.0" mnemonicParsing="false" onAction="#GoEvent_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Les Evenements" />
             <Button fx:id="ButtonFormation_0" layoutX="49.0" layoutY="272.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
             <Button fx:id="gestionEtrepriseBTN" layoutX="49.0" layoutY="340.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
-            <Button fx:id="userNavBTN" layoutX="47.0" layoutY="132.0" mnemonicParsing="false" onAction="#onUserNavBTNClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Utilisateurs" />
             <Button fx:id="ButtonVisa" layoutX="51.0" layoutY="478.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
             <Button fx:id="buttonCV" layoutX="49.0" layoutY="409.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
              <Button fx:id="ButtonCalendar" layoutX="51.0" layoutY="543.0" mnemonicParsing="false" onAction="#Go_Calendar" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Calendar" />
@@ -58,6 +57,40 @@
                   </Label>
                </children>
             </HBox>
+            <HBox fx:id="statsBTN" layoutX="47.0" layoutY="162.0" onMouseReleased="#onStatsBTNClick" prefHeight="24.0" prefWidth="87.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0">
+                     <image>
+                        <Image url="@../assets/icons/logout.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets right="10.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label alignment="BOTTOM_LEFT" prefHeight="36.0" prefWidth="53.0" text="Statistics" textFill="WHITE">
+                     <font>
+                        <Font name="Arial" size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox fx:id="usersListBTN" layoutX="47.0" layoutY="119.0" onMouseReleased="#onUsersListBTNClick" prefHeight="24.0" prefWidth="87.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0">
+                     <image>
+                        <Image url="@../assets/icons/logout.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets right="10.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label alignment="BOTTOM_LEFT" prefHeight="36.0" prefWidth="53.0" text="Users" textFill="WHITE">
+                     <font>
+                        <Font name="Arial" size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
          </children>
       </AnchorPane>
    </left>
@@ -76,16 +109,21 @@
                <children>
                   <Pane fx:id="notificationCont" nodeOrientation="LEFT_TO_RIGHT" prefHeight="72.0" prefWidth="328.0">
                      <children>
-                        <Label fx:id="notifTitle" layoutX="15.0" layoutY="19.0" prefHeight="17.0" prefWidth="306.0" text="Label" textFill="#5c24a1">
+                        <Label fx:id="notifTitle" layoutX="39.0" layoutY="18.0" prefHeight="17.0" prefWidth="275.0" text="Label" textFill="#5c24a1">
                            <font>
                               <Font name="Arial Bold" size="14.0" />
                            </font>
                         </Label>
-                        <Label fx:id="notifContent" layoutX="16.0" layoutY="41.0" prefHeight="17.0" prefWidth="303.0" text="Label" textFill="#676767">
+                        <Label fx:id="notifContent" layoutX="12.0" layoutY="41.0" prefHeight="17.0" prefWidth="307.0" text="Label" textFill="#676767">
                            <font>
                               <Font name="Arial" size="12.0" />
                            </font>
                         </Label>
+                        <ImageView fitHeight="22.0" fitWidth="22.0" layoutX="14.0" layoutY="15.0">
+                           <image>
+                              <Image url="@../assets/icons/bell.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </Pane>
                </children></Pane>

@@ -1,6 +1,7 @@
 package controllers;
 
 import controllers.auth.Parent_Login_SignUp;
+import entities.Offre;
 import entities.User;
 import controllers.entrepriseManagement.representative.RepresentantPageController;
 import entities.Entreprise;
@@ -11,6 +12,7 @@ import javafx.event.ActionEvent;
 import javafx.event.Event;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -18,8 +20,10 @@ import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import service.AuthService;
 import service.EntrepriseService;
+import service.OfferService;
 import service.UserService;
 import utils.UI.NodeAnimation;
+import utils.UI.PlaySound;
 import utils.UI.SceneSwitch;
 import javafx.fxml.FXML;
 import utils.UserDevice;
@@ -27,6 +31,7 @@ import utils.WebSocketConnection;
 
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
@@ -47,7 +52,7 @@ public class BaseWindow {
     @javafx.fxml.FXML
     private Button ButtonFormation_0;
     @javafx.fxml.FXML
-    private Button userNavBTN;
+    private HBox usersListBTN;
     @javafx.fxml.FXML
     private Button gestionEtrepriseBTN;
     @FXML
@@ -66,39 +71,42 @@ public class BaseWindow {
     @javafx.fxml.FXML
     private Label notifContent;
 
+
+
     private User user = UserSession.getInstance().getUser();
 
 
 
     private void handleMessage(String message) {
-        // Do something with the message, e.g., update a UI element or process data
-        Executors.newSingleThreadScheduledExecutor().schedule(() -> {
-            // This block will be executed after 4 seconds
-
-            // The logic you provided for processing the message
-            Platform.runLater(() -> {
                 notificationCont.setVisible(true);
                 NodeAnimation.FadeInEffect(notificationCont);
                 System.out.println("Processing received message: " + message);
+
                 String[] parts = message.split("\\|");
-                User user = UserService.getInstance().findById(parts[2]);
+                if (parts[0].equals("users")) {
+                    User user = UserService.getInstance().findById(parts[2]);
 
-                if (parts[1].equals("INSERT")) {
-                    notifTitle.setText("New User Joined!");
-                    notifContent.setText(user.getName() + " " + user.getSurname() + " has joined the app!");
+                    if ("INSERT".equals(parts[1])) {
+                        notifTitle.setText("New User Joined!");
+                        notifContent.setText(user.getName() + " " + user.getSurname() + " has joined the app!");
+                    } else if ("DELETE".equals(parts[1])) {
+                        notifTitle.setText("User Left the App");
+                        notifContent.setText("A user has removed their account from the app!");
+                    }
                 }
-                if (parts[1].equals("DELETE")) {
-                    notifTitle.setText("User Left the App");
-                    notifContent.setText("A user has removed their account from the app!");
+                if (parts[0].equals("offre")) {
+                    OfferService offerService = new OfferService();
+                    Offre offre = offerService.getById(Integer.valueOf(parts[2]));
+                    notifTitle.setText("New Offre Added!");
+                    notifContent.setText(offre.getTitre_offre()+ "   " + offre.getType_contrat());
                 }
-            });
-        }, 4, TimeUnit.SECONDS);
-        NodeAnimation.FadeOutEffect(notificationCont);
-        NodeAnimation.FadeOutEffect(notifTitle);
-        NodeAnimation.FadeOutEffect(notifContent);
+                PlaySound.throwSound("/assets/audio/notif.wav");
+
+                Executors.newSingleThreadScheduledExecutor().schedule(() ->
+                                Platform.runLater(() -> NodeAnimation.FadeOutEffect(notificationCont)),
+                        4, TimeUnit.SECONDS
+                );
     }
-
-
     public void initialize() throws IOException {
         System.out.println(user.getRoles());
         notificationCont.setVisible(false);
@@ -109,8 +117,8 @@ public class BaseWindow {
         else if (user.getRoles().contains(Role.USER)){
             System.out.println("user works");
             SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/HomePageUser.fxml");
-            userNavBTN.setDisable(true);
-            userNavBTN.setVisible(false);
+            usersListBTN.setDisable(true);
+            usersListBTN.setVisible(false);
         }
         System.out.println("nothing works");
 
@@ -132,7 +140,7 @@ public class BaseWindow {
                 }
             });
             // Keep the program running to receive messages
-            Thread.sleep(10000); // Adjust the time as needed
+            Thread.sleep(200); // Adjust the time as needed
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -155,10 +163,6 @@ public class BaseWindow {
 
     }
 
-    @javafx.fxml.FXML
-    public void onUserNavBTNClick(ActionEvent actionEvent) throws IOException {
-        SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
-    }
 
     @FXML
     public void onGestionEntrepriseClick(ActionEvent event) throws IOException {
@@ -220,8 +224,10 @@ public class BaseWindow {
     }
 
     @FXML
-    public void onLogOutBTNClick(Event event) throws IOException {
+    public void onLogOutBTNClick(Event event) throws IOException, URISyntaxException {
         AuthService.getInstance().logOff();
+        WebSocketConnection.getInstance().disconnect();
+
         Stage stage =SceneSwitch.setWindow("/interfaces/auth/Parent_Login_SignUp.fxml","Login", Parent_Login_SignUp.width,Parent_Login_SignUp.height);
 
         SceneSwitch.closeWindow(mainRouter.getScene().getWindow());
@@ -242,4 +248,11 @@ public class BaseWindow {
     }
 
 
+    public void onStatsBTNClick(MouseEvent mouseEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/statisticsUser.fxml");
+    }
+
+    public void onUsersListBTNClick(MouseEvent mouseEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
+    }
 }

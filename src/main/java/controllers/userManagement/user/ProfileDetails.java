@@ -21,6 +21,7 @@ import utils.UI.NodeAnimation;
 import utils.UI.SceneSwitch;
 import utils.UI.ConfirmationDialog;
 import utils.UserDevice;
+import utils.WebSocketConnection;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -175,6 +176,7 @@ public class ProfileDetails {
                 Stage stage =SceneSwitch.setWindow("/interfaces/auth/Parent_Login_SignUp.fxml","Login", Parent_Login_SignUp.width,Parent_Login_SignUp.height);
                 stage.setResizable(false);
                 stage.initStyle(StageStyle.UNDECORATED);
+                WebSocketConnection.getInstance().disconnect();
                 SceneSwitch.closeWindow(removeAccountBTN.getScene().getWindow());
                 stage.show();
             }catch (Exception e) {

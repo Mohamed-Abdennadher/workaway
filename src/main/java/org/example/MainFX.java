@@ -31,7 +31,13 @@ public class MainFX extends Application {
                 stage.setOnCloseRequest(event ->{
                         event.consume(); // Prevents the default closing
                         AuthService.getInstance().quitApp();
-                        finalStage.close();
+                    try {
+                        WebSocketConnection.getInstance().disconnect();
+                    } catch (URISyntaxException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                    finalStage.close();
                 });
                 stage.show();
             }

@@ -13,8 +13,10 @@ public class WebSocketConnection {
     private WebSocketClient client;
     private MessageListener listener;
 
-
-    public WebSocketConnection() throws URISyntaxException {
+    private WebSocketConnection() throws URISyntaxException {
+        createNewClient();
+    }
+    public void createNewClient() throws URISyntaxException {
         client = new WebSocketClient(new URI("ws://localhost:80")) {
             @Override
             public void onOpen(ServerHandshake handshakedata) {
@@ -40,6 +42,15 @@ public class WebSocketConnection {
             }
         };
     }
+
+    public void disconnect() {
+        if (client != null && client.isOpen()) {
+            client.close();
+            System.out.println("WebSocket connection closed.");
+        }
+    }
+
+
     public static WebSocketConnection getInstance() throws URISyntaxException {
         if (instance == null) {
             instance = new WebSocketConnection();
@@ -48,13 +59,16 @@ public class WebSocketConnection {
     }
 
     public void connect() {
-        if (client != null && !client.isOpen()) {
-            try {
-                client.connectBlocking();
-                System.out.println("WebSocket connected!");
-            } catch (InterruptedException e) {
-                e.printStackTrace();
+        try {
+            if (client == null || client.isClosed()) {
+                createNewClient(); // Create a new WebSocketClient if closed
             }
+            if (!client.isOpen()) {
+                client.connect();
+                System.out.println("Attempting to connect...");
+            }
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
         }
     }
 
