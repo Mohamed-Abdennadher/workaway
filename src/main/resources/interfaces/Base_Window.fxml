@@ -10,20 +10,22 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BaseWindow">
    <left>
       <AnchorPane prefHeight="810.0" prefWidth="247.0" style="-fx-background-color: #5c24a1;" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="ButtonEvent_0" layoutX="47.0" layoutY="199.0" mnemonicParsing="false" onAction="#GoEvent_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Les Evenements" />
-            <Button fx:id="ButtonFormation_0" layoutX="49.0" layoutY="272.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
-            <Button fx:id="gestionEtrepriseBTN" layoutX="49.0" layoutY="340.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
-            <Button fx:id="ButtonVisa" layoutX="51.0" layoutY="478.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
-            <Button fx:id="buttonCV" layoutX="49.0" layoutY="409.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
-             <Button fx:id="ButtonCalendar" layoutX="51.0" layoutY="543.0" mnemonicParsing="false" onAction="#Go_Calendar" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Calendar" />
-             <HBox fx:id="logOutBTN" layoutX="51.0" layoutY="619.0" onMouseReleased="#onLogOutBTNClick" prefHeight="24.0" prefWidth="87.0">
+            <Button fx:id="ButtonEvent_0" layoutX="49.0" layoutY="233.0" mnemonicParsing="false" onAction="#GoEvent_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Les Evenements" />
+            <Button fx:id="ButtonFormation_0" layoutX="49.0" layoutY="287.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
+            <Button fx:id="gestionEtrepriseBTN" layoutX="49.0" layoutY="355.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
+            <Button fx:id="ButtonVisa" layoutX="51.0" layoutY="493.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
+            <Button fx:id="buttonCV" layoutX="49.0" layoutY="424.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
+             <Button fx:id="ButtonCalendar" layoutX="51.0" layoutY="558.0" mnemonicParsing="false" onAction="#Go_Calendar" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Calendar" />
+             <HBox fx:id="logOutBTN" layoutX="47.0" layoutY="710.0" onMouseReleased="#onLogOutBTNClick" prefHeight="24.0" prefWidth="87.0">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0">
                      <image>
@@ -40,7 +42,7 @@
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="HomeBTN" layoutX="47.0" layoutY="79.0" onMouseReleased="#onHomeClick" prefHeight="24.0" prefWidth="87.0">
+            <HBox fx:id="HomeBTN" layoutX="47.0" layoutY="65.0" onMouseReleased="#onHomeClick" prefHeight="24.0" prefWidth="87.0">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0">
                      <image>
@@ -57,40 +59,66 @@
                   </Label>
                </children>
             </HBox>
-            <HBox fx:id="statsBTN" layoutX="47.0" layoutY="162.0" onMouseReleased="#onStatsBTNClick" prefHeight="24.0" prefWidth="87.0">
+            <VBox fx:id="userVBox" layoutX="47.0" layoutY="119.0" prefHeight="92.0" prefWidth="156.0" spacing="10.0">
                <children>
-                  <ImageView fitHeight="24.0" fitWidth="24.0">
-                     <image>
-                        <Image url="@../assets/icons/logout.png" />
-                     </image>
-                     <HBox.margin>
-                        <Insets right="10.0" />
-                     </HBox.margin>
-                  </ImageView>
-                  <Label alignment="BOTTOM_LEFT" prefHeight="36.0" prefWidth="53.0" text="Statistics" textFill="WHITE">
-                     <font>
-                        <Font name="Arial" size="13.0" />
-                     </font>
-                  </Label>
+                  <HBox fx:id="UserManagementBTN" onMouseReleased="#onUserManagementBTNClick" prefHeight="24.0" prefWidth="87.0">
+                     <children>
+                        <ImageView fitHeight="25.0" fitWidth="25.0">
+                           <image>
+                              <Image url="@../assets/icons/user.png" />
+                           </image>
+                           <HBox.margin>
+                              <Insets right="10.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <Label alignment="BOTTOM_LEFT" prefHeight="24.0" prefWidth="126.0" text="User Management" textFill="WHITE">
+                           <font>
+                              <Font name="Arial" size="13.0" />
+                           </font>
+                        </Label>
+                     </children>
+                  </HBox>
+                  <AnchorPane fx:id="subMenuUsers" prefHeight="41.0" prefWidth="156.0">
+                     <children>
+                        <HBox fx:id="usersListBTN" onMouseReleased="#onUsersListBTNClick" prefHeight="17.0" prefWidth="140.0" AnchorPane.leftAnchor="20.0">
+                           <children>
+                              <ImageView fitHeight="20.0" fitWidth="20.0">
+                                 <image>
+                                    <Image url="@../assets/icons/search-file.png" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets right="10.0" />
+                                 </HBox.margin>
+                              </ImageView>
+                              <Label alignment="BOTTOM_LEFT" prefHeight="36.0" prefWidth="53.0" text="Users" textFill="WHITE">
+                                 <font>
+                                    <Font name="Arial" size="11.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <HBox fx:id="statsBTN" layoutX="15.0" layoutY="27.0" onMouseReleased="#onStatsBTNClick" prefHeight="19.0" prefWidth="139.0" AnchorPane.leftAnchor="20.0">
+                           <children>
+                              <ImageView fitHeight="20.0" fitWidth="20.0">
+                                 <image>
+                                    <Image url="@../assets/icons/stats.png" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets right="10.0" />
+                                 </HBox.margin>
+                              </ImageView>
+                              <Label alignment="BOTTOM_LEFT" prefHeight="20.0" prefWidth="99.0" text="Statistics" textFill="WHITE">
+                                 <font>
+                                    <Font name="Arial" size="11.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </HBox>
+                        <Line endX="11.499988555908203" endY="44.33333969116211" startX="11.49997329711914" startY="0.3333384096622467" stroke="WHITE" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="10.0" AnchorPane.topAnchor="0.0" />
+                     </children>
+                  </AnchorPane>
                </children>
-            </HBox>
-            <HBox fx:id="usersListBTN" layoutX="47.0" layoutY="119.0" onMouseReleased="#onUsersListBTNClick" prefHeight="24.0" prefWidth="87.0">
-               <children>
-                  <ImageView fitHeight="24.0" fitWidth="24.0">
-                     <image>
-                        <Image url="@../assets/icons/logout.png" />
-                     </image>
-                     <HBox.margin>
-                        <Insets right="10.0" />
-                     </HBox.margin>
-                  </ImageView>
-                  <Label alignment="BOTTOM_LEFT" prefHeight="36.0" prefWidth="53.0" text="Users" textFill="WHITE">
-                     <font>
-                        <Font name="Arial" size="13.0" />
-                     </font>
-                  </Label>
-               </children>
-            </HBox>
+            </VBox>
          </children>
       </AnchorPane>
    </left>

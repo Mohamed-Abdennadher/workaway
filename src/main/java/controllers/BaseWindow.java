@@ -16,6 +16,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import service.AuthService;
@@ -71,7 +72,10 @@ public class BaseWindow {
     @javafx.fxml.FXML
     private Label notifContent;
 
-
+    @javafx.fxml.FXML
+    private AnchorPane subMenuUsers;
+    @javafx.fxml.FXML
+    private VBox userVBox;
 
     private User user = UserSession.getInstance().getUser();
 
@@ -108,6 +112,7 @@ public class BaseWindow {
                 );
     }
     public void initialize() throws IOException {
+        subMenuUsers.setVisible(false);
         System.out.println(user.getRoles());
         notificationCont.setVisible(false);
         if (user.getRoles().contains(Role.ADMIN)){
@@ -117,8 +122,7 @@ public class BaseWindow {
         else if (user.getRoles().contains(Role.USER)){
             System.out.println("user works");
             SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/HomePageUser.fxml");
-            usersListBTN.setDisable(true);
-            usersListBTN.setVisible(false);
+            userVBox.setVisible(false);
         }
         System.out.println("nothing works");
 
@@ -254,5 +258,9 @@ public class BaseWindow {
 
     public void onUsersListBTNClick(MouseEvent mouseEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
+    }
+
+    public void onUserManagementBTNClick(MouseEvent mouseEvent) {
+        subMenuUsers.setVisible(!subMenuUsers.isVisible());
     }
 }
