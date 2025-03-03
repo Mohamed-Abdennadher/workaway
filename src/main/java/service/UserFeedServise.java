@@ -29,7 +29,7 @@ public class UserFeedServise {
     }
 
 
-    public List<PostOfferCard> fetchFeedByUser() {
+    public List<PostOfferCard> fetchFeedByUser(User user) {
         List<PostOfferCard> feedOffres = new ArrayList<>();
         String req = "SELECT o.id_offre, o.titre_offre,o.description, o.date_pub,e.id_entreprise ,e.nom_entreprise,e.email_contact" +
                 " FROM offre o" +

@@ -9,9 +9,9 @@ import java.util.Random;
 
 public class TwilioApi {
 
-    public static final String ACCOUNT_SID = "AC20f0b70dc5bf6c97d200185814328f65";
-    public static final String AUTH_TOKEN = "4c921c83c57a6b9f209367cc1b145bbd";
-    public static final String SERVICE_SID = "VA273d972b17a780d09028c13160bb1e59";
+    public static final String ACCOUNT_SID = "ACc1baf9e769b18c47ed2f36845fbf1b71";
+    public static final String AUTH_TOKEN = "112ffbc6e73b66af26e437d5c00e9477";
+    public static final String SERVICE_SID = "VAc8a958c667cfaade1500feef92bc9a22";
 
 
 

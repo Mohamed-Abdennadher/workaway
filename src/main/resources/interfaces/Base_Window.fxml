@@ -35,7 +35,7 @@
                         <Insets right="10.0" />
                      </HBox.margin>
                   </ImageView>
-                  <Label alignment="BOTTOM_LEFT" prefHeight="36.0" prefWidth="53.0" text="Log Out" textFill="WHITE">
+                  <Label alignment="BOTTOM_LEFT" prefHeight="36.0" prefWidth="53.0" text="Log out" textFill="WHITE">
                      <font>
                         <Font name="Arial" size="13.0" />
                      </font>
@@ -71,7 +71,7 @@
                               <Insets right="10.0" />
                            </HBox.margin>
                         </ImageView>
-                        <Label alignment="BOTTOM_LEFT" prefHeight="24.0" prefWidth="126.0" text="User Management" textFill="WHITE">
+                        <Label alignment="BOTTOM_LEFT" prefHeight="24.0" prefWidth="126.0" text="Utilisateurs" textFill="WHITE">
                            <font>
                               <Font name="Arial" size="13.0" />
                            </font>
@@ -90,7 +90,7 @@
                                     <Insets right="10.0" />
                                  </HBox.margin>
                               </ImageView>
-                              <Label alignment="BOTTOM_LEFT" prefHeight="36.0" prefWidth="53.0" text="Users" textFill="WHITE">
+                              <Label alignment="BOTTOM_LEFT" prefHeight="20.0" prefWidth="107.0" text="Liste utilisateurs" textFill="WHITE">
                                  <font>
                                     <Font name="Arial" size="11.0" />
                                  </font>
@@ -107,7 +107,7 @@
                                     <Insets right="10.0" />
                                  </HBox.margin>
                               </ImageView>
-                              <Label alignment="BOTTOM_LEFT" prefHeight="20.0" prefWidth="99.0" text="Statistics" textFill="WHITE">
+                              <Label alignment="BOTTOM_LEFT" prefHeight="20.0" prefWidth="99.0" text="Statistiques" textFill="WHITE">
                                  <font>
                                     <Font name="Arial" size="11.0" />
                                  </font>

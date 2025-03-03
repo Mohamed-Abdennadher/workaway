@@ -2,10 +2,7 @@ package controllers.userManagement.user;
 
 import controllers.UI.FollowCard;
 import controllers.UI.PostCard;
-import entities.Entreprise;
-import entities.PostOfferCard;
-import entities.User;
-import entities.UserSession;
+import entities.*;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
@@ -67,13 +64,16 @@ public class HomePage {
         }
 
 
-        CompletableFuture.supplyAsync(() -> userFeedService.fetchFeedByUser())
-                .thenAccept(feed -> {
-                    // Update the UI on the JavaFX Application Thread
+        CompletableFuture.runAsync(() ->{
+
+                    List<PostOfferCard> feed= userFeedService.fetchFeedByUser(UserSession.getInstance().getUser());
+                    System.out.println(feed);
+                    // Use Platform.runLater to ensure UI update happens on the JavaFX Application Thread
                     Platform.runLater(() -> {
+                        FeedPage.getChildren().clear();
+                        // Clear the old feed from the UI before displaying new one
                         if (!feed.isEmpty()) {
-                            ObservableList<PostOfferCard> observableFeed = FXCollections.observableArrayList(feed);
-                            for (PostOfferCard postOffer : observableFeed) {
+                            for (PostOfferCard postOffer : feed) {
                                 PostCard postcard = SceneSwitch.addScene(FeedPage,"/interfaces/UI/PostCard.fxml");
                                 assert postcard != null;
                                 postcard.setEntEmail(postOffer.getEntrepriseName());
@@ -82,20 +82,15 @@ public class HomePage {
                                 postcard.setPostDate(postOffer.getDatePub().toString());
                                 postcard.setEntName(postOffer.getEntrepriseName());
                             }
-                        }
-                        else{
+                        } else {
                             Label label = new Label("Follow some Entreprises that interest you to get their latest events and job offers... ");
                             label.setWrapText(true);
                             FeedPage.getChildren().add(label);
                         }
 
-                            loadingStack.setVisible(false);
+                        // Hide the loading spinner once data is loaded
+                        loadingStack.setVisible(false);
                     });
-                })
-                .exceptionally(ex -> {
-                    // Handle any exceptions
-                    ex.printStackTrace();
-                    return null;
                 });
 
 

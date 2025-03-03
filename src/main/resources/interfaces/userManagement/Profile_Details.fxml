@@ -26,15 +26,15 @@
             </DropShadow>
          </effect>
       </Pane>
-      <Label layoutX="81.0" layoutY="223.0" prefHeight="29.0" prefWidth="99.0" text="name :" textFill="#865fc8">
+      <Label layoutX="81.0" layoutY="223.0" prefHeight="29.0" prefWidth="99.0" text="Prenom :" textFill="#865fc8">
          <font>
             <Font name="Arial" size="15.0" />
          </font></Label>
-      <Label layoutX="81.0" layoutY="269.0" prefHeight="29.0" prefWidth="99.0" text="Surname :" textFill="#865fc8">
+      <Label layoutX="81.0" layoutY="269.0" prefHeight="29.0" prefWidth="99.0" text="Nom :" textFill="#865fc8">
          <font>
             <Font name="Arial" size="15.0" />
          </font></Label>
-      <Label layoutX="81.0" layoutY="316.0" prefHeight="29.0" prefWidth="99.0" text="age : " textFill="#865fc8">
+      <Label layoutX="81.0" layoutY="316.0" prefHeight="29.0" prefWidth="99.0" text="Age :" textFill="#865fc8">
          <font>
             <Font name="Arial" size="15.0" />
          </font></Label>
@@ -49,7 +49,7 @@
          <font>
             <Font name="Arial" size="15.0" />
          </font></Label>
-      <Label alignment="CENTER" layoutX="81.0" layoutY="68.0" prefHeight="29.0" prefWidth="99.0" text="Profile" textAlignment="CENTER" textFill="#865fc8" AnchorPane.leftAnchor="81.0">
+      <Label alignment="CENTER" layoutX="81.0" layoutY="68.0" prefHeight="36.0" prefWidth="109.0" text="Profil :" textAlignment="CENTER" textFill="#865fc8" AnchorPane.leftAnchor="81.0">
          <font>
             <Font name="Arial" size="31.0" />
          </font>
@@ -75,7 +75,7 @@
             <Font size="9.0" />
          </font>
       </Label>
-      <Label layoutX="80.0" layoutY="369.0" prefHeight="29.0" prefWidth="122.0" text="phone_number :" textFill="#865fc8">
+      <Label layoutX="80.0" layoutY="369.0" prefHeight="29.0" prefWidth="122.0" text="Tel :" textFill="#865fc8">
          <font>
             <Font name="Arial" size="15.0" />
          </font></Label>
@@ -86,8 +86,8 @@
          </font>
       </Label>
       <TextField fx:id="ageInput" layoutX="254.0" layoutY="316.0" onKeyReleased="#validateAge" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
-      <Hyperlink fx:id="removeAccountBTN" layoutX="285.0" layoutY="653.0" onAction="#onRemoveAccountBTNClicked" prefHeight="24.0" prefWidth="99.0" text="Remove account" textFill="RED" />
-      <Button fx:id="updateAccountBTN" layoutX="527.0" layoutY="647.0" mnemonicParsing="false" onAction="#onUpdateAccountBTNClicked" prefHeight="35.0" prefWidth="116.0" style="-fx-background-color: #865fc8;" text="Update" textFill="WHITE">
+      <Hyperlink fx:id="removeAccountBTN" layoutX="285.0" layoutY="653.0" onAction="#onRemoveAccountBTNClicked" prefHeight="24.0" prefWidth="138.0" text="Supprimer le compte" textFill="RED" />
+      <Button fx:id="updateAccountBTN" layoutX="527.0" layoutY="647.0" mnemonicParsing="false" onAction="#onUpdateAccountBTNClicked" prefHeight="35.0" prefWidth="116.0" style="-fx-background-color: #865fc8;" text="Mise a jour" textFill="WHITE">
          <font>
             <Font name="Arial" size="14.0" />
          </font></Button>
@@ -110,13 +110,13 @@
             </StackPane>
          </children>
       </StackPane>
-      <Label layoutX="521.0" layoutY="270.0" prefHeight="29.0" prefWidth="99.0" text="Password :" textFill="#865fc8">
+      <Label layoutX="521.0" layoutY="270.0" prefHeight="29.0" prefWidth="116.0" text="Mot de Passe :" textFill="#865fc8">
          <font>
             <Font name="Arial" size="15.0" />
          </font>
       </Label>
       <TextField fx:id="passwordInput" layoutX="694.0" layoutY="270.0" onKeyReleased="#validatePassword" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
-      <Label layoutX="521.0" layoutY="323.0" prefHeight="29.0" prefWidth="149.0" text="Confirm Password :" textFill="#865fc8">
+      <Label layoutX="521.0" layoutY="323.0" prefHeight="29.0" prefWidth="149.0" text="Confirmer Mdp :" textFill="#865fc8">
          <font>
             <Font name="Arial" size="15.0" />
          </font>

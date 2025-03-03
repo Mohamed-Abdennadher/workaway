@@ -15,7 +15,7 @@
 
 <AnchorPane prefHeight="810.0" prefWidth="561.0" style="-fx-background-color: #f4f6ff;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.userManagement.admin.StatisticsPage">
     <VBox layoutX="13.0" prefHeight="795.0" prefWidth="527.0" spacing="20">
-        <Label prefHeight="63.0" prefWidth="416.0" style="-fx-font-weight: bold;" text="User Statistics" textFill="#865fc8">
+        <Label prefHeight="63.0" prefWidth="416.0" style="-fx-font-weight: bold;" text="Statistiques Utilisateurs :" textFill="#865fc8">
          <font>
             <Font name="Arial" size="31.0" />
          </font>
@@ -32,19 +32,19 @@
          </effect>
          <children>
       
-              <BarChart fx:id="userStatsChart" legendVisible="false" prefHeight="327.0" prefWidth="522.0" style="-fx-bar-gap: 10; -fx-background-color: white;" title="New Monthly Users ">
+              <BarChart fx:id="userStatsChart" legendVisible="false" prefHeight="327.0" prefWidth="522.0" style="-fx-bar-gap: 10; -fx-background-color: white;" title="Nouveaux utilisateurs">
                   <xAxis>
                       <CategoryAxis label="Month" prefHeight="44.0" prefWidth="447.0" style="-fx-background-color: #f4f6ff;" />
                   </xAxis>
                   <yAxis>
-                      <NumberAxis label="Users" prefHeight="196.0" prefWidth="45.0" />
+                      <NumberAxis label="Utilisateurs" prefHeight="196.0" prefWidth="45.0" />
                   </yAxis>
               </BarChart>
          </children>
       </Pane>
       <Pane prefHeight="327.0" prefWidth="527.0" style="-fx-background-color: white;">
          <children>
-            <PieChart fx:id="rolePieChart" layoutX="-1.0" prefHeight="309.0" prefWidth="534.0" title="Role Distrebution" />
+            <PieChart fx:id="rolePieChart" layoutX="-1.0" prefHeight="309.0" prefWidth="534.0" title="Distribution des roles" />
          </children>
          <effect>
             <DropShadow>
