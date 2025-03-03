@@ -12,8 +12,10 @@ import javafx.stage.Stage;
 import service.AuthService;
 import utils.UI.NodeAnimation;
 import utils.UI.SceneSwitch;
+import utils.WebSocketConnection;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 
 public class Login {
     @javafx.fxml.FXML
@@ -49,6 +51,12 @@ public class Login {
             SceneSwitch.closeWindow(loginAnchorPane.getParent().getScene().getWindow());
             stage.setOnCloseRequest(event->{
                 auth.quitApp();
+                try {
+                    WebSocketConnection.getInstance().disconnect();
+                } catch (URISyntaxException e) {
+                    throw new RuntimeException(e);
+                }
+
                 stage.close();
             });
             stage.show();

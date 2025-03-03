@@ -16,8 +16,10 @@ import service.AuthService;
 import service.UserService;
 import utils.TwilioApi;
 import utils.UI.SceneSwitch;
+import utils.WebSocketConnection;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 
 public class VerifyUser {
     @javafx.fxml.FXML
@@ -101,6 +103,11 @@ public class VerifyUser {
                 stage.setOnCloseRequest(event->{
                     event.consume();
                     authService.quitApp();
+                    try {
+                        WebSocketConnection.getInstance().disconnect();
+                    } catch (URISyntaxException e) {
+                        throw new RuntimeException(e);
+                    }
                     stage.close();
                 });
                 stage.show();

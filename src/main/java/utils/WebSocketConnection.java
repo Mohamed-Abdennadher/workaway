@@ -1,5 +1,6 @@
 package utils;
 
+import com.mysql.cj.protocol.MessageListener;
 import org.java_websocket.client.WebSocketClient;
 import org.java_websocket.handshake.ServerHandshake;
 
@@ -10,8 +11,12 @@ public class WebSocketConnection {
     private static WebSocketConnection instance;
 
     private WebSocketClient client;
+    private MessageListener listener;
 
-    public WebSocketConnection() throws URISyntaxException {
+    private WebSocketConnection() throws URISyntaxException {
+        createNewClient();
+    }
+    public void createNewClient() throws URISyntaxException {
         client = new WebSocketClient(new URI("ws://localhost:80")) {
             @Override
             public void onOpen(ServerHandshake handshakedata) {
@@ -20,7 +25,10 @@ public class WebSocketConnection {
 
             @Override
             public void onMessage(String message) {
-                System.out.println("Message received: " + message);
+
+                if (listener != null) {
+                    listener.onMessageReceived(message);
+                }
             }
 
             @Override
@@ -34,6 +42,15 @@ public class WebSocketConnection {
             }
         };
     }
+
+    public void disconnect() {
+        if (client != null && client.isOpen()) {
+            client.close();
+            System.out.println("WebSocket connection closed.");
+        }
+    }
+
+
     public static WebSocketConnection getInstance() throws URISyntaxException {
         if (instance == null) {
             instance = new WebSocketConnection();
@@ -42,8 +59,24 @@ public class WebSocketConnection {
     }
 
     public void connect() {
-            if (client != null && !client.isOpen()) {
-                client.connect();
+        try {
+            if (client == null || client.isClosed()) {
+                createNewClient(); // Create a new WebSocketClient if closed
             }
+            if (!client.isOpen()) {
+                client.connect();
+                System.out.println("Attempting to connect...");
+            }
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void setMessageListener(MessageListener listener) {
+        this.listener = listener;
+    }
+
+    public interface MessageListener {
+        void onMessageReceived(String message);
     }
 }

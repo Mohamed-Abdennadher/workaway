@@ -5,6 +5,9 @@ import entities.Skill;
 import entities.User;
 import entities.UserSession;
 import enums.Role;
+import javafx.scene.chart.XYChart;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import utils.DataSource;
 
 import java.sql.*;
@@ -15,11 +18,13 @@ import java.util.stream.Collectors;
 
 //Singleton
 public class UserService implements CrudInterface<User> {
-    private Connection cnx ;
+    private Connection cnx;
     private static UserService instance; // Singleton instance
+
     public UserService() {
         this.cnx = DataSource.getInstance().getConnection();
     }
+
     public static UserService getInstance() {
         if (instance == null) {
             instance = new UserService();
@@ -28,12 +33,11 @@ public class UserService implements CrudInterface<User> {
     }
 
 
-
     //CRUD
 
     @Override
     public boolean insert(User user) throws RuntimeException {
-        if(findByEmail(user.getEmail())!= null) throw new RuntimeException("email already in use");
+        if (findByEmail(user.getEmail()) != null) throw new RuntimeException("email already in use");
         user.setId(UUID.randomUUID().toString());
         try {
 
@@ -75,6 +79,7 @@ public class UserService implements CrudInterface<User> {
             return false;
         }
     }
+
     @Override
     public boolean update(User user) {
         try {
@@ -106,7 +111,7 @@ public class UserService implements CrudInterface<User> {
 
         } catch (SQLException e) {
             e.printStackTrace();
-            return false ;
+            return false;
         }
 
     }
@@ -139,7 +144,7 @@ public class UserService implements CrudInterface<User> {
 
     @Override
     public List<User> findAll() {
-        List<User> users = new ArrayList<>() ;
+        List<User> users = new ArrayList<>();
         String req = "SELECT * FROM users";
 
         try {
@@ -156,7 +161,7 @@ public class UserService implements CrudInterface<User> {
                 user.setPassword(rs.getString("password"));
                 user.setVerified(rs.getBoolean("verified"));
                 user.setDisabled(rs.getBoolean("disabled"));
-                if (rs.getTimestamp("time_disabled")!=null) {
+                if (rs.getTimestamp("time_disabled") != null) {
                     user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
                 }
                 user.setPhoneNumber(rs.getString("phone_number"));
@@ -172,11 +177,12 @@ public class UserService implements CrudInterface<User> {
         }
         return !users.isEmpty() ? users : null;
     }
+
     public User findByEmail(String email) {
         User user = null;
 
         String req = "SELECT * FROM users WHERE email=?";
-        try  {
+        try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, email);
             try (ResultSet rs = stm.executeQuery()) {
@@ -190,7 +196,7 @@ public class UserService implements CrudInterface<User> {
                     user.setPassword(rs.getString("password"));
                     user.setVerified(rs.getBoolean("verified"));
                     user.setDisabled(rs.getBoolean("disabled"));
-                    if (rs.getTimestamp("time_disabled")!=null) {
+                    if (rs.getTimestamp("time_disabled") != null) {
                         user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
                     }
                     user.setPhoneNumber(rs.getString("phone_number"));
@@ -211,7 +217,7 @@ public class UserService implements CrudInterface<User> {
         User user = null;
 
         String req = "SELECT * FROM users WHERE id=?";
-        try  {
+        try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, id);
             try (ResultSet rs = stm.executeQuery()) {
@@ -225,7 +231,7 @@ public class UserService implements CrudInterface<User> {
                     user.setPassword(rs.getString("password"));
                     user.setVerified(rs.getBoolean("verified"));
                     user.setDisabled(rs.getBoolean("disabled"));
-                    if (rs.getTimestamp("time_disabled")!=null) {
+                    if (rs.getTimestamp("time_disabled") != null) {
                         user.setTimeDisabled(rs.getTimestamp("time_disabled").toLocalDateTime());
                     }
                     user.setPhoneNumber(rs.getString("phone_number"));
@@ -234,30 +240,31 @@ public class UserService implements CrudInterface<User> {
                     user.setBio(rs.getString("bio"));
                     user.setRoles(getRolesByUserId(user.getId()));
 
-                    if(user.getRoles().contains(Role.USER)){
+                    if (user.getRoles().contains(Role.USER)) {
                         user.setFollowing(readFollowing(user.getId()));
                         user.setSkills(getUserSkills(user.getId()));
                     }
-                    if(user.getRoles().contains(Role.REPRESENTATIVE)){
+                    if (user.getRoles().contains(Role.REPRESENTATIVE)) {
                         user.setRepresenting(readReprisenting(user.getId()));
                     }
 
                 }
             }
         } catch (SQLException e) {
-        e.printStackTrace();
-    }
+            e.printStackTrace();
+        }
         return user; // Return null if no user found or return the User object
     }
 
     //lazy fetching //getting only ids and names
     public List<Entreprise> readFollowing(String id) {
-        List<Entreprise> followedEntreprises = new ArrayList<>() ;
-        String req = "SELECT * FROM entreprises as following join follow on follow.id_entreprise = following.id_entreprise where follow.id_user=?";        try {
+        List<Entreprise> followedEntreprises = new ArrayList<>();
+        String req = "SELECT * FROM entreprises as following join follow on follow.id_entreprise = following.id_entreprise where follow.id_user=?";
+        try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, id);
             ResultSet rs = stm.executeQuery();
-            while (rs.next()){
+            while (rs.next()) {
                 Entreprise entreprise = new Entreprise();
                 entreprise.setId_entreprise(rs.getInt("id_entreprise"));
                 entreprise.setNom_entreprise(rs.getString("nom_entreprise"));
@@ -269,22 +276,22 @@ public class UserService implements CrudInterface<User> {
                 entreprise.setDescription(rs.getString("description"));
                 followedEntreprises.add(entreprise);
             }
-        }catch(SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
-        return !followedEntreprises.isEmpty()? followedEntreprises : null ;
+        return !followedEntreprises.isEmpty() ? followedEntreprises : null;
     }
 
     public List<Entreprise> readReprisenting(String id) {
-        List<Entreprise> representedEntreprises = new ArrayList<>() ;
+        List<Entreprise> representedEntreprises = new ArrayList<>();
         String req = "SELECT representing.id_entreprise, representing.nom_entreprise, representing.email_contact, representing.tel_contact, representing.secteur_activite, representing.adresse, representing.site_web, representing.description FROM entreprises as representing join represents on represents.id_entreprise = representing.id_entreprise where represents.id_user=?";
         ;
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, id);
             ResultSet rs = stm.executeQuery();
-            while (rs.next()){
-                Entreprise entreprise= new Entreprise();
+            while (rs.next()) {
+                Entreprise entreprise = new Entreprise();
                 entreprise.setId_entreprise(rs.getInt("id_entreprise"));
                 entreprise.setNom_entreprise(rs.getString("nom_entreprise"));
                 entreprise.setEmail_contact(rs.getString("email_contact"));
@@ -295,14 +302,14 @@ public class UserService implements CrudInterface<User> {
                 entreprise.setDescription(rs.getString("description"));
                 representedEntreprises.add(entreprise);
             }
-        }catch(SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
-        return !representedEntreprises.isEmpty()? representedEntreprises : null ;
+        return !representedEntreprises.isEmpty() ? representedEntreprises : null;
     }
 
 
-    public boolean follow(User follower , Entreprise ent){
+    public boolean follow(User follower, Entreprise ent) {
         String req = "INSERT INTO follow values(?,?)";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
@@ -311,17 +318,14 @@ public class UserService implements CrudInterface<User> {
             stm.executeUpdate();
             follower.getFollowing().add(ent);
             return true;
-        }catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
     }
 
 
-
-
-
-    public boolean unfollow(User follower , Entreprise ent){
+    public boolean unfollow(User follower, Entreprise ent) {
         String req = "DELETE FROM follow WHERE id_user=? AND id_entreprise=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
@@ -330,7 +334,7 @@ public class UserService implements CrudInterface<User> {
             stm.executeUpdate();
             follower.getFollowing().remove(ent);
             return true;
-        }catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
@@ -338,7 +342,7 @@ public class UserService implements CrudInterface<User> {
 
 
     //update user for saving //  ig nbaddel fl user w khaw
-    public boolean verifyUser(User user){
+    public boolean verifyUser(User user) {
         String req = "UPDATE users SET verified=true WHERE id=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
@@ -346,14 +350,14 @@ public class UserService implements CrudInterface<User> {
             stm.executeUpdate(); //for updating
             user.setVerified(true);
             return true;
-        }catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
     }
 
     //update for saving
-    public boolean disableUser(User user, LocalDateTime reactivation){
+    public boolean disableUser(User user, LocalDateTime reactivation) {
         String req = "UPDATE users SET disabled=true ,time_disabled=? WHERE id=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
@@ -363,22 +367,22 @@ public class UserService implements CrudInterface<User> {
             user.setDisabled(true);
             user.setTimeDisabled(reactivation);
             System.out.println("disabled from userService");
-        }catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return user.isDisabled();
     }
 
-    public boolean enableUser(User user){
+    public boolean enableUser(User user) {
         String req = "UPDATE users SET disabled=false ,time_disabled=? WHERE id=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
-            stm.setNull(1,java.sql.Types.NULL);
+            stm.setNull(1, java.sql.Types.NULL);
             stm.setString(2, user.getId());
             stm.executeUpdate(); //for updating
             user.setDisabled(false);
             user.setTimeDisabled(null);
-        }catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return user.isDisabled();
@@ -403,34 +407,32 @@ public class UserService implements CrudInterface<User> {
         return roles;
     }
 
-    public long getActiveUsers(){
+    public long getActiveUsers() {
         String sql = "SELECT count(*) as active_users from userSessions where active=1";
-        try{
+        try {
             Statement stm = cnx.createStatement();
             ResultSet rs = stm.executeQuery(sql);
-             if(rs.next()){
-                 return rs.getLong("active_users");
-             }
+            if (rs.next()) {
+                return rs.getLong("active_users");
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
         return 0;
     }
-    public boolean addUserRole(User user, Role role){
+
+    public boolean addUserRole(User user, Role role) {
         String sql = "insert into user_roles values(?,?)";
         try (PreparedStatement stm = cnx.prepareStatement(sql)) {
             stm.setString(1, user.getId());
             stm.setInt(2, role.getId());
-           stm.executeUpdate();
-           user.getRoles().add(role);
-        }
-         catch (SQLException e) {
+            stm.executeUpdate();
+            user.getRoles().add(role);
+        } catch (SQLException e) {
             throw new RuntimeException(e);
         }
         return true;
     }
-
-
 
 
     public List<User> getUsersByEvent(int eventId) {
@@ -440,7 +442,7 @@ public class UserService implements CrudInterface<User> {
                 "WHERE ue.id_event = ?";
 
         try (
-             PreparedStatement stmt = cnx.prepareStatement(query)) {
+                PreparedStatement stmt = cnx.prepareStatement(query)) {
 
             stmt.setInt(1, eventId);
             ResultSet rs = stmt.executeQuery();
@@ -457,7 +459,6 @@ public class UserService implements CrudInterface<User> {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
 
 
         return users;
@@ -561,7 +562,6 @@ public class UserService implements CrudInterface<User> {
     }
 
 
-
     // ✅ Update application status
     public void updateApplicationStatus(String userId, int offerId, String status) throws SQLException {
         String query = "UPDATE user_offers SET status = ? WHERE user_id = ? AND offre_id = ?";
@@ -590,9 +590,9 @@ public class UserService implements CrudInterface<User> {
         return "En cours"; // ✅ Default status
     }
 
-    public boolean setUserSkills(User user,List<Skill> skills){
+    public boolean setUserSkills(User user, List<Skill> skills) {
         String sql = "Insert into user_skill (user_id,skill_id) values(?,?)";
-        for(Skill skill : skills) {
+        for (Skill skill : skills) {
             System.out.println();
             try (PreparedStatement stm = cnx.prepareStatement(sql)) {
 
@@ -619,19 +619,15 @@ public class UserService implements CrudInterface<User> {
             stm.setString(1, userId);
             try (ResultSet rs = stm.executeQuery()) {
                 while (rs.next()) {
-                    Skill skill = new Skill(rs.getInt("id"),rs.getString("nom"));
+                    Skill skill = new Skill(rs.getInt("id"), rs.getString("nom"));
                     skills.add(skill);
                 }
             }
-        }catch (SQLException e){
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         return skills;
     }
-
-
-
-
 
 
     public List<User> getUsersWithMatchingSkills(List<Skill> requiredSkills) {
@@ -669,8 +665,60 @@ public class UserService implements CrudInterface<User> {
     }
 
 
+    public XYChart.Series<String, Number> loadUserStatistics() {
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName("New Users per Month");
+        String req = "SELECT DATE_FORMAT(created_at, '%Y-%m') AS month, COUNT(*) AS count FROM users GROUP BY month ORDER BY month ASC";
+        try {
+            Statement stmt = cnx.createStatement();
+            ResultSet rs = stmt.executeQuery(req);
+            while (rs.next()) {
+                series.getData().add(new XYChart.Data<>(rs.getString("month"), rs.getInt("count")));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return series;
+    }
+
+    public Map<String, Integer> getRoleCounts() {
+        Map<String, Integer> roleCounts = new HashMap<>();
+
+        String query = "SELECT r.role_name AS role, COUNT(ur.user_id) AS user_count" +
+                " FROM roles r " +
+                "LEFT JOIN user_roles ur ON r.role_id = ur.role_id" +
+                " GROUP BY r.role_name";
+
+        try {
+            Statement stmt = cnx.createStatement();
+            ResultSet rs = stmt.executeQuery(query);
+
+            while (rs.next()) {
+                roleCounts.put(rs.getString("role"), rs.getInt("user_count"));
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return roleCounts;
+    }
 
 
+    public boolean changePassword(User user, String hashedCode) {
 
+        String sql = "update users set password = ? where id = ?";
+        try {
+            PreparedStatement stm = cnx.prepareStatement(sql);
+            stm.setString(1, hashedCode);
+            stm.setString(2, user.getId());
+            stm.executeUpdate();
+            return true;
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
 }

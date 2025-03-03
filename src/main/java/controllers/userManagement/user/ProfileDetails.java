@@ -14,6 +14,8 @@ import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import service.UserService;
 import utils.FormValidation;
 import utils.UI.ImageConverter;
@@ -21,6 +23,7 @@ import utils.UI.NodeAnimation;
 import utils.UI.SceneSwitch;
 import utils.UI.ConfirmationDialog;
 import utils.UserDevice;
+import utils.WebSocketConnection;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -67,6 +70,14 @@ public class ProfileDetails {
     private AnchorPane profilePane;
     @javafx.fxml.FXML
     private StackPane imagePane;
+    @javafx.fxml.FXML
+    private TextField confirmPasswordInput;
+    @javafx.fxml.FXML
+    private TextField passwordInput;
+    @javafx.fxml.FXML
+    private Label confirmPasswordError;
+    @javafx.fxml.FXML
+    private Label passwordError;
 
 
     public void initialize() {
@@ -110,6 +121,51 @@ public class ProfileDetails {
             nameError.setText("Name is required");
             return false;
         }
+    }
+    @Deprecated
+    public boolean validateConfirmPassword(KeyEvent keyEvent) {
+        if (!confirmPasswordInput.getText().equals(passwordInput.getText())) {
+            confirmPasswordError.setVisible(true);
+            confirmPasswordError.setText("password mismatch");
+            return false;
+        }else {
+            confirmPasswordError.setVisible(false);
+            return true;
+        }
+
+    }
+    @javafx.fxml.FXML
+    public boolean validatePassword(KeyEvent keyEvent) {
+            String strength;
+            switch (FormValidation.PasswordStrength(passwordInput.getText())){
+                case 5:
+                {
+                    strength ="🔥 Very Strong";
+                    break;
+                }
+                case 4:
+                {
+                    strength="✅ Strong";
+                    break;
+                }
+                case 3:
+                {
+                    strength="⚠️ Medium";
+                    break;
+                }
+                case 2:
+                {
+                    strength="❌ Weak";
+                    break;
+                }
+                default:
+                {
+                    strength= "🚫 Very Weak";
+                }
+            }
+            passwordError.setVisible(true);
+            passwordError.setText(strength);
+            return FormValidation.PasswordStrength(passwordInput.getText()) >= 3;
     }
 
     @javafx.fxml.FXML
@@ -175,6 +231,7 @@ public class ProfileDetails {
                 Stage stage =SceneSwitch.setWindow("/interfaces/auth/Parent_Login_SignUp.fxml","Login", Parent_Login_SignUp.width,Parent_Login_SignUp.height);
                 stage.setResizable(false);
                 stage.initStyle(StageStyle.UNDECORATED);
+                WebSocketConnection.getInstance().disconnect();
                 SceneSwitch.closeWindow(removeAccountBTN.getScene().getWindow());
                 stage.show();
             }catch (Exception e) {
@@ -190,7 +247,16 @@ public class ProfileDetails {
         valid =validatePhoneNumber(null) && validateAge(null) && validateName(null) && validateSurname(null) && validateEmail(null);
 
         System.out.println(valid);
+
         if (valid) {
+            if (!passwordInput.getText().trim().isEmpty()){
+                boolean passwordValid = validatePassword(null) && validateConfirmPassword(null);
+                if(passwordValid){
+                    PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+                    String hashedCode = passwordEncoder.encode(passwordInput.getText());
+                    UserService.getInstance().changePassword(user, hashedCode);
+                }
+            }
             user.setName(nameInput.getText());
             user.setSurname(surnameInput.getText());
             user.setAge(Integer.valueOf(ageInput.getText()));

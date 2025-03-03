@@ -1,33 +1,41 @@
 package controllers;
 
 import controllers.auth.Parent_Login_SignUp;
+import entities.Offre;
 import entities.User;
 import controllers.entrepriseManagement.representative.RepresentantPageController;
 import entities.Entreprise;
-import entities.User;
 import entities.UserSession;
 import enums.Role;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import service.AuthService;
 import service.EntrepriseService;
+import service.OfferService;
+import service.UserService;
+import utils.UI.NodeAnimation;
+import utils.UI.PlaySound;
 import utils.UI.SceneSwitch;
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.Node;
 import utils.UserDevice;
+import utils.WebSocketConnection;
 
 
 import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Set;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 public class BaseWindow {
 
@@ -45,7 +53,7 @@ public class BaseWindow {
     @javafx.fxml.FXML
     private Button ButtonFormation_0;
     @javafx.fxml.FXML
-    private Button userNavBTN;
+    private HBox usersListBTN;
     @javafx.fxml.FXML
     private Button gestionEtrepriseBTN;
     @FXML
@@ -56,11 +64,57 @@ public class BaseWindow {
     private HBox logOutBTN;
     @FXML
     private HBox HomeBTN;
+    @javafx.fxml.FXML
+    private Pane notificationCont;
+    @javafx.fxml.FXML
+
+    private Label notifTitle;
+    @javafx.fxml.FXML
+    private Label notifContent;
+
+    @javafx.fxml.FXML
+    private AnchorPane subMenuUsers;
+    @javafx.fxml.FXML
+    private VBox userVBox;
 
     private User user = UserSession.getInstance().getUser();
 
+
+
+    private void handleMessage(String message) {
+                notificationCont.setVisible(true);
+                NodeAnimation.FadeInEffect(notificationCont);
+                System.out.println("Processing received message: " + message);
+
+                String[] parts = message.split("\\|");
+                if (parts[0].equals("users")) {
+                    User user = UserService.getInstance().findById(parts[2]);
+
+                    if ("INSERT".equals(parts[1])) {
+                        notifTitle.setText("New User Joined!");
+                        notifContent.setText(user.getName() + " " + user.getSurname() + " has joined the app!");
+                    } else if ("DELETE".equals(parts[1])) {
+                        notifTitle.setText("User Left the App");
+                        notifContent.setText("A user has removed their account from the app!");
+                    }
+                }
+                if (parts[0].equals("offre")) {
+                    OfferService offerService = new OfferService();
+                    Offre offre = offerService.getById(Integer.valueOf(parts[2]));
+                    notifTitle.setText("New Offre Added!");
+                    notifContent.setText(offre.getTitre_offre()+ "   " + offre.getType_contrat());
+                }
+                PlaySound.throwSound("/assets/audio/notif.wav");
+
+                Executors.newSingleThreadScheduledExecutor().schedule(() ->
+                                Platform.runLater(() -> NodeAnimation.FadeOutEffect(notificationCont)),
+                        4, TimeUnit.SECONDS
+                );
+    }
     public void initialize() throws IOException {
+        subMenuUsers.setVisible(false);
         System.out.println(user.getRoles());
+        notificationCont.setVisible(false);
         if (user.getRoles().contains(Role.ADMIN)){
             System.out.println("admin works");
             SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
@@ -68,12 +122,32 @@ public class BaseWindow {
         else if (user.getRoles().contains(Role.USER)){
             System.out.println("user works");
             SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/HomePageUser.fxml");
-            userNavBTN.setDisable(true);
-            userNavBTN.setVisible(false);
+            userVBox.setVisible(false);
         }
         System.out.println("nothing works");
 
         SceneSwitch.switchScene(MiniProfileCont,"/interfaces/MiniProfileContainer.fxml");
+
+        try {
+            WebSocketConnection ws = WebSocketConnection.getInstance();
+            ws.connect();
+
+            ws.setMessageListener(new WebSocketConnection.MessageListener() {
+                @Override
+                public void onMessageReceived(String message) {
+                    // Handle the message received
+                    System.out.println("Received message: " + message);
+                    // You can update the UI or handle the message as needed
+                    Platform.runLater(() -> {
+                        handleMessage(message); // Ensure UI update happens on the JavaFX thread
+                    });
+                }
+            });
+            // Keep the program running to receive messages
+            Thread.sleep(200); // Adjust the time as needed
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
     }
 
@@ -94,10 +168,6 @@ git branch
 
     }
 
-    @javafx.fxml.FXML
-    public void onUserNavBTNClick(ActionEvent actionEvent) throws IOException {
-        SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
-    }
 
     @FXML
     public void onGestionEntrepriseClick(ActionEvent event) throws IOException {
@@ -159,8 +229,10 @@ git branch
     }
 
     @FXML
-    public void onLogOutBTNClick(Event event) throws IOException {
+    public void onLogOutBTNClick(Event event) throws IOException, URISyntaxException {
         AuthService.getInstance().logOff();
+        WebSocketConnection.getInstance().disconnect();
+
         Stage stage =SceneSwitch.setWindow("/interfaces/auth/Parent_Login_SignUp.fxml","Login", Parent_Login_SignUp.width,Parent_Login_SignUp.height);
 
         SceneSwitch.closeWindow(mainRouter.getScene().getWindow());
@@ -181,4 +253,15 @@ git branch
     }
 
 
+    public void onStatsBTNClick(MouseEvent mouseEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/statisticsUser.fxml");
+    }
+
+    public void onUsersListBTNClick(MouseEvent mouseEvent) throws IOException {
+        SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
+    }
+
+    public void onUserManagementBTNClick(MouseEvent mouseEvent) {
+        subMenuUsers.setVisible(!subMenuUsers.isVisible());
+    }
 }
