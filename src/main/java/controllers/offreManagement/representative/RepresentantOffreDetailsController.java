@@ -5,6 +5,7 @@ import entities.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
+import service.EmailService;
 import service.OfferService;
 import entities.Entreprise;
 import service.EntrepriseService;
@@ -230,11 +231,46 @@ public class RepresentantOffreDetailsController {
     @FXML
     private void passerEntretien() {
         if (selectedUserId == null) return;
+
         try {
+            // ✅ Get user details
+            User selectedUser = appliedUsers.stream()
+                    .filter(user -> user.getId().equals(selectedUserId))
+                    .findFirst()
+                    .orElse(null);
+
+            if (selectedUser == null) {
+                System.out.println("❌ Error: User not found!");
+                return;
+            }
+
+            // ✅ Update status in the database
             userService.updateApplicationStatus(selectedUserId, currentOffre.getId_offre(), "Passer au Entretien");
-            refreshUserList(); // ✅ Mise à jour de l'affichage après le changement
+
+            // ✅ Send email notification
+            EmailService emailService = new EmailService();
+            String subject = "🎉 Félicitations! Vous êtes sélectionné pour un entretien!";
+            String emailBody = "Bonjour " + selectedUser.getName() + ",\n\n" +
+                    "Nous avons le plaisir de vous informer que vous avez été sélectionné pour passer un entretien " +
+                    "pour le poste: " + currentOffre.getTitre_offre() + ".\n\n" +
+                    "📅 Date limite: " + currentOffre.getDate_exp() + "\n" +
+                    "📍 Lieu: " + currentOffre.getLocalisation() + "\n\n" +
+                    "Veuillez vous connecter à votre compte pour plus de détails et planifier votre entretien.\n\n" +
+                    "Cordialement,\n" +
+                    "L'équipe WorkAway";
+
+            emailService.sendEmail(selectedUser.getEmail(), subject, emailBody);
+
+            // ✅ Refresh UI after status update
+            refreshUserList();
+            System.out.println("📧 Email sent successfully to: " + selectedUser.getEmail());
+
         } catch (SQLException e) {
             System.out.println("❌ Error updating status: " + e.getMessage());
+            e.printStackTrace();
+        } catch (Exception e) {
+            System.out.println("❌ Unexpected error: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
@@ -244,11 +280,45 @@ public class RepresentantOffreDetailsController {
     @FXML
     private void refuserUser() {
         if (selectedUserId == null) return;
+
         try {
+            // ✅ Get user details
+            User selectedUser = appliedUsers.stream()
+                    .filter(user -> user.getId().equals(selectedUserId))
+                    .findFirst()
+                    .orElse(null);
+
+            if (selectedUser == null) {
+                System.out.println("❌ Error: User not found!");
+                return;
+            }
+
+            // ✅ Update status in the database
             userService.updateApplicationStatus(selectedUserId, currentOffre.getId_offre(), "Refusé");
-            refreshUserList(); // ✅ Mise à jour de l'affichage après le changement
+
+            // ✅ Send rejection email
+            EmailService emailService = new EmailService();
+            String subject = "📢 Mise à jour de votre candidature - " + currentOffre.getTitre_offre();
+            String emailBody = "Bonjour " + selectedUser.getName() + ",\n\n" +
+                    "Nous vous remercions d'avoir postulé pour le poste: " + currentOffre.getTitre_offre() + ".\n\n" +
+                    "Après une étude approfondie de votre candidature, nous avons le regret de vous informer que vous n'avez pas été sélectionné pour un entretien à cette occasion.\n\n" +
+                    "Nous apprécions votre intérêt et votre engagement, et nous vous encourageons à postuler pour d'autres opportunités futures sur notre plateforme WorkAway.\n\n" +
+                    "Nous vous souhaitons plein succès dans vos projets professionnels.\n\n" +
+                    "Cordialement,\n" +
+                    "L'équipe WorkAway";
+
+            emailService.sendEmail(selectedUser.getEmail(), subject, emailBody);
+
+            // ✅ Refresh UI after status update
+            refreshUserList();
+            System.out.println("📧 Rejection email sent successfully to: " + selectedUser.getEmail());
+
         } catch (SQLException e) {
             System.out.println("❌ Error updating status: " + e.getMessage());
+            e.printStackTrace();
+        } catch (Exception e) {
+            System.out.println("❌ Unexpected error: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 

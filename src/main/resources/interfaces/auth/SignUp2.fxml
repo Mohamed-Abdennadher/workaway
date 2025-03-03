@@ -11,7 +11,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="signUpPane2" prefHeight="525.0" prefWidth="346.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.auth.SignUp">
+<AnchorPane fx:id="signUpPane2" prefHeight="525.0" prefWidth="398.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.auth.SignUp">
    <children>
       <Label layoutY="95.0" prefHeight="29.0" prefWidth="99.0" text="Name :" textFill="#393939">
          <font>
@@ -73,7 +73,7 @@
             <Font size="15.0" />
          </font>
       </Hyperlink>
-      <StackPane fx:id="continueToVerifyBTN" layoutX="314.0" layoutY="486.0" onMousePressed="#onContinueToVerifyClick">
+      <StackPane fx:id="continueToVerifyBTN" layoutX="229.0" layoutY="471.0" onMousePressed="#onContinueToVerifyClick">
          <children>
             <Rectangle arcHeight="5.0" fill="#865fc8" height="30.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 10; -fx-arc-height: 5;" width="30.0" />
             <ImageView fitHeight="9.0" fitWidth="12.0">

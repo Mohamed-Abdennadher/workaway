@@ -13,23 +13,36 @@
             xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controllers.offreManagement.representative.ConsulterOffresRepresentantController">
 
-    <VBox alignment="CENTER" prefHeight="646.0" prefWidth="900.0" spacing="20">
+    <VBox alignment="CENTER" layoutX="50.0" layoutY="30.0" prefHeight="600.0" prefWidth="800.0" spacing="20"
+          style="-fx-background-color: white; -fx-border-color: #5c24a1;
+                 -fx-border-radius: 15px; -fx-padding: 30px;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
+        <!-- Title -->
         <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
-               text="Offres de l'Entreprise" />
+               text="📜 Offres de l'Entreprise" />
 
-        <TextField fx:id="searchField" promptText="Rechercher par Titre Offre..."
-                   style="-fx-border-color: #5c24a1; -fx-border-radius: 5px; -fx-padding: 5px; width: 600px;" />
+        <!-- Search & Sorting -->
+        <TextField fx:id="searchField" promptText="🔍 Rechercher par Titre Offre..."
+                   style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;
+                          -fx-background-radius: 10px; width: 600px;" />
 
-        <ComboBox fx:id="sortBox" promptText="Trier par..."
-                  style="-fx-border-color: #5c24a1; -fx-border-radius: 5px; width: 300px;" />
+        <ComboBox fx:id="sortBox" promptText="📊 Trier par..."
+                  style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;
+                         -fx-background-radius: 10px; width: 300px;" />
 
+        <!-- Offers List -->
         <ScrollPane fitToHeight="true" fitToWidth="true"
                     style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
             <VBox fx:id="offreContainer" spacing="10" />
         </ScrollPane>
 
-        <Button onAction="#handleRetour" styleClass="button-retour" text="Retour" />
+        <!-- Retour Button -->
+        <Button onAction="#handleRetour" text="⬅ Retour"
+                style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                       -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                       -fx-padding: 12px 24px; -fx-background-radius: 10px;
+                       -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
     </VBox>
 
 </AnchorPane>

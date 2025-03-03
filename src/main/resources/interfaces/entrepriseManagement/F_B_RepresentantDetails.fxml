@@ -9,28 +9,50 @@
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controllers.entrepriseManagement.representative.RepresentantDetailsController">
 
-    <VBox fx:id="representantDetailsPage" alignment="CENTER" spacing="20" prefHeight="646.0" prefWidth="900.0">
+    <VBox fx:id="representantDetailsPage" alignment="CENTER" layoutX="50.0" layoutY="30.0"
+          prefHeight="640.0" prefWidth="800.0" spacing="20"
+          style="-fx-background-color: white; -fx-border-color: #5c24a1;
+                 -fx-border-radius: 15px; -fx-padding: 30px;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 4, 4);">
 
-
-        <Label text="Détails de l'Entreprise (Représentant)"
+        <!-- Title -->
+        <Label text="🏢 Détails de l'Entreprise (Représentant)"
                style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
-
+        <!-- Entreprise Details -->
         <VBox spacing="10" alignment="CENTER">
-            <Label fx:id="labelNomEntreprise" text="Nom: " styleClass="label" />
-            <Label fx:id="labelEmail" text="Email: " styleClass="label" />
-            <Label fx:id="labelTelephone" text="Téléphone: " styleClass="label" />
-            <Label fx:id="labelSecteur" text="Secteur: " styleClass="label" />
-            <Label fx:id="labelAdresse" text="Adresse: " styleClass="label" />
-            <Label fx:id="labelSiteWeb" text="Site Web: " styleClass="label" />
-            <Label fx:id="labelDescription" text="Description: " styleClass="label" />
+            <Label fx:id="labelNomEntreprise" text="📌 Nom: "
+                   style="-fx-font-size: 16px; -fx-text-fill: #5c24a1; -fx-font-weight: bold;" />
+            <Label fx:id="labelEmail" text="✉ Email: "
+                   style="-fx-font-size: 16px; -fx-text-fill: #7749b0;" />
+            <Label fx:id="labelTelephone" text="📞 Téléphone: "
+                   style="-fx-font-size: 16px; -fx-text-fill: #5c24a1;" />
+            <Label fx:id="labelSecteur" text="🏭 Secteur: "
+                   style="-fx-font-size: 16px; -fx-text-fill: #7749b0;" />
+            <Label fx:id="labelAdresse" text="📍 Adresse: "
+                   style="-fx-font-size: 16px; -fx-text-fill: #5c24a1;" />
+            <Label fx:id="labelSiteWeb" text="🌐 Site Web: "
+                   style="-fx-font-size: 16px; -fx-text-fill: #7749b0;" />
+            <Label fx:id="labelDescription" text="📝 Description: "
+                   style="-fx-font-size: 16px; -fx-text-fill: #5c24a1; -fx-wrap-text: true;" />
         </VBox>
 
-
+        <!-- Action Buttons -->
         <HBox spacing="15" alignment="CENTER">
-            <Button text="Modifier" onAction="#handleModifier" styleClass="button-modifier" />
-            <Button text="Supprimer" onAction="#handleSupprimer" styleClass="button-supprimer" />
-            <Button text="Retour" onAction="#goBack" styleClass="button-retour" />
+            <Button text="✏ Modifier" onAction="#handleModifier"
+                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0); -fx-text-fill: white;
+                           -fx-font-size: 14px; -fx-border-radius: 10px; -fx-padding: 12px 24px;
+                           -fx-background-radius: 10px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+
+            <Button text="🗑 Supprimer" onAction="#handleSupprimer"
+                    style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1); -fx-text-fill: white;
+                           -fx-font-size: 14px; -fx-border-radius: 10px; -fx-padding: 12px 24px;
+                           -fx-background-radius: 10px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+
+            <Button text="⬅ Retour" onAction="#goBack"
+                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0); -fx-text-fill: white;
+                           -fx-font-size: 14px; -fx-border-radius: 10px; -fx-padding: 12px 24px;
+                           -fx-background-radius: 10px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
         </HBox>
 
     </VBox>

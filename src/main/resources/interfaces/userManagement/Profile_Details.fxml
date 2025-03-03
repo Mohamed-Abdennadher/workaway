@@ -26,13 +26,13 @@
          <font>
             <Font name="Arial" size="15.0" />
          </font></Label>
-      <Label layoutX="201.0" layoutY="572.0" prefHeight="29.0" prefWidth="99.0" text="Email : ">
+      <Label layoutX="201.0" layoutY="557.0" prefHeight="29.0" prefWidth="99.0" text="Email : ">
          <font>
             <Font name="Arial" size="15.0" />
          </font></Label>
       <TextField fx:id="nameInput" layoutX="374.0" layoutY="220.0" onKeyReleased="#validateName" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
       <TextField fx:id="surnameInput" layoutX="374.0" layoutY="266.0" onKeyReleased="#validateSurname" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
-      <TextField fx:id="emailInput" layoutX="374.0" layoutY="574.0" onKeyReleased="#validateEmail" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
+      <TextField fx:id="emailInput" layoutX="374.0" layoutY="558.0" onKeyReleased="#validateEmail" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
       <Label layoutX="201.0" layoutY="428.0" prefHeight="29.0" prefWidth="99.0" text="Bio :">
          <font>
             <Font name="Arial" size="15.0" />
@@ -42,7 +42,7 @@
             <Font name="Arial" size="31.0" />
          </font>
       </Label>
-      <TextArea fx:id="bioInput" layoutX="374.0" layoutY="428.0" prefHeight="127.0" prefWidth="149.0" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
+      <TextArea fx:id="bioInput" layoutX="374.0" layoutY="407.0" prefHeight="127.0" prefWidth="149.0" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
       <Label fx:id="nameError" layoutX="374.0" layoutY="247.0" prefHeight="17.0" prefWidth="149.0" textFill="#bc2222">
          <font>
             <Font size="9.0" />
@@ -74,8 +74,8 @@
          </font>
       </Label>
       <TextField fx:id="ageInput" layoutX="374.0" layoutY="313.0" onKeyReleased="#validateAge" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" />
-      <Hyperlink fx:id="removeAccountBTN" layoutX="200.0" layoutY="686.0" onAction="#onRemoveAccountBTNClicked" prefHeight="24.0" prefWidth="99.0" text="Remove account" textFill="RED" />
-      <Button fx:id="updateAccountBTN" layoutX="407.0" layoutY="680.0" mnemonicParsing="false" onAction="#onUpdateAccountBTNClicked" prefHeight="35.0" prefWidth="116.0" style="-fx-background-color: #865fc8;" text="Update" textFill="WHITE">
+      <Hyperlink fx:id="removeAccountBTN" layoutX="211.0" layoutY="625.0" onAction="#onRemoveAccountBTNClicked" prefHeight="24.0" prefWidth="99.0" text="Remove account" textFill="RED" />
+      <Button fx:id="updateAccountBTN" layoutX="407.0" layoutY="619.0" mnemonicParsing="false" onAction="#onUpdateAccountBTNClicked" prefHeight="35.0" prefWidth="116.0" style="-fx-background-color: #865fc8;" text="Update" textFill="WHITE">
          <font>
             <Font name="Arial" size="14.0" />
          </font></Button>

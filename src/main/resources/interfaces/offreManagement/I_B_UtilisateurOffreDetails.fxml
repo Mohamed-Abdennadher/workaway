@@ -8,28 +8,41 @@
             xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controllers.offreManagement.user.UtilisateurOffreDetailsController">
 
-    <VBox alignment="CENTER" spacing="15" prefHeight="646.0" prefWidth="900.0">
+    <VBox alignment="CENTER" layoutX="50.0" layoutY="30.0" prefHeight="640.0" prefWidth="800.0" spacing="20"
+          style="-fx-background-color: white; -fx-border-color: #5c24a1;
+                 -fx-border-radius: 15px; -fx-padding: 30px;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
-        <Label text="Détails de l'Offre"
+        <!-- Title -->
+        <Label text="📄 Détails de l'Offre"
                style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
-
+        <!-- Offre Details -->
         <VBox spacing="10" alignment="CENTER">
-            <Label fx:id="labelTitre" text="Titre: " styleClass="label" />
-            <Label fx:id="labelDescription" text="Description: " styleClass="label" />
-            <Label fx:id="labelSalaire" text="Salaire: " styleClass="label" />
-            <Label fx:id="labelTypeContrat" text="Type de Contrat: " styleClass="label" />
-            <Label fx:id="labelLocalisation" text="Localisation: " styleClass="label" />
-            <Label fx:id="labelDatePub" text="Publiée le: " styleClass="label" />
-            <Label fx:id="labelDateExp" text="Expire le: " styleClass="label" />
-            <Label fx:id="labelNbrEmployes" text="Nombre d'employés requis: " styleClass="label" />
-            <Label fx:id="labelEntrepriseNom" text="Entreprise: " styleClass="label" />
+            <Label fx:id="labelTitre" text="📌 Titre: " styleClass="label" />
+            <Label fx:id="labelDescription" text="📝 Description: " styleClass="label" />
+            <Label fx:id="labelSalaire" text="💰 Salaire: " styleClass="label" />
+            <Label fx:id="labelTypeContrat" text="📜 Type de Contrat: " styleClass="label" />
+            <Label fx:id="labelLocalisation" text="📍 Localisation: " styleClass="label" />
+            <Label fx:id="labelDatePub" text="📅 Publiée le: " styleClass="label" />
+            <Label fx:id="labelDateExp" text="⏳ Expire le: " styleClass="label" />
+            <Label fx:id="labelNbrEmployes" text="👥 Nombre d'employés requis: " styleClass="label" />
+            <Label fx:id="labelEntrepriseNom" text="🏢 Entreprise: " styleClass="label" />
         </VBox>
 
-
+        <!-- Action Buttons -->
         <HBox spacing="15" alignment="CENTER">
-            <Button fx:id="joinButton" text="Join" onAction="#toggleJoin" styleClass="button-join" />
-            <Button text="Retour" onAction="#goBack" styleClass="button-retour" />
+            <Button fx:id="joinButton" text="✅ Postuler" onAction="#toggleJoin"
+                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
+                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+
+            <Button text="⬅ Retour" onAction="#goBack"
+                    style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
+                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
         </HBox>
     </VBox>
 

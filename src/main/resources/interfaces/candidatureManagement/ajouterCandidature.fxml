@@ -7,29 +7,53 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane fx:id="rootPane" prefHeight="700" prefWidth="900" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.candidatureManagement.representative.ajouterCandidature">
+<AnchorPane fx:id="rootPane" prefHeight="700" prefWidth="900"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.candidatureManagement.representative.ajouterCandidature">
 
-    <VBox alignment="CENTER" spacing="20" AnchorPane.leftAnchor="50" AnchorPane.rightAnchor="50" AnchorPane.topAnchor="50">
+    <VBox alignment="CENTER" spacing="25" AnchorPane.leftAnchor="50" AnchorPane.rightAnchor="50" AnchorPane.topAnchor="50"
+          style="-fx-background-color: white; -fx-border-color: #5c24a1; -fx-border-radius: 15px; -fx-padding: 30px;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
+
         <!-- Title with Icon -->
-        <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="📄 Ajouter une Candidature" />
+        <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+               text="📄 Ajouter une Candidature" />
 
         <!-- ID CV Field -->
-        <HBox alignment="CENTER_LEFT" spacing="10">
-            <Label minWidth="150" text="🔢 ID CV:" />
-            <TextField fx:id="idCvField" prefWidth="400" promptText="Entrez l'ID du CV" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label minWidth="150" text="🔢 ID CV:" style="-fx-font-size: 14px; -fx-text-fill: #5c24a1; -fx-font-weight: bold;" />
+            <TextField fx:id="idCvField" prefWidth="400" promptText="Entrez l'ID du CV"
+                       style="-fx-border-color: #7749b0; -fx-border-radius: 8px; -fx-padding: 8px;" />
         </HBox>
 
         <!-- File Selection -->
-        <HBox alignment="CENTER_LEFT" spacing="10">
-            <Label minWidth="150" text="📂 Fichier CV:" />
-            <TextField fx:id="filePathField" editable="false" prefWidth="350" promptText="Sélectionner un fichier" style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
-            <Button onAction="#chooseFile" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;" text="Choisir" />
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label minWidth="150" text="📂 Fichier CV:" style="-fx-font-size: 14px; -fx-text-fill: #5c24a1; -fx-font-weight: bold;" />
+            <TextField fx:id="filePathField" editable="false" prefWidth="350" promptText="Sélectionner un fichier"
+                       style="-fx-border-color: #7749b0; -fx-border-radius: 8px; -fx-padding: 8px;" />
+            <Button onAction="#chooseFile"
+                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 8px; -fx-padding: 8px 14px;
+                           -fx-background-radius: 10px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);"
+                    text="📁 Choisir" />
         </HBox>
 
         <!-- Buttons -->
-        <HBox alignment="CENTER" spacing="20">
-            <Button fx:id="ajouterButton" onAction="#ajouterCandidature" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;" text="Ajouter" />
-            <Button onAction="#annuler" style="-fx-background-color: #ccc; -fx-text-fill: black; -fx-border-radius: 8px;" text="Annuler" />
+        <HBox alignment="CENTER" spacing="25">
+            <Button fx:id="ajouterButton" onAction="#ajouterCandidature"
+                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 8px; -fx-padding: 10px 18px;
+                           -fx-background-radius: 10px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);"
+                    text="✅ Ajouter" />
+
+            <Button onAction="#annuler"
+                    style="-fx-background-color: #ccc; -fx-text-fill: black; -fx-font-size: 14px;
+                           -fx-border-radius: 8px; -fx-padding: 10px 18px;
+                           -fx-background-radius: 10px;"
+                    text="❌ Annuler" />
         </HBox>
     </VBox>
+
 </AnchorPane>
