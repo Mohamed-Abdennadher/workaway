@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="mainMenuePane" prefHeight="574.0" prefWidth="762.0" style="-fx-background-color: linear-gradient(to bottom, #5D2E8E, #2B0C5D); -fx-padding: 20;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.reclamationManagement.MainMenuController">
+
+    <children>
+
+        <!-- Texte d'accueil -->
+        <Text fx:id="welcomeText" layoutX="100.0" layoutY="80.0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-fill: #ffffff; -fx-text-alignment: center;" text="Bienvenue sur WorkAway – Votre plateforme pour gérer vos réclamations internationales." wrappingWidth="580.0" />
+
+        <!-- Bouton Ajouter une Réclamation -->
+        <Button layoutX="280.0" layoutY="180.0" onAction="#allerAjouterReclamation" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-text-fill: #5D2E8E; -fx-font-size: 14px;                        -fx-font-weight: bold; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 10;                        -fx-border-color: #5D2E8E; -fx-border-width: 2;" text="➕ Ajouter une Réclamation" />
+
+        <!-- Bouton Consulter mes Réclamations -->
+        <Button layoutX="280.0" layoutY="250.0" onAction="#allerConsulterReclamations" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-text-fill: #5D2E8E; -fx-font-size: 14px;                        -fx-font-weight: bold; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 10;                        -fx-border-color: #5D2E8E; -fx-border-width: 2;" text="📂 Consulter mes Réclamations" />
+
+        <!-- Bouton Consulter les Traitements -->
+        <Button fx:id="consultTraitementsButton" layoutX="280.0" layoutY="320.0" onAction="#consulterTraitements" prefHeight="50.0" prefWidth="200.0" style="-fx-background-color: #7A3E9D; -fx-text-fill: white; -fx-font-size: 14px;                        -fx-font-weight: bold; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 10;                        -fx-border-color: #5D2E8E; -fx-border-width: 2;" text="🔍 Consulter les Traitements" />
+
+    </children>
+</AnchorPane>

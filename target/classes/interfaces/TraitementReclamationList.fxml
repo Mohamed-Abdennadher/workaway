@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+
+<?import javafx.scene.control.TextField?>
+<AnchorPane prefHeight="600.0" prefWidth="800.0"
+            xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.reclamationManagement.TraitementReclamationListController">
+
+    <children>
+        <VBox prefWidth="800.0" style="-fx-padding: 20; -fx-spacing: 10;">
+
+            <!-- Titre -->
+            <Label text="📂 Liste des Traitements des Réclamations"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #4B1091;"/>
+            <HBox spacing="10">
+                <TextField fx:id="searchFieldTraitement" promptText="Rechercher par ID..." onKeyReleased="#resetListTraitements"/>
+                <Button text="🔍 Rechercher" onAction="#rechercherTraitement"
+                        style="-fx-background-color: #4B1091; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                <!-- Boutons de tri -->
+                <Button text="⬆" onAction="#trierTraitementsAsc"
+                        style="-fx-background-color: #4B1091; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="⬇" onAction="#trierTraitementsDesc"
+                        style="-fx-background-color: #4B1091; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+
+
+            <HBox spacing="20">
+
+                <!-- Liste des traitements -->
+                <VBox>
+                    <ListView fx:id="traitementListView" prefWidth="300.0" prefHeight="450.0"
+                              onMouseClicked="#afficherDetailsTraitement"/>
+                    <!-- Bouton Export PDF sous la liste -->
+                    <Button fx:id="btnExportPdf" text="📄 Exporter en PDF"
+                            onAction="#exporterTraitementsPdf"
+                            style="-fx-background-color: #2E8B57; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+                </VBox>
+
+                <!-- Détails du traitement -->
+                <VBox prefWidth="450.0" spacing="10">
+                    <Label text="📄 Détails du Traitement" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #4B1091;"/>
+                    <Label text="📝 Commentaire :" />
+                    <TextArea fx:id="txtCommentaire" editable="false" wrapText="true" prefHeight="100.0"/>
+
+                    <Label text="👤 Utilisateur :" />
+                    <Label fx:id="lblUtilisateur" text="-" />
+
+                    <Label text="📅 Date de création :" />
+                    <Label fx:id="lblDate" text="-" />
+
+                    <!-- Boutons Modifier / Supprimer -->
+                    <HBox spacing="10">
+                        <Button fx:id="btnModifier" text="✏ Modifier"
+                                onAction="#modifierTraitement"
+                                style="-fx-background-color: #FFA500; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+                        <Button fx:id="btnSupprimer" text="🗑 Supprimer"
+                                onAction="#supprimerTraitement"
+                                style="-fx-background-color: #FF0000; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10;"/>
+                    </HBox>
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </children>
+</AnchorPane>

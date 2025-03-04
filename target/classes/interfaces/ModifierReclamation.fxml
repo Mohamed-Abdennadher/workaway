@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Separator?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0"
+            style="-fx-background-color: linear-gradient(to bottom, #e4e9fd, #e3c6f5); -fx-padding: 20;"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.reclamationManagement.ModifierReclamationController">
+
+    <children>
+        <VBox layoutX="50.0" layoutY="20.0" prefHeight="560.0" prefWidth="700.0" spacing="15.0"
+              style="-fx-background-color: white; -fx-border-color: #4B1091; -fx-border-width: 2;
+                     -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 20;
+                     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0, 5, 5);">
+
+            <!-- Titre principal -->
+            <Label text="📢 Modifier une Réclamation"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #4B1091; -fx-alignment: center;"/>
+            <Label fx:id="userIdLabel" text="User ID : "
+                   style="-fx-font-size: 16px; -fx-text-fill: #4B1091;"/>
+            <Label fx:id="reclamationIdLabel" text="Réclamation ID : "
+                   style="-fx-font-size: 16px; -fx-text-fill: #4B1091;"/>
+
+            <Separator />
+
+            <HBox spacing="20">
+                <!-- Partie gauche -->
+                <VBox spacing="10">
+                    <Label text="📌 Titre de la réclamation :" />
+                    <TextField fx:id="titreField" promptText="Entrez le titre" prefWidth="280"
+                               style="-fx-background-color: #F0E6FA; -fx-border-color: #A680BE;
+                                      -fx-border-radius: 5; -fx-padding: 5;"/>
+
+                    <Label text="📝 Description :" />
+                    <TextArea fx:id="descriptionField" promptText="Entrez la description" prefWidth="280" prefHeight="100"
+                              style="-fx-background-color: #F0E6FA; -fx-border-color: #A680BE;
+                                     -fx-border-radius: 5; -fx-padding: 5;"/>
+                </VBox>
+
+                <!-- Partie droite -->
+                <VBox spacing="10">
+                    <Label text="⭐ Avis (1 à 5) :" />
+                    <Spinner fx:id="avisSpinner" prefWidth="100"
+                             style="-fx-background-color: #F0E6FA; -fx-border-color: #A680BE; -fx-border-radius: 5;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Boutons d'action -->
+            <HBox alignment="CENTER" spacing="20">
+                <Button text="✔ Modifier" onAction="#validerModification" fx:id="validerModificationButton"
+                        style="-fx-background-color: #4B1091; -fx-text-fill: white; -fx-font-size: 14px;
+                               -fx-font-weight: bold; -fx-border-radius: 5; -fx-padding: 10 20;"/>
+
+                <Button text="❌ Annuler" onAction="#retourListe" fx:id="annulerButton"
+                        style="-fx-background-color: #D9534F; -fx-text-fill: white; -fx-font-size: 14px;
+                               -fx-font-weight: bold; -fx-border-radius: 5; -fx-padding: 10 20;"/>
+            </HBox>
+
+            <!-- Message d'information -->
+            <Label fx:id="messageLabel" text="" style="-fx-font-size: 14px; -fx-text-fill: red; -fx-alignment: center;"/>
+        </VBox>
+    </children>
+</AnchorPane>

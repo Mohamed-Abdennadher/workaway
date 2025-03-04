@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.image.ImageView?>
+
+<?import javafx.scene.layout.HBox?>
+<VBox xmlns="http://javafx.com/javafx/15" xmlns:fx="http://javafx.com/fxml/1"
+      fx:id="traitementForm" fx:controller="controllers.reclamationManagement.TraitementFormController"
+      spacing="15.0" alignment="CENTER"
+      style="-fx-background-color: #F8F5FF; -fx-padding: 40; -fx-border-radius: 15; -fx-background-radius: 15;
+             -fx-border-color: #7D3C98; -fx-border-width: 2; -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 10, 0, 0, 5);">
+
+    <!-- Icône et Titre -->
+    <HBox spacing="10" alignment="CENTER">
+
+        <Label text="Ajouter un traitement"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5D3587;"/>
+    </HBox>
+
+    <!-- Message d'avertissement -->
+    <Label fx:id="messageErreur" text="⚠ Aucun utilisateur connecté !" visible="false"
+           style="-fx-text-fill: red; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+    <!-- Zone de texte (commentaire) -->
+    <TextArea fx:id="commentaireField" promptText="Entrez un commentaire" wrapText="true"
+              prefWidth="400.0" prefHeight="120.0"
+              style="-fx-background-color: #FFFFFF; -fx-border-color: #A680BE; -fx-border-radius: 8; -fx-padding: 10;
+                     -fx-font-size: 14px; -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);"/>
+
+    <Region prefHeight="15.0"/> <!-- Espacement -->
+
+    <!-- Boutons -->
+    <HBox spacing="15.0" alignment="CENTER">
+        <!-- Bouton Valider -->
+        <Button text="✔ Valider" fx:id="submitButton" onAction="#submitTraitement"
+                style="-fx-background-color: #7A3E9D; -fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;
+                       -fx-padding: 10 25; -fx-background-radius: 8; -fx-border-radius: 8;
+                       -fx-border-color: #5D3587; -fx-border-width: 2;"/>
+
+
+    </HBox>
+</VBox>

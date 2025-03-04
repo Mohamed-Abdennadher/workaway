@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox fx:id="offreDetailsPage" alignment="CENTER" spacing="10" prefHeight="646.0" prefWidth="900.0"
+      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+      xmlns="http://javafx.com/javafx/20.0.1"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controllers.offreManagement.user.OffreDetailsController">
+
+    <Label text="Détails de l'Offre"
+           style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+
+    <Label fx:id="labelTitre" text="Titre: " styleClass="label" />
+    <Label fx:id="labelDescription" text="Description: " styleClass="label" />
+    <Label fx:id="labelSalaire" text="Salaire: " styleClass="label" />
+    <Label fx:id="labelTypeContrat" text="Type de Contrat: " styleClass="label" />
+    <Label fx:id="labelLocalisation" text="Localisation: " styleClass="label" />
+    <Label fx:id="labelDatePub" text="Date de Publication: " styleClass="label" />
+    <Label fx:id="labelDateExp" text="Date d'Expiration: " styleClass="label" />
+    <Label fx:id="labelEntrepriseId" text="ID Entreprise: " styleClass="label" />
+    <Label fx:id="labelEntrepriseNom" text="Nom Entreprise: " styleClass="label" />
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="modifierButton" text="Modifier" onAction="#modifierOffre" styleClass="button-modifier" />
+        <Button fx:id="supprimerButton" text="Supprimer" onAction="#supprimerOffre" styleClass="button-supprimer" />
+    </HBox>
+
+    <Button fx:id="goBackButton" text="Retour" onAction="#goBack" styleClass="button-retour" />
+
+</VBox>

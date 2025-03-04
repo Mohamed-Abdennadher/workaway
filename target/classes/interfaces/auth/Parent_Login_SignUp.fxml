@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="758.0" prefWidth="762.0" style="-fx-background-color: #865fc8; -fx-border-radius: 30px;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.auth.Parent_Login_SignUp">
+   <children>
+      <ImageView fitHeight="779.0" fitWidth="775.0" pickOnBounds="true" rotate="90.0">
+         <image>
+            <Image url="@../../assets/images/login_bg.jpg" />
+         </image>
+      </ImageView>
+      <AnchorPane fx:id="Router" layoutX="361.0" layoutY="8.0" prefHeight="769.0" prefWidth="413.0" />
+      <Label layoutX="35.0" layoutY="306.0" prefHeight="79.0" prefWidth="273.0" text="Workaway" textFill="WHITE">
+         <font>
+            <Font name="Arial Bold Italic" size="51.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
