@@ -51,7 +51,7 @@ public class afficherVisa {
     private ListView<Pane> statsListView;
     @FXML
     private Button sortDateButton;
-     @FXML
+    @FXML
     private Button decisionButton, modifierButton, supprimerButton;
 
     private final ServiceVisa serviceVisa = new ServiceVisa();
@@ -81,23 +81,10 @@ public class afficherVisa {
         loadData();
         setupComboBox();
         statsListView.getItems().clear();
-        hideElementsForUser();
 
     }
 
-    private void hideElementsForUser() {
-        String userRole = UserSession.getInstance().getUser().toString().toLowerCase();
-        System.out.println("DEBUG: Hiding elements for role - " + userRole);
 
-        if (!userRole.contains("admin") && !userRole.contains("representant")) {
-            if (filterComboBox != null) filterComboBox.setVisible(false);
-            if (statsListView != null) statsListView.setVisible(false);
-            if (decisionButton != null) decisionButton.setVisible(false);
-            if (sortDateButton != null) sortDateButton.setVisible(false);
-            if (modifierButton != null) modifierButton.setVisible(false);
-            if (supprimerButton != null) supprimerButton.setVisible(false);
-        }
-    }
 
     private void loadData() {
         visaList.setAll(serviceVisa.getAll());
@@ -231,19 +218,7 @@ public class afficherVisa {
         }
     }
 
-    @FXML
-    public void home_visa(ActionEvent actionEvent) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/Base_Window.fxml"));
-            Parent root = loader.load();
 
-            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.show();
-        } catch (IOException e) {
-            showError("Erreur lors du retour à l'accueil", e);
-        }
-    }
 
 
 

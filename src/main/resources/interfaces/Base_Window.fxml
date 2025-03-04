@@ -119,7 +119,7 @@
                   </AnchorPane>
                </children>
             </VBox>
-            <Button fx:id="buttonEn1" layoutX="51.0" layoutY="563.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="38.0" prefWidth="143.0" style="-fx-background-color: white;" text="Entretien" />
+            <Button fx:id="buttonEn1" layoutX="51.0" layoutY="563.0" mnemonicParsing="false" onAction="#Go_ent" prefHeight="38.0" prefWidth="143.0" style="-fx-background-color: white;" text="Entretien" />
          </children>
       </AnchorPane>
    </left>

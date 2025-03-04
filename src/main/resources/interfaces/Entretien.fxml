@@ -5,23 +5,34 @@
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="450.0" prefWidth="719.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entretienManagement.EntretienController">
-    <Label layoutX="20" layoutY="20" text="Liste des Entretiens" />
-    <ListView fx:id="entretienListView" layoutX="20" layoutY="50" prefHeight="200" prefWidth="678.0" />
+<AnchorPane prefHeight="500.0" prefWidth="800.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.entretienManagement.EntretienController">
 
-    <Label layoutX="20" layoutY="270" text="Date Entretien:" />
-    <DatePicker fx:id="datePicker" layoutX="150" layoutY="270" />
+    <Label layoutX="20" layoutY="10" text="Liste des Entretiens" />
 
-    <Label layoutX="20" layoutY="310" text="Heure Entretien:" />
-    <ComboBox fx:id="timePicker" layoutX="150" layoutY="310" />
+    <TextField fx:id="searchField" layoutX="20" layoutY="40" prefWidth="400.0" promptText="Rechercher par utilisateur ou entreprise..." />
 
-    <Label layoutX="20" layoutY="350" text="Type d'Entretien:" />
-    <ComboBox fx:id="entretienTypeComboBox" layoutX="150" layoutY="350" />
+    <ComboBox fx:id="sortComboBox" layoutX="440" layoutY="40" prefWidth="200.0" />
 
-    <Button fx:id="scheduleButton" layoutX="20.0" layoutY="400.0" onAction="#scheduleEntretien" text="Ajouter/Modifier Entretien" />
-    <Button fx:id="refreshButton" layoutX="359.0" layoutY="400.0" onAction="#loadInterviews" text="Actualiser" />
-    <Button fx:id="deleteButton" layoutX="202.0" layoutY="400.0" onAction="#supprimerEntretien" text="Supprimer" />
+
+    <ListView fx:id="entretienListView" layoutX="20" layoutY="80" prefHeight="200" prefWidth="760.0" />
+
+    <Label layoutX="20" layoutY="290" text="Date Entretien:" />
+    <DatePicker fx:id="datePicker" layoutX="150" layoutY="290" />
+
+    <Label layoutX="20" layoutY="330" text="Heure Entretien:" />
+    <ComboBox fx:id="timePicker" layoutX="150" layoutY="330" />
+
+    <Label layoutX="20" layoutY="370" text="Type d'Entretien:" />
+    <ComboBox fx:id="entretienTypeComboBox" layoutX="150" layoutY="370" />
+
+    <Button fx:id="scheduleButton" layoutX="20.0" layoutY="420.0" onAction="#scheduleEntretien" text="Ajouter/Modifier Entretien" />
+    <Button fx:id="refreshButton" layoutX="359.0" layoutY="420.0" onAction="#loadInterviews" text="Actualiser" />
+    <Button fx:id="deleteButton" layoutX="202.0" layoutY="420.0" onAction="#supprimerEntretien" text="Supprimer" />
 
 </AnchorPane>
