@@ -11,6 +11,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.paint.Color?>
 <?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
@@ -91,25 +92,34 @@
          <font>
             <Font name="Arial" size="14.0" />
          </font></Button>
-      <StackPane fx:id="imagePane" layoutX="769.0" layoutY="69.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="70.0" AnchorPane.rightAnchor="111.0">
+      <VBox alignment="CENTER" layoutX="676.0" layoutY="42.0" prefHeight="167.0" prefWidth="197.0" spacing="40.0" AnchorPane.rightAnchor="76.66666666666666">
          <children>
-            <ImageView fx:id="imageInput" fitHeight="147.0" fitWidth="159.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../../assets/images/profilePic.png" />
-               </image>
-            </ImageView>
-            <StackPane fx:id="cameraInput" onMousePressed="#onCameraInputClick" prefHeight="125.0" prefWidth="125.0">
+            <StackPane fx:id="imagePane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="70.0" prefWidth="70.0">
                <children>
-                  <Circle fill="#000000bf" radius="69.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-                  <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fx:id="imageInput" fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../assets/icons/camera.png" />
+                        <Image url="@../../assets/images/profilePic.png" />
                      </image>
                   </ImageView>
+                  <StackPane fx:id="cameraInput" onMousePressed="#onCameraInputClick" prefHeight="125.0" prefWidth="125.0">
+                     <children>
+                        <Circle fill="#000000bf" radius="67.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
+                        <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../assets/icons/camera.png" />
+                           </image>
+                        </ImageView>
+                     </children>
+                  </StackPane>
                </children>
             </StackPane>
+            <Label fx:id="imageError" prefHeight="17.0" prefWidth="149.0" textFill="#bc2222">
+               <font>
+                  <Font size="9.0" />
+               </font>
+            </Label>
          </children>
-      </StackPane>
+      </VBox>
       <Label layoutX="521.0" layoutY="270.0" prefHeight="29.0" prefWidth="116.0" text="Mot de Passe :" textFill="#865fc8">
          <font>
             <Font name="Arial" size="15.0" />

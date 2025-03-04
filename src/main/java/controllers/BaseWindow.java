@@ -123,6 +123,7 @@ public class BaseWindow {
         System.out.println(user.getRoles());
         notificationCont.setVisible(false);
         if (user.getRoles().contains(Role.ADMIN)){
+            HomeBTN.setVisible(false);
             System.out.println("admin works");
             SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
         }

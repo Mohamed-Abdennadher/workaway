@@ -6,6 +6,7 @@ import javafx.event.ActionEvent;
 
 import javafx.scene.control.*;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -91,5 +92,11 @@ public class Login {
         else{
             emailError.setVisible(false);
         }
+    }
+
+    @javafx.fxml.FXML
+    public void onForgotPasswordClick(MouseEvent mouseEvent) throws IOException {
+        NodeAnimation.FadeOutEffect(loginAnchorPane);
+      SceneSwitch.switchScene( (Pane) loginAnchorPane.getParent(), "/interfaces/auth/Forgot_Password.fxml");
     }
 }

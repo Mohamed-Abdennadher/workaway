@@ -11,6 +11,8 @@ public class EmailService {
     private final String senderEmail = "workawayespritproject@gmail.com";  // Change to your email
     private final String senderPassword = "udwk asll fodw irlc";  // Use an App Password (not your real password)
 
+
+
     private Properties getMailProperties() {
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");

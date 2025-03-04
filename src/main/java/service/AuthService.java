@@ -8,6 +8,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import utils.UserDevice;
 import java.time.LocalDateTime;
+import java.util.Random;
 
 //singleton
 
@@ -104,4 +105,34 @@ public class AuthService {
         return userSessionManager.delete(userSession);
     }
 
-}
+    public String sendVerificationCode(String email) throws RuntimeException {
+            Random random = new Random();
+            String randomNumber = String.valueOf(10000 + random.nextInt(90000)); // Generates a number between 10000 and 99999
+            System.out.println("Random 5-digit number: " + randomNumber);
+            EmailService emailService = new EmailService();
+
+            emailService.sendEmail(email, "Account access code", "Your account access code is : "+randomNumber);
+            return randomNumber;
+
+    }
+
+    public UserSession authenticateWithEmailCode(String email){
+            User user = userService.findByEmail(email);
+            UserSession session = userSessionManager.findByUserId(user.getId());
+            if (session != null) {
+                userSession.updateSession(session);
+                userSessionManager.changeMacAddress(userSession, UserDevice.MAC);
+                userSessionManager.activateSession(userSession);
+            } else {
+                userSession.setUser(user);
+                userSession.setMac_address(UserDevice.MAC);
+                userSession.setLang(Language.En);
+                userSessionManager.insert(userSession);
+                userSessionManager.activateSession(userSession);
+            }
+            return userSession;
+        }
+    }
+
+
+

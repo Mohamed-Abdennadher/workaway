@@ -49,6 +49,8 @@
                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
                            -fx-padding: 12px 24px; -fx-background-radius: 10px;
                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 2, 2);" />
+            <Button fx:id="followBTN" mnemonicParsing="false" onAction="#onFollowBTNClick" prefHeight="25.0" prefWidth="65.0" text="Follow" />
+            <Button fx:id="unfollowBTN" mnemonicParsing="false" onAction="#onUnfollowBTNClick" prefHeight="25.0" prefWidth="65.0" text="Unfollow" />
         </HBox>
 
     </VBox>

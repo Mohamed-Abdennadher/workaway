@@ -280,7 +280,7 @@ public class UserService implements CrudInterface<User> {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return !followedEntreprises.isEmpty() ? followedEntreprises : null;
+        return followedEntreprises;
     }
 
     public List<Entreprise> readReprisenting(String id) {
@@ -306,12 +306,13 @@ public class UserService implements CrudInterface<User> {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return !representedEntreprises.isEmpty() ? representedEntreprises : null;
+        return  representedEntreprises ;
     }
 
 
     public boolean follow(User follower, Entreprise ent) {
-        String req = "INSERT INTO follow values(?,?)";
+        System.out.println("insert");
+        String req = "INSERT INTO follow(id_user,id_entreprise) values(?,?)";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, follower.getId());
@@ -327,6 +328,7 @@ public class UserService implements CrudInterface<User> {
 
 
     public boolean unfollow(User follower, Entreprise ent) {
+        System.out.println("delete");
         String req = "DELETE FROM follow WHERE id_user=? AND id_entreprise=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
