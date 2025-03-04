@@ -5,14 +5,17 @@ import entities.Visa;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import service.ServiceVisa;
+import utils.UI.SceneSwitch;
 
 import java.io.File;
 import java.io.IOException;
@@ -61,7 +64,7 @@ public class ajouterVisa {
 
     @FXML
     void ajouterVisa(ActionEvent event) {
-        String idUser = UserSession.getInstance().getUser().getId(); // ✅ UUID en String
+        String idUser = UserSession.getInstance().getUser().getId();
         String typeDoc = typeDocField.getText().trim().toLowerCase();
         String filePath = filePathField.getText().trim();
         String lienPaiement = lienPaiementField.getText().trim();
@@ -86,32 +89,59 @@ public class ajouterVisa {
             return;
         }
 
-        // ✅ Vérifier si l'utilisateur a déjà soumis les 3 types de documents
+        // ✅ Check if user already added all documents
         if (serviceVisa.aDejaAjouteTousLesDocuments(idUser)) {
             showAlert("Information", "Vous avez déjà ajouté les trois types de documents !");
-            afficherVisa(event);
+            switchScene(event);
             return;
         }
 
-        // ✅ Vérifier si l'utilisateur a déjà ajouté ce type de document
+        // ✅ Check if the user has already added this type
         if (serviceVisa.aDejaAjouteType(idUser, typeDoc)) {
             showAlert("Erreur", "Vous avez déjà ajouté un " + typeDoc + " !");
             return;
         }
 
+        // ✅ Add the visa only once
         byte[] fichier = filePath.getBytes();
         Visa visa = new Visa(typeDoc, fichier, dateUpload, lienPaiement, "PENDING", idUser);
 
         serviceVisa.ajouter(visa);
         showAlert("Succès", "Document ajouté avec succès !", Alert.AlertType.INFORMATION);
-        afficherVisa(event);
+
+        // ✅ Ensure data refresh happens correctly
+        switchScene(event);
     }
+
+
+
+    private void switchScene(ActionEvent event) {
+        try {
+            AnchorPane container = (AnchorPane) ((Node) event.getSource()).getScene().lookup("#rootAnchorPane");
+
+            if (container != null) {
+                container.getChildren().clear(); // ✅ Ensure old data is removed
+                SceneSwitch.switchScene(container, "/interfaces/visaManagement/affichervisauser.fxml");
+            } else {
+                showAlert("Erreur", "Impossible de charger la nouvelle scène : AnchorPane introuvable !");
+            }
+        } catch (IOException e) {
+            showAlert("Erreur", "Erreur lors du changement de page : " + e.getMessage());
+        }
+    }
+
+
+
+
+
+
+
 
     @FXML
     void annuler(ActionEvent event) {
         showAlert("Information", "Ajout annulé.");
     }
-
+/*
     @FXML
 
     void afficherVisa(ActionEvent event) {
@@ -131,7 +161,7 @@ public class ajouterVisa {
         } catch (IOException e) {
             showAlert("Erreur", "Erreur lors du chargement de la page afficherVisauser : " + e.getMessage());
         }
-    }
+    }*/
 
     private boolean isValidFile(String filePath) {
         return filePath.endsWith(".txt") || filePath.endsWith(".pdf");

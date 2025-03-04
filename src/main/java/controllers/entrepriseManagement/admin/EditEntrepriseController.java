@@ -7,8 +7,9 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import service.EntrepriseService;
+import service.WhatsAppService;
 import utils.UI.SceneSwitch;
-
+import service.WhatsAppService;
 import java.io.IOException;
 import java.util.regex.Pattern;
 
@@ -28,7 +29,7 @@ public class EditEntrepriseController {
 
 
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,6}$");
-    private static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{8}$"); // Exactly 8 digits
+    //rivate static final Pattern PHONE_PATTERN = Pattern.compile("^\\d{8}$"); // Exactly 8 digits
     private static final Pattern WEBSITE_PATTERN = Pattern.compile("^(https?://)?(www\\.)?[a-zA-Z0-9-]+\\.[a-zA-Z]{2,6}(/.*)?$");
 
 
@@ -49,7 +50,6 @@ public class EditEntrepriseController {
         if (!validateInputs()) {
             return;
         }
-
 
         if (!entreprise.getEmail_contact().equals(emailField.getText()) && entrepriseService.existsByEmail(emailField.getText())) {
             showAlert("Erreur", "Cet email existe déjà. Veuillez en choisir un autre.", Alert.AlertType.ERROR);
@@ -72,14 +72,22 @@ public class EditEntrepriseController {
         entreprise.setSite_web(siteWebField.getText());
         entreprise.setDescription(descriptionField.getText());
 
-
         entrepriseService.modifier(entreprise);
 
-        showAlert("Succès", "Entreprise mise à jour avec succès !", Alert.AlertType.INFORMATION);
+        // Send WhatsApp Notification
+        WhatsAppService whatsAppService = new WhatsAppService();
+        String message = "📢 [Mise à Jour] Votre entreprise '" + entreprise.getNom_entreprise() + "' a été mise à jour avec succès !\n"
+                + "✅ Les modifications effectuées sont maintenant enregistrées.\n"
+                + "🔍 Assurez-vous que toutes les informations sont correctes.\n"
+                + "📞 Pour toute assistance, contactez notre support.";
 
+        whatsAppService.sendWhatsAppMessage(entreprise.getTel_contact(), message);
 
+        // Show success alert
+        showAlert("Succès", "L'entreprise a été mise à jour avec succès !", Alert.AlertType.INFORMATION);
         handleAnnuler();
     }
+
 
     @FXML
     private void handleAnnuler() throws IOException {
@@ -108,12 +116,12 @@ public class EditEntrepriseController {
             showAlert("Erreur", "Format de l'email invalide. Exemple: example@email.com", Alert.AlertType.ERROR);
             return false;
         }
-
+        /*
         if (!PHONE_PATTERN.matcher(telField.getText()).matches()) {
             showAlert("Erreur", "Le numéro de téléphone doit contenir exactement 8 chiffres.", Alert.AlertType.ERROR);
             return false;
         }
-
+        */
         if (!WEBSITE_PATTERN.matcher(siteWebField.getText()).matches()) {
             showAlert("Erreur", "Format du site web invalide. Exemple: https://www.example.com", Alert.AlertType.ERROR);
             return false;

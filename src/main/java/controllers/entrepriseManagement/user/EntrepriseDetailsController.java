@@ -13,6 +13,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import service.EntrepriseService;
 import service.UserService;
+import service.WhatsAppService;
 import utils.UI.SceneSwitch;
 
 import java.io.IOException;
@@ -67,7 +68,7 @@ public class EntrepriseDetailsController {
     @FXML
     private void handleSupprimer() throws IOException, SQLException {
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION,
-                "Voulez-vous vraiment supprimer cette entreprise ? Cette action est irréversible.",
+                "⚠️ Voulez-vous vraiment supprimer cette entreprise ? Cette action est irréversible.",
                 ButtonType.YES, ButtonType.NO);
         confirmation.setTitle("Confirmation de Suppression");
         Optional<ButtonType> result = confirmation.showAndWait();
@@ -77,14 +78,12 @@ public class EntrepriseDetailsController {
             UserService userService = UserService.getInstance();
 
             if (representantId != null) {
-
+                // Update the role of the representative to a normal user
                 boolean roleUpdated = userService.updateUserRole(representantId, Role.USER);
                 System.out.println("✅ Role change DB update result: " + roleUpdated);
 
-
                 User updatedUser = UserSession.getInstance().getUser();
                 System.out.println("✅ Session Updated: " + updatedUser.getRoles());
-
 
                 if (!updatedUser.getRoles().contains(Role.REPRESENTATIVE)) {
                     System.out.println("✅ Role correctly removed from user.");
@@ -94,19 +93,29 @@ public class EntrepriseDetailsController {
                     return;
                 }
             } else {
-                System.out.println("❌ No representative found for this entreprise.");
+                System.out.println("❌ Aucun représentant trouvé pour cette entreprise.");
             }
 
-
+            // Delete the company
             entrepriseService.supprimer(entreprise.getId_entreprise());
-            System.out.println("✅ Entreprise deleted successfully!");
+            System.out.println("✅ Entreprise supprimée avec succès !");
 
-            showAlert("Succès", "Entreprise supprimée avec succès. Le représentant a été rétrogradé à utilisateur.", Alert.AlertType.INFORMATION);
+            // Send WhatsApp notification
+            WhatsAppService whatsAppService = new WhatsAppService();
+            String message = "⚠️ [Suppression] Votre entreprise '" + entreprise.getNom_entreprise() + "' a été supprimée.\n"
+                    + "❌ Motif : Cette suppression a été effectuée pour non-respect de nos politiques.\n"
+                    + "📌 Si vous pensez qu'il s'agit d'une erreur, veuillez contacter notre support.";
 
+            whatsAppService.sendWhatsAppMessage(entreprise.getTel_contact(), message);
 
+            // Display success alert
+            showAlert("Succès", "L'entreprise a été supprimée et son représentant a été rétrogradé à utilisateur.", Alert.AlertType.INFORMATION);
+
+            // Redirect to the admin page
             SceneSwitch.switchScene(entrepriseDetailsPagee, "/interfaces/entrepriseManagement/B_A_AdminPage.fxml");
         }
     }
+
 
 
     private void showAlert(String title, String message, Alert.AlertType type) {
