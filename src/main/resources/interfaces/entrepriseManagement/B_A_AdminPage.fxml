@@ -22,7 +22,7 @@
       <HBox alignment="CENTER" spacing="30">
 
          <!-- ✅ Section Entreprises -->
-         <VBox prefHeight="264.0" prefWidth="251.0" spacing="10" style="-fx-background-color: white; -fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;">
+         <VBox prefHeight="264.0" prefWidth="361.0" spacing="10" style="-fx-background-color: white; -fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;">
             <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #7749b0;" text="Entreprises" />
             <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="228.0" prefWidth="229.0" style="-fx-border-color: #7749b0; -fx-border-radius: 10px;">
                <VBox fx:id="entrepriseContainer" prefHeight="201.0" prefWidth="224.0" spacing="10">
@@ -32,7 +32,7 @@
          </VBox>
 
          <!-- ✅ Section Offres (With Status) -->
-         <VBox prefHeight="264.0" prefWidth="256.0" spacing="10" style="-fx-background-color: white; -fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;">
+         <VBox prefHeight="264.0" prefWidth="358.0" spacing="10" style="-fx-background-color: white; -fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;">
             <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Offres" />
             <ScrollPane fitToHeight="true" fitToWidth="true" style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
                <VBox fx:id="offreContainer" prefHeight="222.0" prefWidth="229.0" spacing="10">
@@ -45,13 +45,9 @@
 
       <!-- ✅ New Buttons for Statistics -->
       <HBox alignment="CENTER" spacing="20">
-         <Button fx:id="entrepriseStatButton" text="Statistiques Entreprises"
-                 onAction="#handleEntrepriseStatistique"
-                 style="-fx-background-color: #7749b0; -fx-text-fill: white;" />
+         <Button fx:id="entrepriseStatButton" onAction="#handleEntrepriseStatistique" style="-fx-background-color: #7749b0; -fx-text-fill: white;" text="Statistiques Entreprises" />
 
-         <Button fx:id="offreStatButton" text="Statistiques Offres"
-                 onAction="#handleOffreStatistique"
-                 style="-fx-background-color: #5c24a1; -fx-text-fill: white;" />
+         <Button fx:id="offreStatButton" onAction="#handleOffreStatistique" style="-fx-background-color: #5c24a1; -fx-text-fill: white;" text="Statistiques Offres" />
       </HBox>
 
    </VBox>

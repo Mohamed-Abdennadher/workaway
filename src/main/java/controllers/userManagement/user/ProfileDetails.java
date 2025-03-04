@@ -1,5 +1,6 @@
 package controllers.userManagement.user;
 
+import com.fasterxml.jackson.databind.util.JSONPObject;
 import controllers.auth.Parent_Login_SignUp;
 import entities.User;
 import entities.UserSession;
@@ -14,9 +15,12 @@ import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import service.UserService;
+import utils.FaceRecognitionAPI;
 import utils.FormValidation;
 import utils.UI.ImageConverter;
 import utils.UI.NodeAnimation;
@@ -78,6 +82,8 @@ public class ProfileDetails {
     private Label confirmPasswordError;
     @javafx.fxml.FXML
     private Label passwordError;
+    @javafx.fxml.FXML
+    private Label imageError;
 
 
     public void initialize() {
@@ -93,11 +99,11 @@ public class ProfileDetails {
         emailInput.setText(user.getEmail());
         if (user.getProfilePhoto()!= null) {
             imageInput.setImage(ImageConverter.convertToImage(user.getProfilePhoto()));
-            imageInput.setFitWidth(70);
-            imageInput.setFitHeight(70);
+            imageInput.setFitWidth(120);
+            imageInput.setFitHeight(120);
             imageInput.setPreserveRatio(true);
         }else {
-            imageInput.setImage(new Image("/assets/images/profilePic.png"));
+            imageInput.setImage(new Image("/assets/images/defaultProfilePic.jpg"));
         }
         Circle clip = new Circle(35, 35, 35); // CenterX, CenterY, Radius
         imagePane.setClip(clip);
@@ -122,7 +128,7 @@ public class ProfileDetails {
             return false;
         }
     }
-    @Deprecated
+    @javafx.fxml.FXML
     public boolean validateConfirmPassword(KeyEvent keyEvent) {
         if (!confirmPasswordInput.getText().equals(passwordInput.getText())) {
             confirmPasswordError.setVisible(true);
@@ -300,9 +306,35 @@ public class ProfileDetails {
 
         File selectedFile = fileChooser.showOpenDialog((Stage)profilePane.getParent().getScene().getWindow());
         if (selectedFile != null) {
-            user.setProfilePhoto(ImageConverter.convertToBytes(selectedFile));
-            Image profilePic = new Image(new FileInputStream(selectedFile));
-            imageInput.setImage(profilePic);
+
+            String response =FaceRecognitionAPI.faceRecognitionTest(selectedFile);
+            JSONObject jsonObject = new JSONObject(response);
+            JSONArray facesArray = jsonObject.getJSONArray("faces");
+            if(facesArray.length()==0){
+                imageError.setText("this image dosn't represent you");
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setHeaderText("Invalid Image");
+                alert.setTitle("AI Test Failed");
+                alert.setContentText("this image didn't pass the face recognition test, please put a profile picture of you");
+                alert.show();
+            }
+            else{
+                if(facesArray.length()>1){
+                    imageError.setText("this image has more than 1 person");
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setHeaderText("Invalid Image");
+                    alert.setTitle("AI Test Failed");
+                    alert.setContentText("There seem more than one person in this photo, it will be inefficient for you in hiring processes !");
+                    alert.show();
+                }else{
+                    imageError.setText("great photo!");
+
+                    user.setProfilePhoto(ImageConverter.convertToBytes(selectedFile));
+                    Image profilePic = new Image(new FileInputStream(selectedFile));
+                    imageInput.setImage(profilePic);
+                }
+            }
+
         }
     }
 }

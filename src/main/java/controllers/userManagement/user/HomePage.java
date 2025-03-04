@@ -7,12 +7,12 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import service.UserFeedServise;
 import service.UserService;
@@ -20,6 +20,7 @@ import utils.UI.LoadingIndicator;
 import utils.UI.SceneSwitch;
 import utils.UI.UserListViewCellDesign;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -34,6 +35,10 @@ public class HomePage {
     private ScrollPane scrollPane;
     @javafx.fxml.FXML
     private VBox followFeed;
+    @javafx.fxml.FXML
+    private Button FollowBTN;
+    @javafx.fxml.FXML
+    private AnchorPane homePage;
 
     public void initialize() {
         LoadingIndicator loadingAnimation = new LoadingIndicator(10, Color.PURPLE, 2, 1);
@@ -95,5 +100,12 @@ public class HomePage {
 
 
         }
+
+    @javafx.fxml.FXML
+
+
+    public void onFollowBTNClick(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene((Pane) homePage.getParent(), "/interfaces/entrepriseManagement/B_A_AdminPage.fxml");
     }
+}
 

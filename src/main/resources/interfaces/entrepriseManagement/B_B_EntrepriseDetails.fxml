@@ -28,6 +28,8 @@
             <Button onAction="#handleModifier" styleClass="button-modifier" text="Modifier" />
             <Button onAction="#handleSupprimer" styleClass="button-supprimer" text="Supprimer" />
             <Button onAction="#goBack" styleClass="button-retour" text="Retour" />
+         <Button fx:id="followBTN" mnemonicParsing="false" onAction="#onFollowBTNClick" prefHeight="25.0" prefWidth="65.0" text="Follow" />
+         <Button fx:id="unfollowBTN" mnemonicParsing="false" onAction="#onUnfollowBTNClick" prefHeight="25.0" prefWidth="65.0" text="Unfollow" />
         </HBox>
 
     </VBox>

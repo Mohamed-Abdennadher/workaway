@@ -113,5 +113,7 @@ public class Entreprise {
                 ", description='" + description + '\'' +
                 ", id_user=" + id_user +
                 '}';
+
+
     }
 }
