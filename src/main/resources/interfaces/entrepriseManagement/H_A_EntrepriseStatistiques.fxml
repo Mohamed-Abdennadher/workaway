@@ -16,12 +16,12 @@
 
     <!-- Total Entreprises Label -->
     <Label fx:id="totalEntreprisesLabel" layoutX="50" layoutY="20"
-           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #865fc8;"
            text="📊 Total Entreprises: 0" />
 
     <!-- Pie Chart (Entreprises by Sector) -->
     <PieChart fx:id="entrepriseBySectorChart" layoutX="50" layoutY="70" prefHeight="300" prefWidth="400"
-              style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
+              style="-fx-border-color: #865fc8; -fx-border-radius: 10px;">
         <style>
             .chart-pie-label {
             -fx-fill: white;
@@ -44,16 +44,16 @@
 
     <!-- Bar Chart (Entreprises & Offers) -->
     <BarChart fx:id="entrepriseOffersChart" layoutX="500" layoutY="70" prefHeight="300" prefWidth="400"
-              style="-fx-border-color: #7749b0; -fx-border-radius: 10px;">
+              style="-fx-border-color: #865fc8; -fx-border-radius: 10px;">
         <xAxis>
-            <CategoryAxis label="📌 Entreprises" style="-fx-tick-label-fill: #5c24a1;" />
+            <CategoryAxis label="📌 Entreprises" style="-fx-tick-label-fill: #865fc8;" />
         </xAxis>
         <yAxis>
-            <NumberAxis label="📈 Nombre d'offres" style="-fx-tick-label-fill: #7749b0;" />
+            <NumberAxis label="📈 Nombre d'offres" style="-fx-tick-label-fill: #865fc8;" />
         </yAxis>
         <style>
             .chart-bar {
-            -fx-bar-fill: #5c24a1; /* Ensures all bars follow this color */
+            -fx-bar-fill: #865fc8; /* Ensures all bars follow this color */
             }
             .default-color0.chart-bar {
             -fx-bar-fill: #5c24a1; /* Dark Purple */
@@ -70,7 +70,7 @@
     <!-- Retour Button -->
     <Button fx:id="btnRetour" layoutX="455.0" layoutY="659.0" onAction="#handleRetour" prefHeight="26.0" prefWidth="100.0"
             text="⬅ Retour"
-            style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+            style="-fx-background-color: linear-gradient(to right, #865fc8, #7749b0);
                    -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
                    -fx-padding: 8px 16px; -fx-background-radius: 10px;
                    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />

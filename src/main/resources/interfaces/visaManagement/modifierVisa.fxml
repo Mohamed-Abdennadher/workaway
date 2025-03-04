@@ -9,7 +9,7 @@
       xmlns="http://javafx.com/javafx/23.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="controllers.visaManagement.user.modifierVisa"
-      style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+      style="-fx-background-color: linear-gradient(to bottom, #f4f6ff, #dedaf3);"
       prefWidth="550" prefHeight="550">
 
     <Label text="🛂 Modifier Visa"
@@ -24,14 +24,21 @@
         <TextField fx:id="filePathField" promptText="📂 Sélectionner un fichier" editable="false" prefWidth="270"
                    style="-fx-border-color: #7749b0; -fx-border-radius: 8px;"/>
         <Button text="Parcourir" onAction="#choisirFichier"
-                style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+                style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                       -fx-text-fill: white; -fx-border-radius: 8px;
+                       -fx-padding: 10px 20px; -fx-background-radius: 10px;" />
     </HBox>
 
     <HBox spacing="20" alignment="CENTER">
         <Button text="💾 Enregistrer" onAction="#enregistrerModifications"
-                style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;"/>
+                style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                       -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;
+                       -fx-padding: 12px 24px; -fx-background-radius: 10px;" />
+
         <Button text="❌ Annuler" onAction="#fermerFenetre"
-                style="-fx-background-color: #cc0000; -fx-text-fill: white; -fx-border-radius: 8px;"/>
+                style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);
+                       -fx-text-fill: white; -fx-border-radius: 8px;
+                       -fx-padding: 12px 24px; -fx-background-radius: 10px;" />
     </HBox>
 
 </VBox>

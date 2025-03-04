@@ -9,14 +9,14 @@
             xmlns="http://javafx.com/javafx/23.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controllers.offreManagement.admin.AdminConsulterOffresController"
-            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
+            style="-fx-background-color: #f4f6ff;">
 
     <VBox alignment="CENTER" layoutX="50.0" layoutY="50.0" prefHeight="600.0" prefWidth="800.0" spacing="15"
-          style="-fx-background-color: white; -fx-border-color: #5c24a1; -fx-border-radius: 15px;
+          style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-radius: 15px;
                  -fx-padding: 30px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
         <!-- Title -->
-        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #865fc8;"
                text="📄 Offres de l'Entreprise (ADMIN)" />
 
         <!-- Container for Offers -->
@@ -24,7 +24,7 @@
 
         <!-- Retour Button -->
         <Button onAction="#handleRetour" text="⬅ Retour"
-                style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                style="-fx-background-color: #865fc8;
                        -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
                        -fx-padding: 10px 20px; -fx-background-radius: 10px;
                        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />

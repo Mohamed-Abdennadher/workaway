@@ -11,62 +11,62 @@
 <?import javafx.scene.layout.VBox?>
 
 <AnchorPane fx:id="rootPane" prefWidth="900.0" prefHeight="700.0"
-            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+            style="-fx-background-color: #f4f6ff;"
             xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controllers.offreManagement.representative.AddOffreController">
 
     <VBox fx:id="addOffrePage" alignment="CENTER" layoutX="50.0" layoutY="30.0"
           prefHeight="640.0" prefWidth="800.0" spacing="20"
-          style="-fx-background-color: white; -fx-border-color: #5c24a1;
+          style="-fx-background-color: white; -fx-border-color: #865fc8;
                  -fx-border-radius: 15px; -fx-padding: 30px;
                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
         <!-- Title -->
         <Label text="➕ Ajouter une Nouvelle Offre"
-               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #865fc8;" />
 
         <!-- Offre Addition Form -->
         <VBox spacing="10" alignment="CENTER">
             <TextField fx:id="titreField" promptText="📌 Titre de l'offre"
-                       style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 8px;
+                       style="-fx-border-color: #865fc8; -fx-border-radius: 10px; -fx-padding: 8px;
                               -fx-background-radius: 10px;" />
             <TextArea fx:id="descriptionField" promptText="📝 Description de l'offre"
-                      style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 8px;
+                      style="-fx-border-color: #865fc8; -fx-border-radius: 10px; -fx-padding: 8px;
                              -fx-background-radius: 10px; -fx-wrap-text: true;" />
             <TextField fx:id="salaireField" promptText="💰 Salaire (en €)"
-                       style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 8px;
+                       style="-fx-border-color: #865fc8; -fx-border-radius: 10px; -fx-padding: 8px;
                               -fx-background-radius: 10px;" />
 
             <ComboBox fx:id="contratComboBox" promptText="📜 Type de contrat"
-                      style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 8px;
+                      style="-fx-border-color: #865fc8; -fx-border-radius: 10px; -fx-padding: 8px;
                              -fx-background-radius: 10px;" />
 
             <TextField fx:id="localisationField" promptText="📍 Localisation"
-                       style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 8px;
+                       style="-fx-border-color: #865fc8; -fx-border-radius: 10px; -fx-padding: 8px;
                               -fx-background-radius: 10px;" />
 
             <DatePicker fx:id="datePubField" promptText="📅 Date de publication"
-                        style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 8px;
+                        style="-fx-border-color: #865fc8; -fx-border-radius: 10px; -fx-padding: 8px;
                                -fx-background-radius: 10px;" />
             <DatePicker fx:id="dateExpField" promptText="⏳ Date d'expiration"
-                        style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 8px;
+                        style="-fx-border-color: #865fc8; -fx-border-radius: 10px; -fx-padding: 8px;
                                -fx-background-radius: 10px;" />
 
             <TextField fx:id="nbrEmployesField" promptText="👥 Nombre d'employés requis"
-                       style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 8px;
+                       style="-fx-border-color: #865fc8; -fx-border-radius: 10px; -fx-padding: 8px;
                               -fx-background-radius: 10px;" />
         </VBox>
 
         <!-- Action Buttons -->
         <HBox spacing="15" alignment="CENTER">
             <Button onAction="#handleAjouter" text="✅ Ajouter"
-                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                    style="-fx-background-color: #865fc8;
                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
                            -fx-padding: 12px 24px; -fx-background-radius: 10px;
                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
 
             <Button onAction="#handleAnnuler" text="❌ Annuler"
-                    style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);
+                    style="-fx-background-color: #865fc8;
                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
                            -fx-padding: 12px 24px; -fx-background-radius: 10px;
                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />

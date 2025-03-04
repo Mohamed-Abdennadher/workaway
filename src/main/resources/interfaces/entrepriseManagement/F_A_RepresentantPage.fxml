@@ -7,43 +7,43 @@
 <?import javafx.scene.layout.VBox?>
 
 <AnchorPane fx:id="rootPane" prefHeight="700.0" prefWidth="900.0"
-            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);"
+            style="-fx-background-color: #f4f6ff;"
             xmlns="http://javafx.com/javafx/23.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controllers.entrepriseManagement.representative.RepresentantPageController">
 
     <VBox fx:id="representantPage" alignment="CENTER" layoutX="50.0" layoutY="30.0"
           prefHeight="640.0" prefWidth="800.0" spacing="20"
-          style="-fx-background-color: white; -fx-border-color: #5c24a1;
+          style="-fx-background-color: white; -fx-border-color: #865fc8;
                  -fx-border-radius: 15px; -fx-padding: 30px;
                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 4, 4);">
 
         <!-- Title -->
-        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #865fc8;"
                text="Bienvenue" />
 
         <!-- Entreprise Name -->
         <Label fx:id="labelNomEntreprise"
-               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #7749b0;"
+               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #865fc8;"
                text="🏢 Nom de l'Entreprise" />
 
         <!-- Action Buttons -->
         <HBox alignment="CENTER" spacing="15">
             <Button onAction="#handleDetails" text="📄 Détails Entreprise"
-                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                    style="-fx-background-color: #865fc8;
                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
                            -fx-padding: 12px 24px; -fx-background-radius: 10px;
                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
 
             <Button onAction="#handleAddOffre" text="➕ Ajouter Offre"
-                    style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);
+                    style="-fx-background-color: #865fc8;
                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
                            -fx-padding: 12px 24px; -fx-background-radius: 10px;
                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
 
             <Button fx:id="consulterOffreButton" onAction="#handleConsulterOffres"
                     text="🔍 Consulter votre offre"
-                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                    style="-fx-background-color: #865fc8;
                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
                            -fx-padding: 12px 24px; -fx-background-radius: 10px;
                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />

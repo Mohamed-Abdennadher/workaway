@@ -5,8 +5,6 @@ import controllers.entrepriseManagement.user.EntrepriseDetailsController;
 import controllers.offreManagement.admin.AdminConsulterOffresController;
 import entities.Entreprise;
 import entities.Offre;
-import entities.UserSession;
-import enums.Role;
 import enums.Type_contrat;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -16,7 +14,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import service.EntrepriseService;
 import service.OfferService;
-import service.UserService;
 import utils.UI.SceneSwitch;
 
 import java.io.IOException;
@@ -89,7 +86,6 @@ public class AdminPageController {
                 }
             });
 
-
             Button consulterOffresButton = new Button("Consulter Offres");
             consulterOffresButton.setOnAction(event -> {
                 try {
@@ -99,7 +95,7 @@ public class AdminPageController {
                 }
             });
 
-            entrepriseBox.getChildren().addAll(entrepriseLabel, detailsButton , consulterOffresButton);
+            entrepriseBox.getChildren().addAll(entrepriseLabel, detailsButton, consulterOffresButton);
             entrepriseContainer.getChildren().add(entrepriseBox);
         }
     }
@@ -177,9 +173,9 @@ public class AdminPageController {
         AdminConsulterOffresController controller = SceneSwitch.switchScene((AnchorPane) adminePage.getParent(), "/interfaces/offreManagement/B_C_AdminConsulterOffres.fxml");
 
         controller.setEntreprise(entreprise);
-        
 
-        }
+
+    }
 
     private void updateEntrepriseList(List<Entreprise> entreprises) {
         entrepriseContainer.getChildren().clear();
