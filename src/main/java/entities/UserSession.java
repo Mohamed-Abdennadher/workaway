@@ -7,17 +7,14 @@ import java.time.LocalDateTime;
 public class UserSession {
 
 
-        private static UserSession instance;
-
-        private LocalDateTime last_login;
+    private static UserSession instance;
+    private LocalDateTime last_login;
     private Language lang;
     private boolean active=true ;
     private boolean remember_me =false;
     private String mac_address; //hashed
     private LocalDateTime expiration_time;
     private User User;
-
-
 
     public entities.User getUser() {
         return User;
@@ -106,9 +103,11 @@ public class UserSession {
                     ", User=" + User +
                     '}';
         }
+
         public void clearSession() {
             System.out.println("✅ Clearing user session...");
             instance = null;  // Removes the user session
         }
 
-    }
+
+}

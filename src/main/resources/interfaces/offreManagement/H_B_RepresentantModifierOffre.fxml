@@ -8,32 +8,64 @@
             xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controllers.offreManagement.representative.RepresentantModifierOffreController">
 
-    <VBox fx:id="modifierOffrePage" alignment="CENTER" spacing="15" prefHeight="646.0" prefWidth="900.0">
+    <VBox fx:id="modifierOffrePage" alignment="CENTER" layoutX="50.0" layoutY="30.0"
+          prefHeight="640.0" prefWidth="800.0" spacing="20"
+          style="-fx-background-color: white; -fx-border-color: #5c24a1;
+                 -fx-border-radius: 15px; -fx-padding: 30px;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
-
-        <Label text="Modifier l'Offre"
+        <!-- Title -->
+        <Label text="✏ Modifier l'Offre"
                style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
-
+        <!-- Offre Modification Form -->
         <VBox spacing="10" alignment="CENTER">
-            <TextField fx:id="titreField" promptText="Titre de l'offre" styleClass="text-field-custom" />
-            <TextArea fx:id="descriptionField" promptText="Description" styleClass="text-area-custom" />
-            <TextField fx:id="salaireField" promptText="Salaire" styleClass="text-field-custom" />
+            <TextField fx:id="titreField" promptText="📌 Titre de l'offre"
+                       style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;
+                              -fx-background-radius: 10px;" />
 
-            <ComboBox fx:id="contratComboBox" promptText="Type de contrat" styleClass="combo-box-custom" />
-            <TextField fx:id="localisationField" promptText="Localisation" styleClass="text-field-custom" />
+            <TextArea fx:id="descriptionField" promptText="📝 Description"
+                      style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;
+                             -fx-background-radius: 10px; -fx-wrap-text: true;" />
 
-            <DatePicker fx:id="datePubField" promptText="Date de publication" styleClass="date-picker-custom" />
-            <DatePicker fx:id="dateExpField" promptText="Date d'expiration" styleClass="date-picker-custom" />
+            <TextField fx:id="salaireField" promptText="💰 Salaire (en €)"
+                       style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;
+                              -fx-background-radius: 10px;" />
 
+            <ComboBox fx:id="contratComboBox" promptText="📜 Type de contrat"
+                      style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;
+                             -fx-background-radius: 10px;" />
 
-            <TextField fx:id="nbrEmployesField" promptText="Nombre d'employés requis" styleClass="text-field-custom" />
+            <TextField fx:id="localisationField" promptText="📍 Localisation"
+                       style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;
+                              -fx-background-radius: 10px;" />
+
+            <DatePicker fx:id="datePubField" promptText="📅 Date de publication"
+                        style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;
+                               -fx-background-radius: 10px;" />
+
+            <DatePicker fx:id="dateExpField" promptText="⏳ Date d'expiration"
+                        style="-fx-border-color: #5c24a1; -fx-border-radius: 10px; -fx-padding: 10px;
+                               -fx-background-radius: 10px;" />
+
+            <TextField fx:id="nbrEmployesField" promptText="👥 Nombre d'employés requis"
+                       style="-fx-border-color: #7749b0; -fx-border-radius: 10px; -fx-padding: 10px;
+                              -fx-background-radius: 10px;" />
         </VBox>
 
-
+        <!-- Action Buttons -->
         <HBox spacing="15" alignment="CENTER">
-            <Button fx:id="modifierButton" text="Modifier" onAction="#handleModifier" styleClass="button-modifier" />
-            <Button fx:id="annulerButton" text="Annuler" onAction="#handleAnnuler" styleClass="button-annuler" />
+            <Button fx:id="modifierButton" text="✅ Modifier" onAction="#handleModifier"
+                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
+                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+
+            <Button fx:id="annulerButton" text="❌ Annuler" onAction="#handleAnnuler"
+                    style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
+                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
         </HBox>
 
     </VBox>

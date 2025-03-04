@@ -5,29 +5,50 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.effect.DropShadow?>
 
-<AnchorPane fx:id="entrepriseDetailsPagee" prefHeight="700.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.user.EntrepriseDetailsController">
+<AnchorPane fx:id="entrepriseDetailsPagee" prefHeight="700.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.entrepriseManagement.user.EntrepriseDetailsController"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
 
+    <VBox fx:id="entrepriseDetailsPage" alignment="CENTER" layoutX="50.0" layoutY="30.0"
+          prefHeight="640.0" prefWidth="800.0" spacing="20"
+          style="-fx-padding: 30px; -fx-background-color: white; -fx-border-radius: 15px;
+                 -fx-border-color: #5c24a1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
-    <VBox fx:id="entrepriseDetailsPage" alignment="CENTER" layoutX="0.0" layoutY="0.0" prefHeight="646.0" prefWidth="900.0" spacing="15" style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
+        <!-- Title -->
+        <Label style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+               text="🏢 Détails de l'Entreprise ADMIN" />
 
+        <!-- Entreprise Details -->
+        <Label fx:id="labelNomEntreprise" style="-fx-font-size: 18px; -fx-text-fill: #5c24a1; -fx-font-weight: bold;" text="📌 Nom: " />
+        <Label fx:id="labelEmail" style="-fx-font-size: 16px; -fx-text-fill: #7749b0;" text="✉ Email: " />
+        <Label fx:id="labelTelephone" style="-fx-font-size: 16px; -fx-text-fill: #5c24a1;" text="📞 Téléphone: " />
+        <Label fx:id="labelSecteur" style="-fx-font-size: 16px; -fx-text-fill: #7749b0;" text="🏭 Secteur: " />
+        <Label fx:id="labelAdresse" style="-fx-font-size: 16px; -fx-text-fill: #5c24a1;" text="📍 Adresse: " />
+        <Label fx:id="labelSiteWeb" style="-fx-font-size: 16px; -fx-text-fill: #7749b0;" text="🌐 Site Web: " />
+        <Label fx:id="labelDescription" style="-fx-font-size: 16px; -fx-text-fill: #5c24a1; -fx-wrap-text: true;" text="📝 Description: " />
 
-        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="Détails de l'Entreprise ADMIN" />
+        <!-- Action Buttons -->
+        <HBox spacing="15" alignment="CENTER">
+            <Button onAction="#handleModifier" text="✏ Modifier"
+                    style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
+                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 2, 2);" />
 
+            <Button onAction="#handleSupprimer" text="🗑 Supprimer"
+                    style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
+                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 2, 2);" />
 
-        <Label fx:id="labelNomEntreprise" styleClass="label" text="Nom: " />
-        <Label fx:id="labelEmail" styleClass="label" text="Email: " />
-        <Label fx:id="labelTelephone" styleClass="label" text="Téléphone: " />
-        <Label fx:id="labelSecteur" styleClass="label" text="Secteur: " />
-        <Label fx:id="labelAdresse" styleClass="label" text="Adresse: " />
-        <Label fx:id="labelSiteWeb" styleClass="label" text="Site Web: " />
-        <Label fx:id="labelDescription" text="Description:" />
-
-
-        <HBox spacing="10">
-            <Button onAction="#handleModifier" styleClass="button-modifier" text="Modifier" />
-            <Button onAction="#handleSupprimer" styleClass="button-supprimer" text="Supprimer" />
-            <Button onAction="#goBack" styleClass="button-retour" text="Retour" />
+            <Button onAction="#goBack" text="⬅ Retour"
+                    style="-fx-background-color: linear-gradient(to right, #5c24a1, #411091);
+                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
+                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 2, 2);" />
         </HBox>
 
     </VBox>

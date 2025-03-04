@@ -78,38 +78,45 @@ public class BaseWindow {
     private VBox userVBox;
 
     private User user = UserSession.getInstance().getUser();
-
+    @FXML
+    private HBox statsBTN;
+    @FXML
+    private Button buttonEn1;
+    @FXML
+    private Button ButtonCalendar;
+    @FXML
+    private HBox UserManagementBTN;
 
 
     private void handleMessage(String message) {
-                notificationCont.setVisible(true);
-                NodeAnimation.FadeInEffect(notificationCont);
-                System.out.println("Processing received message: " + message);
+        notificationCont.setVisible(true);
+        NodeAnimation.FadeInEffect(notificationCont);
+        System.out.println("Processing received message: " + message);
 
-                String[] parts = message.split("\\|");
-                if (parts[0].equals("users")) {
-                    User user = UserService.getInstance().findById(parts[2]);
+        String[] parts = message.split("\\|");
+        if (parts[0].equals("users")) {
+            User user = UserService.getInstance().findById(parts[2]);
 
-                    if ("INSERT".equals(parts[1])) {
-                        notifTitle.setText("New User Joined!");
-                        notifContent.setText(user.getName() + " " + user.getSurname() + " has joined the app!");
-                    } else if ("DELETE".equals(parts[1])) {
-                        notifTitle.setText("User Left the App");
-                        notifContent.setText("A user has removed their account from the app!");
-                    }
-                }
-                if (parts[0].equals("offre")) {
-                    OfferService offerService = new OfferService();
-                    Offre offre = offerService.getById(Integer.valueOf(parts[2]));
-                    notifTitle.setText("New Offre Added!");
-                    notifContent.setText(offre.getTitre_offre()+ "   " + offre.getType_contrat());
-                }
-                PlaySound.throwSound("/assets/audio/notif.wav");
+            if ("INSERT".equals(parts[1])) {
+                notifTitle.setText("New User Joined!");
+                notifContent.setText(user.getName() + " " + user.getSurname() + " has joined the app!");
+            } else if ("DELETE".equals(parts[1])) {
+                notifTitle.setText("User Left the App");
+                notifContent.setText("A user has removed their account from the app!");
+            }
+        }
+        if (parts[0].equals("offre")) {
+            OfferService offerService = new OfferService();
+            Offre offre = offerService.getById(Integer.valueOf(parts[2]));
+            notifTitle.setText("New Offre Added!");
+            notifContent.setText(offre.getTitre_offre()+ "   " + offre.getType_contrat());
+        }
+        PlaySound.throwSound("/assets/audio/notif.wav");
 
-                Executors.newSingleThreadScheduledExecutor().schedule(() ->
-                                Platform.runLater(() -> NodeAnimation.FadeOutEffect(notificationCont)),
-                        4, TimeUnit.SECONDS
-                );
+        Executors.newSingleThreadScheduledExecutor().schedule(() ->
+                        Platform.runLater(() -> NodeAnimation.FadeOutEffect(notificationCont)),
+                4, TimeUnit.SECONDS
+        );
     }
     public void initialize() throws IOException {
         subMenuUsers.setVisible(false);
@@ -148,7 +155,18 @@ public class BaseWindow {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        hideGoCvForUser();
+    }
 
+    private void hideGoCvForUser() {
+        User loggedInUser = UserSession.getInstance().getUser();
+        Set<Role> roles = loggedInUser.getRoles();
+
+        if (roles.contains(Role.USER)) {
+            if (buttonCV != null) {
+                buttonCV.setVisible(false);
+            }
+        }
     }
 
     @javafx.fxml.FXML
@@ -219,11 +237,28 @@ public class BaseWindow {
 
     @FXML
     public void Go_visa(ActionEvent actionEvent) throws IOException {
-        SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/ajouterVisa.fxml");
+        User loggedInUser = UserSession.getInstance().getUser();
+        Set<Role> roles = loggedInUser.getRoles();
+
+        if (roles.contains(Role.ADMIN) || roles.contains(Role.REPRESENTATIVE)) {
+            SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/afficherVisa.fxml");
+        } else {
+
+            SceneSwitch.switchScene(mainRouter, "/interfaces/visaManagement/ajouterVisa.fxml");
+        }
+
     }
 
+    @FXML
     public void Go_cv(ActionEvent actionEvent) throws IOException {
-        SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
+        User loggedInUser = UserSession.getInstance().getUser();
+        Set<Role> roles = loggedInUser.getRoles();
+
+        if (roles.contains(Role.ADMIN) || roles.contains(Role.REPRESENTATIVE)) {
+            SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/afficherCandidature.fxml");
+        } else {
+            SceneSwitch.switchScene(mainRouter, "/interfaces/candidatureManagement/ajouterCandidature.fxml");
+        }
     }
 
     @FXML
@@ -251,15 +286,38 @@ public class BaseWindow {
     }
 
 
+    @FXML
     public void onStatsBTNClick(MouseEvent mouseEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/statisticsUser.fxml");
     }
 
+    @FXML
     public void onUsersListBTNClick(MouseEvent mouseEvent) throws IOException {
         SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/ADMIN_User_Management.fxml");
     }
 
+    @FXML
     public void onUserManagementBTNClick(MouseEvent mouseEvent) {
         subMenuUsers.setVisible(!subMenuUsers.isVisible());
+    }
+
+    @Deprecated
+    public void Go_ent(ActionEvent actionEvent) throws IOException {
+        User loggedInUser = UserSession.getInstance().getUser();
+        Set<Role> roles = loggedInUser.getRoles();
+
+        if (roles.contains(Role.ADMIN)) {
+            // Redirect to Admin Interface
+            SceneSwitch.switchScene(mainRouter, "/interfaces/AdminView.fxml");
+        } else if (roles.contains(Role.REPRESENTATIVE)) {
+            // Redirect to Representative Interface
+            SceneSwitch.switchScene(mainRouter, "/interfaces/Entretien.fxml");
+        } else if (roles.contains(Role.USER)) {
+            // Redirect Users to see their interview responses
+            SceneSwitch.switchScene(mainRouter, "/interfaces/UserEntretien.fxml");
+        } else {
+            // Show alert for unauthorized access
+            utils.UI.AlertHelper.showAlert("Accès refusé", "Vous n'avez pas accès à cette fonctionnalité.", javafx.scene.control.Alert.AlertType.ERROR);
+        }
     }
 }

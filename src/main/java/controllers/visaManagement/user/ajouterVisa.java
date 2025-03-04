@@ -1,5 +1,6 @@
 package controllers.visaManagement.user;
 
+import entities.UserSession;
 import entities.Visa;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -33,15 +34,11 @@ public class ajouterVisa {
     private Label dateUploadLabel;
 
     private Date dateUpload;
-
     private final ServiceVisa serviceVisa = new ServiceVisa();
-
-    // Liste des types de documents valides
     private static final List<String> VALID_TYPES = List.of("passport", "visa", "id_card");
 
     @FXML
     public void initialize() {
-        // Génère automatiquement la date d'upload
         dateUpload = new Date();
         dateUploadLabel.setText(dateUpload.toString());
     }
@@ -51,7 +48,6 @@ public class ajouterVisa {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choisir un fichier");
 
-        // Filtrer uniquement les fichiers .txt et .pdf
         fileChooser.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("Fichiers Texte", "*.txt"),
                 new FileChooser.ExtensionFilter("Fichiers PDF", "*.pdf")
@@ -65,45 +61,49 @@ public class ajouterVisa {
 
     @FXML
     void ajouterVisa(ActionEvent event) {
+        String idUser = UserSession.getInstance().getUser().getId(); // ✅ UUID en String
         String typeDoc = typeDocField.getText().trim().toLowerCase();
         String filePath = filePathField.getText().trim();
         String lienPaiement = lienPaiementField.getText().trim();
 
-        // Vérification que les champs ne sont pas vides
         if (typeDoc.isEmpty() || filePath.isEmpty() || lienPaiement.isEmpty()) {
             showAlert("Erreur", "Tous les champs doivent être remplis !");
             return;
         }
 
-        // Vérification du type de document
         if (!VALID_TYPES.contains(typeDoc)) {
             showAlert("Erreur", "Le type de document doit être : passport, visa ou id_card.");
             return;
         }
 
-        // Vérification du fichier uploadé
         if (!isValidFile(filePath)) {
             showAlert("Erreur", "Le fichier doit être au format .txt ou .pdf.");
             return;
         }
 
-        // Vérification que le lien commence par "https://"
         if (!isValidHttpsLink(lienPaiement)) {
             showAlert("Erreur", "Le lien de paiement doit commencer par https://");
             return;
         }
 
-        // Conversion du fichier en tableau de bytes (simplifiée)
+        // ✅ Vérifier si l'utilisateur a déjà soumis les 3 types de documents
+        if (serviceVisa.aDejaAjouteTousLesDocuments(idUser)) {
+            showAlert("Information", "Vous avez déjà ajouté les trois types de documents !");
+            afficherVisa(event);
+            return;
+        }
+
+        // ✅ Vérifier si l'utilisateur a déjà ajouté ce type de document
+        if (serviceVisa.aDejaAjouteType(idUser, typeDoc)) {
+            showAlert("Erreur", "Vous avez déjà ajouté un " + typeDoc + " !");
+            return;
+        }
+
         byte[] fichier = filePath.getBytes();
+        Visa visa = new Visa(typeDoc, fichier, dateUpload, lienPaiement, "PENDING", idUser);
 
-        // Création de l'objet Visa
-        Visa visa = new Visa(typeDoc, fichier, dateUpload, lienPaiement, "PENDING");
-
-        // Ajout dans la base de données
         serviceVisa.ajouter(visa);
-        showAlert("Succès", "Visa ajouté avec succès !", Alert.AlertType.INFORMATION);
-
-        // Charger la page afficherVisa.fxml
+        showAlert("Succès", "Document ajouté avec succès !", Alert.AlertType.INFORMATION);
         afficherVisa(event);
     }
 
@@ -113,31 +113,34 @@ public class ajouterVisa {
     }
 
     @FXML
+
     void afficherVisa(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/visaManagement/afficherVisa.fxml"));
+            String idUser = UserSession.getInstance().getUser().getId(); // ✅ Récupération de l'UUID de l'utilisateur connecté
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/visaManagement/affichervisauser.fxml"));
             Parent root = loader.load();
+
+            // ✅ Charger uniquement les documents de cet utilisateur
+            AfficherVisaUser controller = loader.getController();
+            controller.afficherVisasParUtilisateur(idUser);
 
             Stage stage = (Stage) typeDocField.getScene().getWindow();
             stage.setScene(new Scene(root));
-            stage.setTitle("Liste des Visas");
+            stage.setTitle("Liste de mes Visas");
             stage.show();
         } catch (IOException e) {
-            showAlert("Erreur", "Erreur lors du chargement de la page afficherVisa : " + e.getMessage());
+            showAlert("Erreur", "Erreur lors du chargement de la page afficherVisauser : " + e.getMessage());
         }
     }
 
-    // Vérifie si le fichier est un .txt ou un .pdf
     private boolean isValidFile(String filePath) {
         return filePath.endsWith(".txt") || filePath.endsWith(".pdf");
     }
 
-    // Vérifie si le lien de paiement commence par "https://"
     private boolean isValidHttpsLink(String link) {
         return link.startsWith("https://");
     }
 
-    // Méthode pour afficher une alerte
     private void showAlert(String title, String content) {
         showAlert(title, content, Alert.AlertType.ERROR);
     }

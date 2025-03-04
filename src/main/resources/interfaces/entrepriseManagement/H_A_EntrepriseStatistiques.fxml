@@ -8,21 +8,70 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane fx:id="statsPage" prefHeight="700.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entrepriseManagement.admin.EntrepriseStatistiquesController">
+<AnchorPane fx:id="statsPage" prefHeight="700.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.entrepriseManagement.admin.EntrepriseStatistiquesController"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
 
-    <Label fx:id="totalEntreprisesLabel" layoutX="50" layoutY="20" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Total Entreprises: 0" />
+    <!-- Total Entreprises Label -->
+    <Label fx:id="totalEntreprisesLabel" layoutX="50" layoutY="20"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+           text="📊 Total Entreprises: 0" />
 
-    <PieChart fx:id="entrepriseBySectorChart" layoutX="50" layoutY="70" prefHeight="300" prefWidth="400" />
+    <!-- Pie Chart (Entreprises by Sector) -->
+    <PieChart fx:id="entrepriseBySectorChart" layoutX="50" layoutY="70" prefHeight="300" prefWidth="400"
+              style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
+        <style>
+            .chart-pie-label {
+            -fx-fill: white;
+            -fx-font-weight: bold;
+            }
+            .default-color0.chart-pie {
+            -fx-pie-color: #5c24a1;  /* Dark Purple */
+            }
+            .default-color1.chart-pie {
+            -fx-pie-color: #7749b0;  /* Medium Purple */
+            }
+            .default-color2.chart-pie {
+            -fx-pie-color: #a385d1;  /* Light Purple */
+            }
+            .default-color3.chart-pie {
+            -fx-pie-color: #e4dbef;  /* Soft Lilac */
+            }
+        </style>
+    </PieChart>
 
-    <BarChart fx:id="entrepriseOffersChart" layoutX="500" layoutY="70" prefHeight="300" prefWidth="400">
+    <!-- Bar Chart (Entreprises & Offers) -->
+    <BarChart fx:id="entrepriseOffersChart" layoutX="500" layoutY="70" prefHeight="300" prefWidth="400"
+              style="-fx-border-color: #7749b0; -fx-border-radius: 10px;">
         <xAxis>
-            <CategoryAxis label="Entreprises" />
+            <CategoryAxis label="📌 Entreprises" style="-fx-tick-label-fill: #5c24a1;" />
         </xAxis>
         <yAxis>
-            <NumberAxis label="Nombre d'offres" />
+            <NumberAxis label="📈 Nombre d'offres" style="-fx-tick-label-fill: #7749b0;" />
         </yAxis>
+        <style>
+            .chart-bar {
+            -fx-bar-fill: #5c24a1; /* Ensures all bars follow this color */
+            }
+            .default-color0.chart-bar {
+            -fx-bar-fill: #5c24a1; /* Dark Purple */
+            }
+            .default-color1.chart-bar {
+            -fx-bar-fill: #7749b0; /* Medium Purple */
+            }
+            .default-color2.chart-bar {
+            -fx-bar-fill: #a385d1; /* Light Purple */
+            }
+        </style>
     </BarChart>
 
     <!-- Retour Button -->
-    <Button fx:id="btnRetour" layoutX="455.0" layoutY="659.0" onAction="#handleRetour" prefHeight="26.0" prefWidth="90.0" text="Retour" />
+    <Button fx:id="btnRetour" layoutX="455.0" layoutY="659.0" onAction="#handleRetour" prefHeight="26.0" prefWidth="100.0"
+            text="⬅ Retour"
+            style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                   -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                   -fx-padding: 8px 16px; -fx-background-radius: 10px;
+                   -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
 </AnchorPane>

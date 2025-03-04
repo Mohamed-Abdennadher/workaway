@@ -1,20 +1,22 @@
 package controllers.candidatureManagement.representative;
 
 import entities.Candidature;
+import entities.User;
+import entities.UserSession;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.FileChooser;
-import javafx.stage.Stage;
 import service.ServiceCandidature;
+import utils.UI.SceneSwitch;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.sql.SQLException;
 
 public class ajouterCandidature {
 
@@ -24,8 +26,21 @@ public class ajouterCandidature {
     @FXML
     private TextField filePathField;
 
+    @FXML
+    private Button ajouterButton;
+
+    @FXML
+    private AnchorPane rootPane;
+
     private File selectedFile;
     private final ServiceCandidature serviceCandidature = new ServiceCandidature();
+    private final User loggedInUser = UserSession.getInstance().getUser();
+    private int offerId; // ✅ Store the offer ID to track application
+
+    // ✅ Set offer ID before opening this form
+    public void setOfferId(int offerId) {
+        this.offerId = offerId;
+    }
 
     @FXML
     void chooseFile(ActionEvent event) {
@@ -34,7 +49,7 @@ public class ajouterCandidature {
         fileChooser.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("Documents", "*.pdf", "*.docx", "*.txt")
         );
-        selectedFile = fileChooser.showOpenDialog(new Stage());
+        selectedFile = fileChooser.showOpenDialog(null);
 
         if (selectedFile != null) {
             filePathField.setText(selectedFile.getAbsolutePath());
@@ -44,49 +59,46 @@ public class ajouterCandidature {
     @FXML
     void ajouterCandidature(ActionEvent event) {
         if (!validateInput()) {
-            return; // Stop execution if validation fails
+            return;
         }
 
         try {
             int idCv = Integer.parseInt(idCvField.getText());
             byte[] fileContent = Files.readAllBytes(selectedFile.toPath());
-            Candidature candidature = new Candidature(idCv, fileContent);
-            serviceCandidature.ajouter(candidature);
-            showAlert(Alert.AlertType.INFORMATION, "Succès", "Candidature ajoutée avec succès !");
 
-            // Redirection vers afficherCandidature.fxml
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/interfaces/candidatureManagement/afficherCandidature.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) idCvField.getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Liste des Candidatures");
-            stage.show();
-        } catch (IOException e) {
-            showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors du chargement de la page : " + e.getMessage());
+            // ✅ Get the user ID (String)
+            String userId = loggedInUser.getId();
+
+            // ✅ Save the candidature with user ID
+            Candidature candidature = new Candidature(userId, idCv, fileContent);
+            serviceCandidature.ajouter(candidature);
+
+            // ✅ Now allow user to join the offer
+            serviceCandidature.joinOffer(userId, offerId);
+
+            showAlert(Alert.AlertType.INFORMATION, "Succès", "Candidature ajoutée avec succès !");
+            ajouterButton.setDisable(true);
+            ajouterButton.setText("Déjà postulé");
+
+            // ✅ Redirect to applied offers list
+            SceneSwitch.switchScene(rootPane, "/interfaces/offreManagement/I_A_UtilisateurOffres.fxml");
+
+        } catch (IOException | SQLException e) {
+            showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'ajout de la candidature : " + e.getMessage());
         }
     }
 
+
+
     @FXML
-    void annuler(ActionEvent event) {
-        showAlert(Alert.AlertType.INFORMATION, "Annulation", "Ajout annulé.");
+    void annuler(ActionEvent event) throws IOException {
+        // ✅ Ensure user is NOT added to the offer if they cancel
+        SceneSwitch.switchScene(rootPane, "/interfaces/offreManagement/I_A_UtilisateurOffres.fxml");
     }
 
     private boolean validateInput() {
-        String idText = idCvField.getText();
-
-        if (idText.isEmpty()) {
+        if (idCvField.getText().isEmpty()) {
             showAlert(Alert.AlertType.WARNING, "Validation", "Veuillez saisir l'ID du CV.");
-            return false;
-        }
-
-        try {
-            int id = Integer.parseInt(idText);
-            if (id <= 0) {
-                showAlert(Alert.AlertType.WARNING, "Validation", "L'ID du CV doit être un entier positif.");
-                return false;
-            }
-        } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.WARNING, "Validation", "L'ID du CV doit être un nombre valide.");
             return false;
         }
 

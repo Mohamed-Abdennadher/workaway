@@ -9,25 +9,28 @@ public class Visa {
     private Date dateUpload;
     private String lienPaiement;
     private String status;
+    private String idUser; // ✅ Correction : UUID sous forme de String
 
     // Constructeurs
     public Visa() {}
 
-    public Visa(String typeDoc, byte[] fichier, Date dateUpload, String lienPaiement, String status) {
+    public Visa(String typeDoc, byte[] fichier, Date dateUpload, String lienPaiement, String status, String idUser) {
         this.typeDoc = typeDoc;
         this.fichier = fichier;
         this.dateUpload = dateUpload;
         this.lienPaiement = lienPaiement;
         this.status = status;
+        this.idUser = idUser;
     }
 
-    public Visa(int idDoc, String typeDoc, byte[] fichier, Date dateUpload, String lienPaiement, String status) {
+    public Visa(int idDoc, String typeDoc, byte[] fichier, Date dateUpload, String lienPaiement, String status, String idUser) {
         this.idDoc = idDoc;
         this.typeDoc = typeDoc;
         this.fichier = fichier;
         this.dateUpload = dateUpload;
         this.lienPaiement = lienPaiement;
         this.status = status;
+        this.idUser = idUser;
     }
 
     // Getters et Setters
@@ -48,4 +51,7 @@ public class Visa {
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+
+    public String getIdUser() { return idUser; }
+    public void setIdUser(String idUser) { this.idUser = idUser; }
 }

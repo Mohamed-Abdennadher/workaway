@@ -51,7 +51,7 @@
          <font>
             <Font size="15.0" />
          </font></Hyperlink>
-      <StackPane fx:id="continueRegisterBTN" layoutX="301.0" layoutY="342.0" onMousePressed="#onContinueRegistelClick">
+      <StackPane fx:id="continueRegisterBTN" layoutX="181.0" layoutY="324.0" onMousePressed="#onContinueRegistelClick">
          <children>
             <Rectangle arcHeight="5.0" fill="#865fc8" height="30.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-arc-width: 10; -fx-arc-height: 5;" width="30.0" />
             <ImageView fitHeight="9.0" fitWidth="12.0">

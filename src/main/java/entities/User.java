@@ -28,6 +28,7 @@ public class User {
     public List<Skill> getSkills() {
         return skills;
     }
+    private int offerId;
 
     public void setSkills(List<Skill> skills) {
         this.skills = skills;
@@ -187,6 +188,14 @@ public class User {
 
     public void setBio(String bio) {
         this.bio = bio;
+    }
+
+    public int getOfferId() {
+        return offerId;
+    }
+
+    public void setOfferId(int offerId) {
+        this.offerId = offerId;
     }
 
     @Override

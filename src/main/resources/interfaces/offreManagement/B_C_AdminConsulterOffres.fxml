@@ -8,21 +8,26 @@
 <AnchorPane fx:id="offfre" prefHeight="700.0" prefWidth="900.0"
             xmlns="http://javafx.com/javafx/23.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controllers.offreManagement.admin.AdminConsulterOffresController">
+            fx:controller="controllers.offreManagement.admin.AdminConsulterOffresController"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef);">
 
+    <VBox alignment="CENTER" layoutX="50.0" layoutY="50.0" prefHeight="600.0" prefWidth="800.0" spacing="15"
+          style="-fx-background-color: white; -fx-border-color: #5c24a1; -fx-border-radius: 15px;
+                 -fx-padding: 30px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
-    <VBox alignment="CENTER" layoutX="50.0" layoutY="50.0" prefHeight="600.0" prefWidth="800.0" spacing="10"
-          style="-fx-background-color: linear-gradient(to bottom, #ffffff, #e4dbef); -fx-border-radius: 10px; -fx-padding: 20px;">
+        <!-- Title -->
+        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+               text="📄 Offres de l'Entreprise (ADMIN)" />
 
-
-        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
-               text="Offres de l'Entreprise (ADMIN)" />
-
-
+        <!-- Container for Offers -->
         <VBox fx:id="offreContainer" spacing="10" />
 
-
-        <Button onAction="#handleRetour" styleClass="button-retour" text="Retour" />
+        <!-- Retour Button -->
+        <Button onAction="#handleRetour" text="⬅ Retour"
+                style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                       -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                       -fx-padding: 10px 20px; -fx-background-radius: 10px;
+                       -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
     </VBox>
 
 </AnchorPane>
