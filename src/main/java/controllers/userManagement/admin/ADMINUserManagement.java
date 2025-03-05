@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -76,6 +77,8 @@ public class ADMINUserManagement {
     @javafx.fxml.FXML
     private Label totalUsersOutput;
 
+    @FXML
+    private TextField searchField;
 
 
 
@@ -110,6 +113,10 @@ public class ADMINUserManagement {
                 totalUsersOutput.setText(String.valueOf(updatableUsersList.size()));
                 activeOutput.setText(String.valueOf(activeUsers));
             });
+            Platform.runLater(() -> {
+                searchField.textProperty().addListener((observable, oldValue, newValue) -> filterUsersByName(newValue, updatableUsersList));
+            });
+
         }).thenRun(() -> {
             loadingLabel.setVisible(false);
             loadingStack.setVisible(false);
@@ -118,6 +125,20 @@ public class ADMINUserManagement {
 
     }
 
+    private void filterUsersByName(String searchText, ObservableList<User> fullUserList) {
+        if (searchText == null || searchText.trim().isEmpty()) {
+            usersListView.setItems(fullUserList);
+            return;
+        }
+
+        String lowerCaseFilter = searchText.toLowerCase();
+
+        List<User> filteredUsers = fullUserList.stream()
+                .filter(user -> user.getName().toLowerCase().contains(lowerCaseFilter))
+                .toList();
+
+        usersListView.setItems(FXCollections.observableArrayList(filteredUsers));
+    }
 
 
     @javafx.fxml.FXML
@@ -141,7 +162,7 @@ public class ADMINUserManagement {
 
         Platform.runLater(()->{
             if (selectedUser != null) {
-                 showUserDetails(selectedUser);
+                showUserDetails(selectedUser);
             }
             else {
                 noUserSelectedLabel.setVisible(true);
@@ -200,13 +221,13 @@ public class ADMINUserManagement {
             System.out.println(confirm);
             if (confirm) {
 
-                    userService.disableUser(selectedUser, disableDateInput.getValue().atStartOfDay());
-                    Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle("Confirmation");
-                    alert.setHeaderText("user diabled until" + disableDateInput.getEditor().getText());
+                userService.disableUser(selectedUser, disableDateInput.getValue().atStartOfDay());
+                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                alert.setTitle("Confirmation");
+                alert.setHeaderText("user diabled until" + disableDateInput.getEditor().getText());
 
-                    nonDisabledPane.setVisible(false);
-                    userDisabledPane.setVisible(true);
+                nonDisabledPane.setVisible(false);
+                userDisabledPane.setVisible(true);
                 userDisabledPane.setVisible(true);
                 disabledOutput.setText(selectedUser.getTimeDisabled().toString());
 
@@ -223,10 +244,10 @@ public class ADMINUserManagement {
     public void onEnableBTNClick(ActionEvent actionEvent) {
         boolean confirm = ConfirmationDialog.confirm("Confirmation", "You are going to disable user" + selectedUser.getName(), "Yes");
         if (confirm) {
-                userService.enableUser(selectedUser);
-                System.out.println("enabled");
-                userDisabledPane.setVisible(false);
-                nonDisabledPane.setVisible(true);
+            userService.enableUser(selectedUser);
+            System.out.println("enabled");
+            userDisabledPane.setVisible(false);
+            nonDisabledPane.setVisible(true);
         }
 
     }

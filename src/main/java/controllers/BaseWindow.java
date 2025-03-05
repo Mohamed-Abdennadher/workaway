@@ -1,6 +1,7 @@
 package controllers;
 
 import controllers.auth.Parent_Login_SignUp;
+import controllers.entrepriseManagement.representative.RepresentantStatistiquesController;
 import entities.Offre;
 import entities.User;
 import controllers.entrepriseManagement.representative.RepresentantPageController;
@@ -131,6 +132,9 @@ public class BaseWindow {
             System.out.println("user works");
             SceneSwitch.addScene(mainRouter, "/interfaces/userManagement/HomePageUser.fxml");
             userVBox.setVisible(false);
+
+        }else{
+            RepresentantStatistiquesController repCont =SceneSwitch.addScene(mainRouter, "/interfaces/entrepriseManagement/representantStatistics.fxml");
         }
         System.out.println("nothing works");
 
@@ -280,7 +284,7 @@ public class BaseWindow {
             SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
         }
         if(user.getRoles().contains(Role.REPRESENTATIVE)){
-            SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
+            SceneSwitch.switchScene(mainRouter,"/interfaces/entrepriseManagement/representantStatistics.fxml");
         }
 
     }
