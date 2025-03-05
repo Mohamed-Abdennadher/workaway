@@ -1,67 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="732.0" prefWidth="1000"
-            style="-fx-background-color: linear-gradient(to bottom, #f4f6ff, #dedaf3);"
-            xmlns="http://javafx.com/javafx/17.0.2-ea"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controllers.visaManagement.user.afficherVisa">
+<AnchorPane prefHeight="732.0" prefWidth="1000" style="-fx-background-color: linear-gradient(to bottom, #f4f6ff, #dedaf3);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.visaManagement.user.afficherVisa">
 
-    <VBox alignment="TOP_CENTER" prefHeight="648.0" prefWidth="940.0" spacing="20"
-          AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30" AnchorPane.topAnchor="30">
+    <VBox alignment="TOP_CENTER" prefHeight="648.0" prefWidth="940.0" spacing="20" AnchorPane.leftAnchor="30" AnchorPane.rightAnchor="30" AnchorPane.topAnchor="30">
 
         <!-- Titre de la page -->
-        <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
-               text="🛂 Liste des Documents" />
+        <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="🛂 Liste des Documents" />
 
         <!-- Barre de filtre et tri -->
         <HBox alignment="CENTER_LEFT" spacing="15">
             <Label style="-fx-font-weight: bold;" text="📋 Filtrer par Type de Document:" />
-            <ComboBox fx:id="filterComboBox" onAction="#filtrerVisa"
-                      style="-fx-border-color: #865fc8; -fx-border-radius: 8px;" />
+            <ComboBox fx:id="filterComboBox" onAction="#filtrerVisa" style="-fx-border-color: #865fc8; -fx-border-radius: 8px;" />
 
-            <Button onAction="#sortByDate"
-                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"
-                    text="🔽 Trier par Date" />
+            <Button onAction="#sortByDate" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;" text="🔽 Trier par Date" />
         </HBox>
 
         <HBox alignment="TOP_CENTER" spacing="20">
 
             <!-- TableView pour afficher la liste des documents -->
-            <TableView fx:id="tableView" prefWidth="600"
-                       style="-fx-border-color: #865fc8; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+            <TableView fx:id="tableView" prefWidth="600" style="-fx-border-color: #865fc8; -fx-border-radius: 8px; -fx-background-radius: 8px;">
                 <columns>
                     <TableColumn fx:id="idColumn" prefWidth="50" text="🔑 ID" />
-                    <TableColumn fx:id="typeDocColumn" prefWidth="150" text="📄 Type Doc" />
-                    <TableColumn fx:id="lienPaiementColumn" prefWidth="200" text="💳 Lien Paiement" />
-                    <TableColumn fx:id="dateUploadColumn" prefWidth="120" text="🗓️ Date Upload" />
-                    <TableColumn fx:id="statusColumn" prefWidth="120" text="📌 Statut" />
+                    <TableColumn fx:id="typeDocColumn" prefWidth="85.5999755859375" text="📄 Type Doc" />
+                    <TableColumn fx:id="lienPaiementColumn" prefWidth="189.60000610351562" text="💳 Lien Paiement" />
+                    <TableColumn fx:id="dateUploadColumn" prefWidth="125.60003662109375" text="🗓️ Date Upload" />
+                    <TableColumn fx:id="statusColumn" prefWidth="193.5999755859375" text="📌 Statut" />
                 </columns>
             </TableView>
 
             <VBox alignment="CENTER" spacing="10">
                 <!-- Section Statistiques -->
-                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
-                       text="📊 Statistiques par Type de Document" />
-                <ListView fx:id="statsListView" prefHeight="250" prefWidth="250"
-                          style="-fx-border-color: #865fc8; -fx-border-radius: 8px;" />
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="📊 Statistiques par Type de Document" />
+                <ListView fx:id="statsListView" prefHeight="250" prefWidth="250" style="-fx-border-color: #865fc8; -fx-border-radius: 8px;" />
             </VBox>
         </HBox>
 
         <HBox alignment="CENTER" spacing="20">
-            <Button fx:id="modifierButton" onAction="#modifierVisa"
-                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"
-                    text="✏ Modifier" />
+            <Button fx:id="modifierButton" onAction="#modifierVisa" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;" text="✏ Modifier" />
 
-            <Button fx:id="supprimerButton" onAction="#supprimerVisa"
-                    style="-fx-background-color: #7749b0; -fx-text-fill: white; -fx-border-radius: 8px;"
-                    text="🗑 Supprimer" />
+            <Button fx:id="supprimerButton" onAction="#supprimerVisa" style="-fx-background-color: #7749b0; -fx-text-fill: white; -fx-border-radius: 8px;" text="🗑 Supprimer" />
 
-            <Button fx:id="decisionButton" onAction="#ouvrirDecisionWindow"
-                    style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;"
-                    text="📝 Décision" />
+            <Button fx:id="decisionButton" onAction="#ouvrirDecisionWindow" style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;" text="📝 Décision" />
         </HBox>
 
     </VBox>

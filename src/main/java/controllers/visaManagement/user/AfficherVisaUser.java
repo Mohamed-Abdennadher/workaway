@@ -194,12 +194,12 @@ public class AfficherVisaUser {
 
         // If the visa is approved, show approval message instead of chart
         if (status.equals("approved")) {
-            processingTimeChart.setTitle("✅ This document is approved");
+            processingTimeChart.setTitle("✅ Ce document est apprové");
             return;
         }
         // If the visa is rejected, show rejection message instead of chart
         else if (status.equals("rejected")) {
-            processingTimeChart.setTitle("❌ This document is rejected");
+            processingTimeChart.setTitle("❌ Ce document est rejeté.");
             return;
         }
 
@@ -213,10 +213,10 @@ public class AfficherVisaUser {
         long elapsedDays = Duration.between(selectedVisa.getDateUpload().toInstant(), Instant.now()).toDays();
         long remainingDays = Math.max(0, avgDays - elapsedDays);
 
-        PieChart.Data elapsedData = new PieChart.Data("Elapsed Time", elapsedDays);
-        PieChart.Data remainingData = new PieChart.Data("Estimated Remaining", remainingDays);
+        PieChart.Data elapsedData = new PieChart.Data(" Temps écoulé ", elapsedDays);
+        PieChart.Data remainingData = new PieChart.Data(" Temps restant estimé ", remainingDays);
 
-        processingTimeChart.setTitle("📊 Prediction Stats");
+        processingTimeChart.setTitle("📊 Statistiques de prédiction");
         processingTimeChart.getData().addAll(elapsedData, remainingData);
     }
 

@@ -33,7 +33,6 @@ public class UserService implements CrudInterface<User> {
     }
 
 
-
     //CRUD
 
     @Override
@@ -306,7 +305,7 @@ public class UserService implements CrudInterface<User> {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-        return  representedEntreprises ;
+        return representedEntreprises;
     }
 
 
@@ -594,7 +593,6 @@ public class UserService implements CrudInterface<User> {
     }
 
 
-
     public boolean setUserSkills(User user, List<Skill> skills) {
         String sql = "Insert into user_skill (user_id,skill_id) values(?,?)";
         for (Skill skill : skills) {
@@ -823,5 +821,4 @@ public class UserService implements CrudInterface<User> {
         }
         return statusCounts;
     }
-
 }

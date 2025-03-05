@@ -1,35 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="500.0" prefWidth="755.0"
-            xmlns="http://javafx.com/javafx/23.0.1"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controllers.entretienManagement.AdminController"
-            style="-fx-background-color: linear-gradient(to bottom, #f4f6ff, #dedaf3);">
+<AnchorPane prefHeight="500.0" prefWidth="755.0" style="-fx-background-color: linear-gradient(to bottom, #f4f6ff, #dedaf3);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entretienManagement.AdminController">
 
-    <Label layoutX="20" layoutY="20" text="📋 Liste de tous les Entretiens (Admin)"
-           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+    <Label layoutX="20" layoutY="20" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="📋 Liste de tous les Entretiens " />
 
     <!-- Search Field -->
-    <TextField fx:id="searchField" layoutX="20" layoutY="50" prefWidth="250.0" promptText="🔍 Rechercher (Nom ou Entreprise)"
-               style="-fx-border-color: #5c24a1; -fx-border-radius: 8px; -fx-padding: 8px;" />
+    <TextField fx:id="searchField" layoutX="20" layoutY="50" prefHeight="43.0" prefWidth="316.0" promptText="🔍 Rechercher (Nom ou Entreprise)" style="-fx-border-color: #5c24a1; -fx-border-radius: 8px; -fx-padding: 8px;" />
 
     <!-- Sorting ComboBox -->
-    <ComboBox fx:id="sortComboBox" layoutX="290" layoutY="50" prefWidth="200.0" promptText="📅 Trier par Date"
-              style="-fx-border-color: #7749b0; -fx-border-radius: 8px; -fx-padding: 8px;" />
+    <ComboBox fx:id="sortComboBox" layoutX="421.0" layoutY="50.0" prefHeight="43.0" prefWidth="306.0" promptText="📅 Trier par Date" style="-fx-border-color: #7749b0; -fx-border-radius: 8px; -fx-padding: 8px;" />
 
-    <ListView fx:id="entretienListView" layoutX="20" layoutY="90" prefHeight="300" prefWidth="714.0"
-              style="-fx-border-color: #5c24a1; -fx-border-radius: 8px; -fx-background-radius: 8px;" />
+    <ListView fx:id="entretienListView" layoutX="20.0" layoutY="113.0" prefHeight="300" prefWidth="714.0" style="-fx-border-color: #5c24a1; -fx-border-radius: 8px; -fx-background-radius: 8px;" />
 
-    <Button fx:id="refreshButton" layoutX="320.0" layoutY="410.0" onAction="#loadAllEntretiens" text="🔄 Actualiser"
-            style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
-                   -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 8px;
-                   -fx-padding: 10px 20px; -fx-background-radius: 10px;
-                   -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+    <Button fx:id="refreshButton" layoutX="318.0" layoutY="432.0" onAction="#loadAllEntretiens" style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);                    -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 8px;                    -fx-padding: 10px 20px; -fx-background-radius: 10px;                    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="🔄 Actualiser" />
 </AnchorPane>

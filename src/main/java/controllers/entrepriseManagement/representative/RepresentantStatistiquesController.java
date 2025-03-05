@@ -40,8 +40,6 @@ public class RepresentantStatistiquesController {
     private final EntrepriseService entrepriseService = new EntrepriseService();
     private Entreprise entreprise;
 
-
-
     @FXML
     public void initialize() {
         User loggedInUser = UserSession.getInstance().getUser();
@@ -53,8 +51,6 @@ public class RepresentantStatistiquesController {
         } else {
             System.out.println("❌ No entreprise found for this representative.");
         }
-
-
     }
 
     private void loadRepresentativeStats() {

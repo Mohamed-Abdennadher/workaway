@@ -1,31 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
-<?import javafx.scene.chart.PieChart?>
 
-<AnchorPane fx:id="offreDetailsPagee" prefHeight="700.0" prefWidth="900.0"
-            xmlns="http://javafx.com/javafx/23.0.1"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controllers.offreManagement.user.OffreDetailsController"
-            style="-fx-background-color: #f4f6ff;">
+<AnchorPane fx:id="offreDetailsPagee" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: #f4f6ff;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.offreManagement.user.OffreDetailsController">
 
-    <VBox fx:id="offreDetailsPage" alignment="CENTER" layoutX="50.0" layoutY="30.0"
-          prefHeight="640.0" prefWidth="800.0" spacing="15"
-          style="-fx-background-color: white; -fx-border-color: #865fc8;
-                 -fx-border-radius: 15px; -fx-padding: 30px;
-                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
+    <VBox fx:id="offreDetailsPage" alignment="CENTER" layoutX="50.0" layoutY="30.0" prefHeight="640.0" prefWidth="800.0" spacing="15" style="-fx-background-color: white; -fx-border-color: #865fc8;                  -fx-border-radius: 15px; -fx-padding: 30px;                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
         <!-- Title -->
-        <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #865fc8;"
-               text="📄 Détails de l'Offre Admin" />
+        <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #865fc8;" text="📄 Détails d'Offre" />
 
         <!-- Offre Details -->
-        <VBox spacing="5" alignment="CENTER_LEFT">
+        <VBox alignment="CENTER_LEFT" spacing="5">
             <Label fx:id="labelTitre" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #865fc8;" text="📌 Titre: " />
             <Label fx:id="labelDescription" style="-fx-font-size: 14px; -fx-text-fill: #865fc8;" text="📝 Description: " />
             <Label fx:id="labelSalaire" style="-fx-font-size: 14px; -fx-text-fill: #865fc8;" text="💰 Salaire: " />
@@ -38,11 +28,9 @@
         </VBox>
 
         <!-- Statistique d'utilisateurs -->
-        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #865fc8;"
-               text="📊 Statistique d'utilisateurs ayant postulé" />
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #865fc8;" text="📊 Statistique d'utilisateurs ayant postulé l'offre" />
 
-        <PieChart fx:id="offreUserStatsChart" layoutX="250" layoutY="400" prefHeight="250" prefWidth="500"
-                  style="-fx-border-color: #865fc8; -fx-border-radius: 10px;">
+        <PieChart fx:id="offreUserStatsChart" layoutX="250" layoutY="400" prefHeight="250" prefWidth="500" style="-fx-border-color: #865fc8; -fx-border-radius: 10px;">
             <style>
                 .default-color0.chart-pie { -fx-pie-color: #865fc8; }
                 .default-color1.chart-pie { -fx-pie-color: #a385d1; }
@@ -52,39 +40,20 @@
         </PieChart>
 
         <!-- Users List -->
-        <VBox fx:id="userListContainer" spacing="8" alignment="CENTER" prefWidth="780.0"
-              style="-fx-padding: 10px;">
-            <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #865fc8;"
-                   text="📌 Utilisateurs ayant postulé :" />
-            <VBox fx:id="userApplications" spacing="5" alignment="CENTER_LEFT"
-                  style="-fx-background-color: #f4f6ff; -fx-border-color: #865fc8;
-                         -fx-border-radius: 5px; -fx-padding: 10px; -fx-pref-width: 750;">
+        <VBox fx:id="userListContainer" alignment="CENTER" prefWidth="780.0" spacing="8" style="-fx-padding: 10px;">
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #865fc8;" text="📌 Utilisateurs ayant postulé :" />
+            <VBox fx:id="userApplications" alignment="CENTER_LEFT" spacing="5" style="-fx-background-color: #f4f6ff; -fx-border-color: #865fc8;                          -fx-border-radius: 5px; -fx-padding: 10px; -fx-pref-width: 750;">
                 <!-- User entries will be dynamically added here -->
             </VBox>
         </VBox>
 
         <!-- Action Buttons -->
         <HBox alignment="CENTER" spacing="15">
-            <Button fx:id="modifierButton" onAction="#modifierOffre"
-                    text="✏ Modifier"
-                    style="-fx-background-color: #865fc8;
-                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
-                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
-                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+            <Button fx:id="modifierButton" onAction="#modifierOffre" style="-fx-background-color: #865fc8;                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;                            -fx-padding: 12px 24px; -fx-background-radius: 10px;                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="✏ Modifier" />
 
-            <Button fx:id="supprimerButton" onAction="#supprimerOffre"
-                    text="🗑 Supprimer"
-                    style="-fx-background-color: #865fc8;
-                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
-                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
-                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+            <Button fx:id="supprimerButton" onAction="#supprimerOffre" style="-fx-background-color: #865fc8;                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;                            -fx-padding: 12px 24px; -fx-background-radius: 10px;                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="🗑 Supprimer" />
 
-            <Button fx:id="goBackButton" onAction="#goBack"
-                    text="⬅ Retour"
-                    style="-fx-background-color: #865fc8;
-                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
-                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
-                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+            <Button fx:id="goBackButton" onAction="#goBack" style="-fx-background-color: #865fc8;                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;                            -fx-padding: 12px 24px; -fx-background-radius: 10px;                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="⬅ Retour" />
         </HBox>
 
     </VBox>

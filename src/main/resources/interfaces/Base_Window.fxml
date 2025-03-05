@@ -22,8 +22,8 @@
             <Button fx:id="ButtonEvent_0" layoutX="47.0" layoutY="288.0" mnemonicParsing="false" onAction="#GoEvent_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Les Evenements" />
             <Button fx:id="ButtonFormation_0" layoutX="47.0" layoutY="361.0" mnemonicParsing="false" onAction="#GoFormation_0" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="les Formations" />
             <Button fx:id="gestionEtrepriseBTN" layoutX="47.0" layoutY="224.0" mnemonicParsing="false" onAction="#onGestionEntrepriseClick" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Gestion Entreprises &amp; Offres" />
-            <Button fx:id="ButtonVisa" layoutX="49.0" layoutY="428.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Vos document" />
-            <Button fx:id="buttonCV" layoutX="47.0" layoutY="632.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Vos cv" />
+            <Button fx:id="ButtonVisa" layoutX="49.0" layoutY="428.0" mnemonicParsing="false" onAction="#Go_visa" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Document" />
+            <Button fx:id="buttonCV" layoutX="47.0" layoutY="632.0" mnemonicParsing="false" onAction="#Go_cv" prefHeight="37.0" prefWidth="151.0" style="-fx-background-color: white;" text="Candidature ( CV )" />
             <Button fx:id="ButtonCalendar" layoutX="49.0" layoutY="498.0" mnemonicParsing="false" onAction="#Go_Calendar" prefHeight="37.0" prefWidth="148.0" style="-fx-background-color: white;" text="Calendar" />
             <HBox fx:id="logOutBTN" layoutX="47.0" layoutY="710.0" onMouseReleased="#onLogOutBTNClick" prefHeight="24.0" prefWidth="87.0">
                <children>

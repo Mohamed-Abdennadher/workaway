@@ -1,31 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.control.Label?>
+
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox spacing="20" alignment="CENTER"
-      xmlns="http://javafx.com/javafx/23.0.1"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="controllers.visaManagement.admin.decisionVisa"
-      style="-fx-background-color: linear-gradient(to bottom, #f4f6ff, #dedaf3);"
-      prefWidth="550" prefHeight="550">
+<VBox alignment="CENTER" prefHeight="550" prefWidth="550" spacing="20" style="-fx-background-color: linear-gradient(to bottom, #f4f6ff, #dedaf3);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.visaManagement.admin.decisionVisa">
 
-    <Label text="📝 Prendre une Décision"
-           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
+    <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="📝 Prendre une Décision" />
 
-    <HBox spacing="30" alignment="CENTER">
-        <Button fx:id="approveButton" text="✔ APPROVED" onAction="#approuverVisa"
-                style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
-                       -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;
-                       -fx-padding: 12px 24px; -fx-background-radius: 10px;
-                       -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+    <HBox alignment="CENTER" spacing="30">
+        <Button fx:id="approveButton" onAction="#approuverVisa" style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);                        -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;                        -fx-padding: 12px 24px; -fx-background-radius: 10px;                        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="✔ Accepter" />
 
-        <Button fx:id="rejectButton" text="✖ REJECTED" onAction="#rejeterVisa"
-                style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);
-                       -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;
-                       -fx-padding: 12px 24px; -fx-background-radius: 10px;
-                       -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+        <Button fx:id="rejectButton" onAction="#rejeterVisa" style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);                        -fx-text-fill: white; -fx-border-radius: 8px; -fx-font-weight: bold;                        -fx-padding: 12px 24px; -fx-background-radius: 10px;                        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="✖ Rejeter" />
     </HBox>
 
 </VBox>

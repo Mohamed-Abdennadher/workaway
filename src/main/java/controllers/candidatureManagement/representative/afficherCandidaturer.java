@@ -23,7 +23,7 @@ public class afficherCandidaturer {
     private ListView<String> listViewCandidatures;
 
     @FXML
-    private Button btnModifier, btnSupprimer, btnAccueil, btnAjouter, btnTrier;
+    private Button btnModifier, btnSupprimer, btnAjouter, btnTrier;
 
     private final ServiceCandidature serviceCandidature = new ServiceCandidature();
     private final ObservableList<String> candidatureList = FXCollections.observableArrayList();
