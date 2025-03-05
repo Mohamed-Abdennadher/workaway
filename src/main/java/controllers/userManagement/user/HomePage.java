@@ -71,41 +71,40 @@ public class HomePage {
 
         CompletableFuture.runAsync(() ->{
 
-                    List<PostOfferCard> feed= userFeedService.fetchFeedByUser(UserSession.getInstance().getUser());
-                    System.out.println(feed);
-                    // Use Platform.runLater to ensure UI update happens on the JavaFX Application Thread
-                    Platform.runLater(() -> {
-                        FeedPage.getChildren().clear();
-                        // Clear the old feed from the UI before displaying new one
-                        if (!feed.isEmpty()) {
-                            for (PostOfferCard postOffer : feed) {
-                                PostCard postcard = SceneSwitch.addScene(FeedPage,"/interfaces/UI/PostCard.fxml");
-                                assert postcard != null;
-                                postcard.setEntEmail(postOffer.getEntrepriseName());
-                                postcard.setTitle(postOffer.getTitle());
-                                postcard.setDescription(postOffer.getDescription());
-                                postcard.setPostDate(postOffer.getDatePub().toString());
-                                postcard.setEntName(postOffer.getEntrepriseName());
-                            }
-                        } else {
-                            Label label = new Label("Follow some Entreprises that interest you to get their latest events and job offers... ");
-                            label.setWrapText(true);
-                            FeedPage.getChildren().add(label);
-                        }
+            List<PostOfferCard> feed= userFeedService.fetchFeedByUser(UserSession.getInstance().getUser());
+            System.out.println(feed);
+            // Use Platform.runLater to ensure UI update happens on the JavaFX Application Thread
+            Platform.runLater(() -> {
+                FeedPage.getChildren().clear();
+                // Clear the old feed from the UI before displaying new one
+                if (!feed.isEmpty()) {
+                    for (PostOfferCard postOffer : feed) {
+                        PostCard postcard = SceneSwitch.addScene(FeedPage,"/interfaces/UI/PostCard.fxml");
+                        assert postcard != null;
+                        postcard.setEntEmail(postOffer.getEntrepriseName());
+                        postcard.setTitle(postOffer.getTitle());
+                        postcard.setDescription(postOffer.getDescription());
+                        postcard.setPostDate(postOffer.getDatePub().toString());
+                        postcard.setEntName(postOffer.getEntrepriseName());
+                    }
+                } else {
+                    Label label = new Label("Follow some Entreprises that interest you to get their latest events and job offers... ");
+                    label.setWrapText(true);
+                    FeedPage.getChildren().add(label);
+                }
 
-                        // Hide the loading spinner once data is loaded
-                        loadingStack.setVisible(false);
-                    });
-                });
+                // Hide the loading spinner once data is loaded
+                loadingStack.setVisible(false);
+            });
+        });
 
 
-        }
+    }
 
     @javafx.fxml.FXML
 
 
     public void onFollowBTNClick(ActionEvent actionEvent) throws IOException {
-        //SceneSwitch.switchScene((Pane) homePage.getParent(), "/interfaces/entrepriseManagement/B_A_AdminPage.fxml");
+        SceneSwitch.switchScene((Pane) homePage.getParent(), "/interfaces/entrepriseManagement/B_A_UserPage.fxml");
     }
 }
-

@@ -276,7 +276,13 @@ public class BaseWindow {
 
     @FXML
     public void onHomeClick(Event event) throws IOException {
-        SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
+        if (user.getRoles().contains(Role.USER)){
+            SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
+        }
+        if(user.getRoles().contains(Role.REPRESENTATIVE)){
+            SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
+        }
+
     }
 
 

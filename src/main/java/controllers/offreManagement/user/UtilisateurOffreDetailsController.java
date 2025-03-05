@@ -29,6 +29,8 @@ public class UtilisateurOffreDetailsController {
     @FXML
     private AnchorPane rootPane;
 
+    private String previousPage;
+
     private final OfferService offerService = new OfferService();
     private final User loggedInUser = UserSession.getInstance().getUser();
 
@@ -85,9 +87,18 @@ public class UtilisateurOffreDetailsController {
     private void updateJoinButton() {
         joinButton.setText(isJoined ? "Unjoin" : "Join");
     }
+    @FXML
+    public void setPreviousPage(String previousPage) {
+        this.previousPage = previousPage;
+    }
 
     @FXML
     private void goBack() throws IOException {
-        SceneSwitch.switchScene(rootPane, "/interfaces/offreManagement/I_A_UtilisateurOffres.fxml");
+        if (previousPage != null) {
+            SceneSwitch.switchScene(rootPane, previousPage); // Return to the stored page
+        } else {
+            SceneSwitch.switchScene(rootPane, "/interfaces/offreManagement/I_A_UtilisateurOffres.fxml"); // Default fallback
+        }
     }
+
 }
