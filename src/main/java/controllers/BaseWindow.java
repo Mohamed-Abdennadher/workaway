@@ -284,7 +284,8 @@ public class BaseWindow {
             SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
         }
         if(user.getRoles().contains(Role.REPRESENTATIVE)){
-            SceneSwitch.switchScene(mainRouter,"/interfaces/entrepriseManagement/representantStatistics.fxml");
+            RepresentantStatistiquesController repCont =SceneSwitch.addScene(mainRouter, "/interfaces/entrepriseManagement/representantStatistics.fxml");
+
         }
 
     }

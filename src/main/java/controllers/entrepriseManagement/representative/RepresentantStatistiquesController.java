@@ -4,7 +4,6 @@ import entities.Entreprise;
 import entities.Offre;
 import entities.User;
 import entities.UserSession;
-import enums.Role;
 import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.PieChart;
@@ -55,9 +54,7 @@ public class RepresentantStatistiquesController {
             System.out.println("❌ No entreprise found for this representative.");
         }
 
-        if (UserSession.getInstance().getUser().getRoles().contains(Role.REPRESENTATIVE)) {
-            btnRetour.setVisible(false);
-        }
+
     }
 
     private void loadRepresentativeStats() {
