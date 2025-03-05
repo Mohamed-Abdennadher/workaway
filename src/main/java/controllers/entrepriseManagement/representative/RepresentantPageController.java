@@ -15,6 +15,7 @@ import javafx.scene.Scene;
 import service.EntrepriseService;
 import utils.UI.SceneSwitch;
 
+import java.awt.event.ActionEvent;
 import java.io.IOException;
 
 
@@ -24,7 +25,7 @@ public class RepresentantPageController {
     private Label labelNomEntreprise;
 
     @FXML
-    private Button consulterOffreButton;
+    private Button consulterOffreButton, btnStatistiques;  // ✅ Added statistics button;
 
     private Entreprise entreprise;
     @FXML
@@ -144,7 +145,20 @@ public class RepresentantPageController {
         }
     }
 
+    @FXML
+    private void handleStatistics() {
+        try {
+            System.out.println("📊 Opening F_E_RepresentantStatistiques.fxml...");
 
+            SceneSwitch.switchScene(rootPane, "/interfaces/entrepriseManagement/representantStatistics.fxml");
+
+            System.out.println("✅ Statistics page opened!");
+
+        } catch (IOException e) {
+            System.out.println("❌ Error: Could not load representantStatistics.fxml!");
+            e.printStackTrace();
+        }
+    }
 
 
 }

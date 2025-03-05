@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane fx:id="statsPage" prefHeight="700.0" prefWidth="1000.0"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #dedaf3);"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.entrepriseManagement.representative.RepresentantStatistiquesController">
+
+    <!-- Titre -->
+    <Label layoutX="50" layoutY="20" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+           text="📊 Aperçu des Statistiques de l'Entreprise" />
+
+    <!-- Description -->
+    <Label layoutX="50" layoutY="50" style="-fx-font-size: 14px; -fx-text-fill: #5c24a1;"
+           text="Ce tableau de bord fournit des informations sur vos offres d'emploi et les candidatures des utilisateurs." />
+
+    <!-- Nombre total d'offres -->
+    <Label fx:id="totalOffresLabel" layoutX="50.0" layoutY="88.0"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+           text="📊 Nombre total d'offres : 0" />
+
+    <!-- Titre du diagramme circulaire -->
+    <Label layoutX="75.0" layoutY="148.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+           text="📈 Répartition des candidatures par statut" />
+
+    <!-- Description du diagramme circulaire -->
+    <Label layoutX="14.0" layoutY="177.0" prefHeight="18.0" prefWidth="510.0"
+           style="-fx-font-size: 12px; -fx-text-fill: #7749b0;"
+           text="Ce graphique montre la répartition des candidatures par statut. (Accepté, Rejeté, En attente)." />
+
+    <!-- Diagramme circulaire (Candidatures par statut) -->
+    <PieChart fx:id="applicationsByStatusChart" layoutX="50.0" layoutY="213.0" prefHeight="300" prefWidth="400"
+              style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;" />
+
+    <!-- Titre du diagramme en barres -->
+    <Label layoutX="587.0" layoutY="148.0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;"
+           text="📊 Offres d'emploi et candidatures" />
+
+    <!-- Description du diagramme en barres -->
+    <Label layoutX="545.0" layoutY="178.0" style="-fx-font-size: 12px; -fx-text-fill: #7749b0;"
+           text="Ce graphique montre le nombre de candidats par offre d'emploi." />
+
+    <!-- Diagramme en barres (Offres et candidatures) -->
+    <BarChart fx:id="offersApplicationsChart" layoutX="517.0" layoutY="213.0" prefHeight="300" prefWidth="400"
+              style="-fx-border-color: #5c24a1; -fx-border-radius: 10px;">
+        <xAxis>
+            <CategoryAxis label="📌 Offres d'emploi" style="-fx-tick-label-fill: #5c24a1;" />
+        </xAxis>
+        <yAxis>
+            <NumberAxis label="📈 Candidatures" style="-fx-tick-label-fill: #5c24a1;" />
+        </yAxis>
+    </BarChart>
+
+    <!-- Bouton de retour -->
+    <Button fx:id="btnRetour" layoutX="450.0" layoutY="633.0" onAction="#handleRetour" prefHeight="26.0" prefWidth="100.0"
+            style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);
+                   -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
+                   -fx-padding: 8px 16px; -fx-background-radius: 10px;
+                   -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);"
+            text="⬅ Retour" />
+</AnchorPane>

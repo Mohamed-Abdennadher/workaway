@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -76,6 +77,8 @@ public class ADMINUserManagement {
     @javafx.fxml.FXML
     private Label totalUsersOutput;
 
+    @FXML
+    private TextField searchField;
 
 
 
@@ -110,6 +113,10 @@ public class ADMINUserManagement {
                 totalUsersOutput.setText(String.valueOf(updatableUsersList.size()));
                 activeOutput.setText(String.valueOf(activeUsers));
             });
+            Platform.runLater(() -> {
+                searchField.textProperty().addListener((observable, oldValue, newValue) -> filterUsersByName(newValue, updatableUsersList));
+            });
+
         }).thenRun(() -> {
             loadingLabel.setVisible(false);
             loadingStack.setVisible(false);
@@ -118,6 +125,20 @@ public class ADMINUserManagement {
 
     }
 
+    private void filterUsersByName(String searchText, ObservableList<User> fullUserList) {
+        if (searchText == null || searchText.trim().isEmpty()) {
+            usersListView.setItems(fullUserList);
+            return;
+        }
+
+        String lowerCaseFilter = searchText.toLowerCase();
+
+        List<User> filteredUsers = fullUserList.stream()
+                .filter(user -> user.getName().toLowerCase().contains(lowerCaseFilter))
+                .toList();
+
+        usersListView.setItems(FXCollections.observableArrayList(filteredUsers));
+    }
 
 
     @javafx.fxml.FXML

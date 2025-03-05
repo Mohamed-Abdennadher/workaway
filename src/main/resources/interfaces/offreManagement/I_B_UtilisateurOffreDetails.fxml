@@ -1,48 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane fx:id="rootPane" prefWidth="900.0" prefHeight="700.0"
-            style="-fx-background-color: #f4f6ff;"
-            xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controllers.offreManagement.user.UtilisateurOffreDetailsController">
+<AnchorPane fx:id="rootPane" prefHeight="700.0" prefWidth="900.0" style="-fx-background-color: #f4f6ff;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.offreManagement.user.UtilisateurOffreDetailsController">
 
-    <VBox alignment="CENTER" layoutX="50.0" layoutY="30.0" prefHeight="640.0" prefWidth="800.0" spacing="20"
-          style="-fx-background-color: white; -fx-border-color: #865fc8;
-                 -fx-border-radius: 15px; -fx-padding: 30px;
-                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
+    <VBox alignment="CENTER" layoutX="50.0" layoutY="30.0" prefHeight="640.0" prefWidth="800.0" spacing="20" style="-fx-background-color: white; -fx-border-color: #865fc8;                  -fx-border-radius: 15px; -fx-padding: 30px;                  -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 4, 4);">
 
         <!-- Title -->
-        <Label text="📄 Détails de l'Offre"
-               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #865fc8;" />
+        <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #865fc8;" text="📄 Détails de l'Offre" />
 
         <!-- Offre Details -->
-        <VBox spacing="10" alignment="CENTER">
-            <Label fx:id="labelTitre" text="📌 Titre: " styleClass="label" />
-            <Label fx:id="labelDescription" text="📝 Description: " styleClass="label" />
-            <Label fx:id="labelSalaire" text="💰 Salaire: " styleClass="label" />
-            <Label fx:id="labelTypeContrat" text="📜 Type de Contrat: " styleClass="label" />
-            <Label fx:id="labelLocalisation" text="📍 Localisation: " styleClass="label" />
-            <Label fx:id="labelDatePub" text="📅 Publiée le: " styleClass="label" />
-            <Label fx:id="labelDateExp" text="⏳ Expire le: " styleClass="label" />
-            <Label fx:id="labelNbrEmployes" text="👥 Nombre d'employés requis: " styleClass="label" />
-            <Label fx:id="labelEntrepriseNom" text="🏢 Entreprise: " styleClass="label" />
+        <VBox alignment="CENTER" spacing="10">
+            <Label fx:id="labelTitre" styleClass="label" text="📌 Titre: " />
+            <Label fx:id="labelDescription" styleClass="label" text="📝 Description: " />
+            <Label fx:id="labelSalaire" styleClass="label" text="💰 Salaire: " />
+            <Label fx:id="labelTypeContrat" styleClass="label" text="📜 Type de Contrat: " />
+            <Label fx:id="labelLocalisation" styleClass="label" text="📍 Localisation: " />
+            <Label fx:id="labelDatePub" styleClass="label" text="📅 Publiée le: " />
+            <Label fx:id="labelDateExp" styleClass="label" text="⏳ Expire le: " />
+            <Label fx:id="labelNbrEmployes" styleClass="label" text="👥 Nombre d'employés requis: " />
+            <Label fx:id="labelEntrepriseNom" styleClass="label" text="🏢 Entreprise: " />
         </VBox>
 
         <!-- Action Buttons -->
-        <HBox spacing="15" alignment="CENTER">
-            <Button fx:id="joinButton" text="✅ Postuler" onAction="#toggleJoin"
-                    style="-fx-background-color: #865fc8;
-                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
-                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
-                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+        <HBox alignment="CENTER" spacing="15">
+            <Button fx:id="joinButton" onAction="#toggleJoin" style="-fx-background-color: #865fc8;                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;                            -fx-padding: 12px 24px; -fx-background-radius: 10px;                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="✅ Joindre" />
 
-            <Button text="⬅ Retour" onAction="#goBack"
-                    style="-fx-background-color: #6b45b6;
-                           -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;
-                           -fx-padding: 12px 24px; -fx-background-radius: 10px;
-                           -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" />
+            <Button onAction="#goBack" style="-fx-background-color: #6b45b6;                            -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 10px;                            -fx-padding: 12px 24px; -fx-background-radius: 10px;                            -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="⬅ Retour" />
         </HBox>
     </VBox>
 

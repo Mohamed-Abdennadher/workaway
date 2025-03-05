@@ -105,7 +105,7 @@ public class HomePage {
 
 
     public void onFollowBTNClick(ActionEvent actionEvent) throws IOException {
-        //SceneSwitch.switchScene((Pane) homePage.getParent(), "/interfaces/entrepriseManagement/B_A_AdminPage.fxml");
+        SceneSwitch.switchScene((Pane) homePage.getParent(), "/interfaces/entrepriseManagement/B_A_UserPage.fxml");
     }
 }
 

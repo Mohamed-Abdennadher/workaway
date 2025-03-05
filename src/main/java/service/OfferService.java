@@ -313,6 +313,19 @@ public class OfferService implements IService <Offre> {
         return users;
     }
 
+    public int getTotalOffersByEntreprise(int entrepriseId) {
+        String query = "SELECT COUNT(*) FROM offre WHERE id_entreprise = ?";
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setInt(1, entrepriseId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
 
 
 }

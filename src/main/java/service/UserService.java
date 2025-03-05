@@ -757,4 +757,71 @@ public class UserService implements CrudInterface<User> {
         }
     }
 
+    public Map<String, Long> getApplicationStatusCounts(int entrepriseId) throws SQLException {
+        Map<String, Long> statusCounts = new HashMap<>();
+        String query = "SELECT uo.status, COUNT(*) AS count " +
+                "FROM user_offers uo " +
+                "JOIN offre o ON uo.offre_id = o.id_offre " +
+                "WHERE o.id_entreprise = ? " +
+                "GROUP BY uo.status";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setInt(1, entrepriseId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                statusCounts.put(rs.getString("status"), rs.getLong("count"));
+            }
+        }
+        return statusCounts;
+    }
+
+    public int getTotalOffersByEntreprise(int entrepriseId) {
+        String query = "SELECT COUNT(*) FROM offre WHERE id_entreprise = ?";
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setInt(1, entrepriseId);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    public int getApplicationCountByOffer(int offerId) {
+        String query = "SELECT COUNT(*) FROM user_offers WHERE offre_id = ?";
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setInt(1, offerId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    public Map<String, Long> getApplicationStatusCounts2(int entrepriseId) throws SQLException {
+        Map<String, Long> statusCounts = new HashMap<>();
+        String query = "SELECT uo.status, COUNT(*) AS count " +
+                "FROM user_offers uo " +
+                "JOIN offre o ON uo.offre_id = o.id_offre " +
+                "WHERE o.id_entreprise = ? " +
+                "GROUP BY uo.status";
+
+        try (PreparedStatement stmt = cnx.prepareStatement(query)) {
+            stmt.setInt(1, entrepriseId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                statusCounts.put(rs.getString("status"), rs.getLong("count"));
+            }
+        }
+        return statusCounts;
+    }
+
 }
