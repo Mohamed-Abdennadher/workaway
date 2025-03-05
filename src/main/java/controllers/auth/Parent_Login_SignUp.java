@@ -1,5 +1,6 @@
 package controllers.auth;
 import entities.User;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -25,4 +26,8 @@ public class Parent_Login_SignUp {
     }
 
 
+    @javafx.fxml.FXML
+    public void onIscrireClick(ActionEvent actionEvent) throws IOException {
+        SceneSwitch.switchScene(Router,"/interfaces/auth/SignUp.fxml");
+    }
 }

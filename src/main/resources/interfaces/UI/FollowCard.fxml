@@ -5,11 +5,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="postCard" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
-      prefHeight="77.0" prefWidth="320.0"
-      style="-fx-background-color: #f4f6ff; -fx-border-radius: 30px 10px 10px 10px; -fx-border-color: #865fc8;"
-      xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="controllers.UI.FollowCard">
+<VBox fx:id="postCard" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="77.0" prefWidth="320.0" style="-fx-background-color: white; -fx-border-color: #865fc8; -fx-border-width: 0px 0px 2px 0px;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.UI.FollowCard">
 
    <children>
       <Label fx:id="entName" prefHeight="24.0" prefWidth="289.0" text="Label" textFill="#865fc8">
