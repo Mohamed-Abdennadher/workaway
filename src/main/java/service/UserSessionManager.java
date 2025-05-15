@@ -1,5 +1,6 @@
 package service;
 
+import entities.User;
 import entities.UserSession;
 import enums.Language;
 import utils.DataSource;
@@ -15,7 +16,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
     private Connection cnx;
     private final UserService userService = UserService.getInstance();
     private static UserSessionManager instance; // Singleton instance
-
+    private User currentUser;  // Stocker l'utilisateur connecté
 
     public UserSessionManager() {
         this.cnx = DataSource.getInstance().getConnection();
@@ -31,7 +32,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
     @Override
     public boolean insert(UserSession session) {
         try {
-            String req = "INSERT INTO userSessions (last_login,remember_me,mac_address,expiration_time,user_id,lang) VALUES (?,?,?,?,?,?)";
+            String req = "INSERT INTO usersessions (last_login,remember_me,mac_address,expiration_time,user_id,lang) VALUES (?,?,?,?,?,?)";
             PreparedStatement stm = cnx.prepareStatement(req);
 
             // Remplissage des paramètres
@@ -64,7 +65,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
 
     @Override
     public boolean delete(UserSession session) {
-        String req = "DELETE FROM userSessions WHERE mac_address=?";
+        String req = "DELETE FROM usersessions WHERE mac_address=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1,session.getMac_address());
@@ -83,7 +84,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
     }
     public UserSession findByUserId(String userId) {
         UserSession session= null;
-        String req = "SELECT * FROM userSessions WHERE user_id=?";
+        String req = "SELECT * FROM usersessions WHERE user_id=?";
         try  {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, userId);
@@ -110,7 +111,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
 
     public UserSession findById(String mac) {
         UserSession session= null;
-        String req = "SELECT * FROM userSessions WHERE mac_address=?";
+        String req = "SELECT * FROM usersessions WHERE mac_address=?";
         try  {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, mac);
@@ -136,7 +137,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
 
     public List<UserSession> findAll() {
         List<UserSession> sessions = new ArrayList<>() ;
-        String req = "SELECT * FROM userSessions";
+        String req = "SELECT * FROM usersessions";
 
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
@@ -163,7 +164,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
     }
 
     public boolean activateSession(UserSession session){
-        String req = "UPDATE userSessions SET last_login=?, active=true WHERE mac_address=?";
+        String req = "UPDATE usersessions SET last_login=?, active=true WHERE mac_address=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setTimestamp(1, Timestamp.valueOf(LocalDateTime.now()));
@@ -177,7 +178,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
         return session.isActive();
     }
     public boolean deativateSession(UserSession session){
-        String req = "UPDATE userSessions SET active=false WHERE mac_address=?";
+        String req = "UPDATE usersessions SET active=false WHERE mac_address=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, session.getMac_address());
@@ -190,7 +191,7 @@ public class UserSessionManager implements CrudInterface<UserSession> {
     }
 
     public boolean changeMacAddress(UserSession session,String macAddress){
-        String req = "UPDATE userSessions SET mac_address=? where user_id=?";
+        String req = "UPDATE usersessions SET mac_address=? where user_id=?";
         try {
             PreparedStatement stm = cnx.prepareStatement(req);
             stm.setString(1, macAddress);
@@ -206,6 +207,48 @@ public class UserSessionManager implements CrudInterface<UserSession> {
 
 
 
+    // ✅ Set the current user
+    public void setCurrentUser(User user) {
+        this.currentUser = user;
+        System.out.println("✅ Utilisateur connecté : " + (user != null ? user.getName() : "NULL"));
+    }
+
+    // ✅ Get the current user
+    public User getCurrentUser() {
+        if (currentUser == null) {
+            System.out.println("❌ Aucun utilisateur trouvé en session !");
+            loadCurrentUserFromSession();  // 🔄 Try to load the user from the database
+        } else {
+            System.out.println("✅ Utilisateur en session : " + currentUser.getId() + " | Email : " + currentUser.getEmail());
+        }
+        return currentUser;
+    }
+
+    // ✅ Load the current user from the database if Remember Me is enabled
+    public void loadCurrentUserFromSession() {
+        System.out.println("🔄 Chargement de l'utilisateur depuis la session active...");
+
+        try {
+            String sql = "SELECT * FROM usersessions WHERE active = true ORDER BY last_login DESC LIMIT 1";
+            PreparedStatement stm = cnx.prepareStatement(sql);
+            ResultSet rs = stm.executeQuery();
+
+            if (rs.next()) {
+                String userId = rs.getString("user_id");
+                currentUser = userService.findById(userId); // Load the user
+
+                if (currentUser != null) {
+                    System.out.println("✅ Utilisateur actif chargé : " + currentUser.getName());
+                } else {
+                    System.out.println("❌ ERREUR : Utilisateur introuvable en base !");
+                }
+            } else {
+                System.out.println("⚠ Aucun utilisateur actif trouvé.");
+            }
+        } catch (SQLException e) {
+            System.out.println("❌ ERREUR lors du chargement de l'utilisateur en session : " + e.getMessage());
+        }
+    }
 
 
 

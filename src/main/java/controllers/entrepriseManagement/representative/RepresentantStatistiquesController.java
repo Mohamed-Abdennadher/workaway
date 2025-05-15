@@ -39,6 +39,9 @@ public class RepresentantStatistiquesController {
     private final UserService userService = new UserService();
     private final EntrepriseService entrepriseService = new EntrepriseService();
     private Entreprise entreprise;
+    private String previousPage = null;
+
+    private static boolean fromStatisticsButton = false;
 
     @FXML
     public void initialize() {
@@ -51,6 +54,9 @@ public class RepresentantStatistiquesController {
         } else {
             System.out.println("❌ No entreprise found for this representative.");
         }
+
+        // ✅ Only show return button if user came from "Statistiques"
+        btnRetour.setVisible(fromStatisticsButton);
     }
 
     private void loadRepresentativeStats() {
@@ -90,10 +96,38 @@ public class RepresentantStatistiquesController {
     @FXML
     private void handleRetour() {
         try {
-            SceneSwitch.switchScene(statsPage, "/interfaces/entrepriseManagement/F_A_RepresentantPage.fxml");
+            System.out.println("🔄 Reloading previous page...");
+
+            // ✅ Reset the flag so button is hidden when clicking Home
+            fromStatisticsButton = false;
+
+            RepresentantPageController controller = SceneSwitch.switchScene(
+                    statsPage, "/interfaces/entrepriseManagement/F_A_RepresentantPage.fxml"
+            );
+
+            if (controller != null && entreprise != null) {
+                controller.setEntrepriseDetails(entreprise); // ✅ Ensure data refresh
+            }
+
         } catch (IOException e) {
-            System.out.println("❌ Error returning to representative page!");
+            System.out.println("❌ Error returning to previous page!");
             e.printStackTrace();
         }
+    }
+
+    public void setPreviousPage(String page) {
+        this.previousPage = page;
+    }
+
+
+    private void updateReturnButtonVisibility() {
+        if ("Base".equals(previousPage)) {
+            btnRetour.setVisible(false); // Hide button if coming from BaseWindow
+        } else {
+            btnRetour.setVisible(true);  // Show button if coming from RepresentantPage
+        }
+    }
+    public static void setFromStatisticsButton(boolean value) {
+        fromStatisticsButton = value;
     }
 }

@@ -8,6 +8,7 @@ import javafx.stage.StageStyle;
 import service.AuthService;
 import service.EmailService;
 import utils.DataSource;
+import utils.KeepAlive;
 import utils.UI.SceneSwitch;
 import utils.WebSocketConnection;
 
@@ -25,6 +26,7 @@ public class MainFX extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        KeepAlive.startKeepAlive(cnx);
         if (AuthService.getInstance().autoAuthenticate()!=null){
             stage = SceneSwitch.setWindow("/interfaces/Base_Window.fxml","Dashboard", BaseWindow.width,BaseWindow.height);
             Stage finalStage = stage;

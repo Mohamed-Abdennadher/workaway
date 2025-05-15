@@ -87,7 +87,13 @@ public class BaseWindow {
     private Button ButtonCalendar;
     @FXML
     private HBox UserManagementBTN;
+    @FXML
+    private Button buttonRec;
 
+
+    public AnchorPane getMainRouter() {
+        return mainRouter;
+    }
 
     private void handleMessage(String message) {
         notificationCont.setVisible(true);
@@ -280,15 +286,15 @@ public class BaseWindow {
 
     @FXML
     public void onHomeClick(Event event) throws IOException {
-        if (user.getRoles().contains(Role.USER)){
-            SceneSwitch.switchScene(mainRouter,"/interfaces/userManagement/homePageUser.fxml");
+        if (user.getRoles().contains(Role.USER)) {
+            SceneSwitch.switchScene(mainRouter, "/interfaces/userManagement/homePageUser.fxml");
         }
-        if(user.getRoles().contains(Role.REPRESENTATIVE)){
-            RepresentantStatistiquesController repCont =SceneSwitch.addScene(mainRouter, "/interfaces/entrepriseManagement/representantStatistics.fxml");
-
+        if (user.getRoles().contains(Role.REPRESENTATIVE)) {
+            RepresentantStatistiquesController repCont = SceneSwitch.switchScene(mainRouter, "/interfaces/entrepriseManagement/representantStatistics.fxml");
+            repCont.setPreviousPage("Base");
         }
-
     }
+
 
 
     @FXML
@@ -313,7 +319,7 @@ public class BaseWindow {
         subMenuUsers.setVisible(!subMenuUsers.isVisible());
     }
 
-    @Deprecated
+    @FXML
     public void Go_ent(ActionEvent actionEvent) throws IOException {
         User loggedInUser = UserSession.getInstance().getUser();
         Set<Role> roles = loggedInUser.getRoles();
@@ -331,5 +337,12 @@ public class BaseWindow {
             // Show alert for unauthorized access
             utils.UI.AlertHelper.showAlert("Accès refusé", "Vous n'avez pas accès à cette fonctionnalité.", javafx.scene.control.Alert.AlertType.ERROR);
         }
+    }
+
+    @FXML
+    public void Go_Rec(ActionEvent actionEvent) throws IOException {
+
+        SceneSwitch.switchScene(mainRouter, "/interfaces/ReclamationList.fxml");
+
     }
 }

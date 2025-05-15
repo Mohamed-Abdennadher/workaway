@@ -83,46 +83,71 @@ public class ADMINUserManagement {
 
 
     public void initialize() {
-
+        // Initial UI setup
         dateInputError.setVisible(false);
         userDetailsPane.setVisible(false);
         noUserSelectedLabel.setVisible(true);
         disableDateInput.setVisible(false);
         disableBTN.setVisible(false);
         loadingLabel.setVisible(true);
+
+        // Set up loading animation
         LoadingIndicator loadingAnimation = new LoadingIndicator(10, Color.PURPLE, 2, 1);
         loadingAnimation.start();
         loadingStack.getChildren().add(loadingAnimation.loadingArc);
         loadingStack.setVisible(true);
 
-
-
-
-        CompletableFuture<Void> getUsers = CompletableFuture.runAsync(() -> {
-            List<User> userList = userService.findAll();
-            long activeUsers = userService.getActiveUsers();
-            System.out.println("activeUsers: " + activeUsers);
-            System.out.println("Task finished in background thread!");
-            ObservableList<User> updatableUsersList = FXCollections.observableArrayList(userList);
-
-
-            usersListView.setItems(updatableUsersList);
-            usersListView.setCellFactory(_ -> new UserListViewCellDesign());
-
-            Platform.runLater(()->{
-                totalUsersOutput.setText(String.valueOf(updatableUsersList.size()));
-                activeOutput.setText(String.valueOf(activeUsers));
-            });
-            Platform.runLater(() -> {
-                searchField.textProperty().addListener((observable, oldValue, newValue) -> filterUsersByName(newValue, updatableUsersList));
-            });
-
-        }).thenRun(() -> {
-            loadingLabel.setVisible(false);
-            loadingStack.setVisible(false);
+        // Initialize search field listener first (on JavaFX thread)
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (usersListView.getItems() != null) {
+                filterUsersByName(newValue, FXCollections.observableArrayList(usersListView.getItems()));
+            }
         });
 
+        // Run background task to fetch users
+        CompletableFuture.runAsync(() -> {
+            try {
+                // Background operations
+                List<User> userList = userService.findAll();
+                long activeUsers = userService.getActiveUsers();
 
+                // Debug output
+                System.out.println("activeUsers: " + activeUsers);
+                System.out.println("Task finished in background thread!");
+
+                // Create observable list from results
+                ObservableList<User> updatableUsersList = FXCollections.observableArrayList(userList);
+
+                // Update UI on JavaFX thread
+                Platform.runLater(() -> {
+                    try {
+                        // Update list view
+                        usersListView.setItems(updatableUsersList);
+                        usersListView.setCellFactory(_ -> new UserListViewCellDesign());
+
+                        // Update statistics
+                        totalUsersOutput.setText(String.valueOf(updatableUsersList.size()));
+                        activeOutput.setText(String.valueOf(activeUsers));
+
+                        // Hide loading indicators
+                        loadingLabel.setVisible(false);
+                        loadingStack.setVisible(false);
+                    } catch (Exception e) {
+                        System.err.println("Error updating UI: " + e.getMessage());
+                        e.printStackTrace();
+                    }
+                });
+            } catch (Exception e) {
+                System.err.println("Error loading users: " + e.getMessage());
+                e.printStackTrace();
+
+                // Show error on JavaFX thread
+                Platform.runLater(() -> {
+                    loadingLabel.setText("Error loading users");
+                    loadingStack.setVisible(false);
+                });
+            }
+        });
     }
 
     private void filterUsersByName(String searchText, ObservableList<User> fullUserList) {

@@ -16,7 +16,7 @@ public class KeepAlive {
             public void run() {
                 try (Statement stmt = cnx.createStatement()) {
                     stmt.executeQuery("SELECT 1"); // Keeps connection alive
-
+                    System.out.println("Keep alive");
                 } catch (SQLException e) {
                     System.err.println("Keep-Alive failed: " + e.getMessage());
                 }

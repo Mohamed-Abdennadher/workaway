@@ -308,6 +308,4 @@ public class EntretienService {
 
         return entretiens;
     }
-
-
 }

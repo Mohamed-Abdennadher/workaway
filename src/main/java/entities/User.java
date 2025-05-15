@@ -25,6 +25,8 @@ public class User {
     private List<Skill> skills = new ArrayList<>();
     private String status;
 
+
+
     public List<Skill> getSkills() {
         return skills;
     }

@@ -53,7 +53,8 @@ public class ajouterVisa {
 
         fileChooser.getExtensionFilters().addAll(
                 new FileChooser.ExtensionFilter("Fichiers Texte", "*.txt"),
-                new FileChooser.ExtensionFilter("Fichiers PDF", "*.pdf")
+                new FileChooser.ExtensionFilter("Fichiers PDF", "*.pdf"),
+                new FileChooser.ExtensionFilter("Tous les fichiers", ".")
         );
 
         File file = fileChooser.showOpenDialog(new Stage());

@@ -5,32 +5,46 @@
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.TextField?>
 
-<AnchorPane prefHeight="500.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #f4f6ff, #dedaf3);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.entretienManagement.EntretienController">
+<AnchorPane prefHeight="450.0" prefWidth="719.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.entretienManagement.EntretienController"
+            style="-fx-background-color: linear-gradient(to bottom, #ffffff, #d6c2e8);">
 
-    <Label layoutX="20" layoutY="10" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" text="📅 Liste des Entretiens" />
+    <Label layoutX="20" layoutY="20" text="Liste des Entretiens"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #5c24a1;" />
 
-    <TextField fx:id="searchField" layoutX="20" layoutY="40" prefWidth="400.0" promptText="🔍 Rechercher par utilisateur ou entreprise..." style="-fx-border-color: #5c24a1; -fx-border-radius: 8px; -fx-padding: 8px;" />
+    <ListView fx:id="entretienListView" layoutX="20" layoutY="50" prefHeight="200" prefWidth="678.0"
+              style="-fx-border-color: #5c24a1; -fx-border-radius: 8px;" />
 
-    <ComboBox fx:id="sortComboBox" layoutX="580.0" layoutY="24.0" prefHeight="41.0" prefWidth="200.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px; -fx-padding: 8px;" />
+    <Label layoutX="20" layoutY="270" text="Date Entretien:"
+           style="-fx-font-size: 14px; -fx-text-fill: #5c24a1;" />
+    <DatePicker fx:id="datePicker" layoutX="150" layoutY="270"
+                style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
 
-    <ListView fx:id="entretienListView" layoutX="20.0" layoutY="79.0" prefHeight="200" prefWidth="760.0" style="-fx-border-color: #5c24a1; -fx-border-radius: 8px; -fx-background-radius: 8px;" />
+    <Label layoutX="20" layoutY="310" text="Heure Entretien:"
+           style="-fx-font-size: 14px; -fx-text-fill: #5c24a1;" />
+    <ComboBox fx:id="timePicker" layoutX="150" layoutY="310"
+              style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
 
-    <Label layoutX="24.0" layoutY="303.0" style="-fx-text-fill: #5c24a1; -fx-font-weight: bold;" text="📆 Date Entretien:" />
-    <DatePicker fx:id="datePicker" layoutX="152.0" layoutY="290.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px; -fx-padding: 8px;" />
+    <Label layoutX="20" layoutY="350" text="Type d'Entretien:"
+           style="-fx-font-size: 14px; -fx-text-fill: #5c24a1;" />
+    <ComboBox fx:id="entretienTypeComboBox" layoutX="150" layoutY="350"
+              style="-fx-border-color: #7749b0; -fx-border-radius: 8px;" />
 
-    <Label layoutX="20.0" layoutY="352.0" style="-fx-text-fill: #5c24a1; -fx-font-weight: bold;" text="⏰ Heure Entretien:" />
-    <ComboBox fx:id="timePicker" layoutX="152.0" layoutY="339.0" prefHeight="43.0" prefWidth="118.0" style="-fx-border-color: #7749b0; -fx-border-radius: 8px; -fx-padding: 8px;" />
+    <Button fx:id="scheduleButton" layoutX="20.0" layoutY="400.0" onAction="#scheduleEntretien"
+            text="Ajouter/Modifier Entretien"
+            style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;" />
 
-    <Label layoutX="18.0" layoutY="404.0" style="-fx-text-fill: #5c24a1; -fx-font-weight: bold;" text="🎤 Type d'Entretien:" />
-    <ComboBox fx:id="entretienTypeComboBox" layoutX="152.0" layoutY="391.0" prefHeight="43.0" prefWidth="118.0" style="-fx-border-color: #5c24a1; -fx-border-radius: 8px; -fx-padding: 8px;" />
+    <Button fx:id="refreshButton" layoutX="359.0" layoutY="400.0" onAction="#loadInterviews"
+            text="Actualiser"
+            style="-fx-background-color: #5c24a1; -fx-text-fill: white; -fx-border-radius: 8px;" />
 
-    <Button fx:id="scheduleButton" layoutX="32.0" layoutY="440.0" onAction="#scheduleEntretien" style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);                    -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 8px;                    -fx-padding: 10px 20px; -fx-background-radius: 10px;                    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="✅ Ajouter/Modifier" />
-
-    <Button fx:id="deleteButton" layoutX="211.0" layoutY="440.0" onAction="#supprimerEntretien" style="-fx-background-color: linear-gradient(to right, #7749b0, #5c24a1);                    -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 8px;                    -fx-padding: 10px 20px; -fx-background-radius: 10px;                    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="🗑 Supprimer" />
-
-    <Button fx:id="refreshButton" layoutX="640.0" layoutY="291.0" onAction="#loadInterviews" style="-fx-background-color: linear-gradient(to right, #5c24a1, #7749b0);                    -fx-text-fill: white; -fx-font-size: 14px; -fx-border-radius: 8px;                    -fx-padding: 10px 20px; -fx-background-radius: 10px;                    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 2, 2);" text="🔄 Actualiser" />
+    <Button fx:id="deleteButton" layoutX="202.0" layoutY="400.0" onAction="#supprimerEntretien"
+            text="Supprimer"
+            style="-fx-background-color: #7749b0; -fx-text-fill: white; -fx-border-radius: 8px;" />
 
 </AnchorPane>

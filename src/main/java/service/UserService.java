@@ -41,7 +41,7 @@ public class UserService implements CrudInterface<User> {
         user.setId(UUID.randomUUID().toString());
         try {
 
-            String req = "INSERT INTO users (id ,name, surname, email, password, age, phone_number, profile_photo, cv, bio) VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            String req = "INSERT INTO users (id ,name, surname, email, password, age, phone_number, profile_photo, cv, bio , roles) VALUES (?,?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
             PreparedStatement stm = cnx.prepareStatement(req);
 
             // Remplissage des paramètres
@@ -66,6 +66,19 @@ public class UserService implements CrudInterface<User> {
             }
 
             stm.setString(10, user.getBio());
+
+
+            if (user.getRoles() != null) {
+                if (user.getRoles().contains(Role.ADMIN)) {
+                    stm.setString(11, "[\"ROLE_ADMIN\"]");
+                } else if (user.getRoles().contains(Role.REPRESENTATIVE)) {
+                    stm.setString(11, "[\"ROLE_REPRESENTANT\"]");
+                }
+                else {
+                    stm.setString(11, "[\"ROLE_USER\"]");
+                }
+            }
+
 
             // Exécution de la requête
             stm.executeUpdate();
@@ -410,7 +423,7 @@ public class UserService implements CrudInterface<User> {
     }
 
     public long getActiveUsers() {
-        String sql = "SELECT count(*) as active_users from userSessions where active=1";
+        String sql = "SELECT count(*) as active_users from usersessions where active=1";
         try {
             Statement stm = cnx.createStatement();
             ResultSet rs = stm.executeQuery(sql);

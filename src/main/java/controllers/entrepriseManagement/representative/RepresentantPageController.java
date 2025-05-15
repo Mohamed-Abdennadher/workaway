@@ -148,17 +148,20 @@ public class RepresentantPageController {
     @FXML
     private void handleStatistics() {
         try {
-            System.out.println("📊 Opening F_E_RepresentantStatistiques.fxml...");
+            System.out.println("📊 Opening statistics page...");
+
+            // ✅ Set flag to true before switching
+            RepresentantStatistiquesController.setFromStatisticsButton(true);
 
             SceneSwitch.switchScene(rootPane, "/interfaces/entrepriseManagement/representantStatistics.fxml");
-
-            System.out.println("✅ Statistics page opened!");
 
         } catch (IOException e) {
             System.out.println("❌ Error: Could not load representantStatistics.fxml!");
             e.printStackTrace();
         }
     }
+
+
 
 
 }

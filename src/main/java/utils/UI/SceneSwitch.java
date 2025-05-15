@@ -1,5 +1,6 @@
 package utils.UI;
 
+import entities.User;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -11,10 +12,14 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import org.example.MainFX;
+import service.UserService;
 
 import java.io.IOException;
 
 public class SceneSwitch {
+
+    private static User currentUser;
+    private final UserService userService = UserService.getInstance();
 
     public static <T> T switchScene(Pane router, String fxml) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainFX.class.getResource(fxml));
@@ -78,6 +83,25 @@ public class SceneSwitch {
         }
         return null;
     }
+
+    public static void setCurrentUser(User user) {
+        if (user != null) {
+            System.out.println("✅ Utilisateur défini dans SceneSwitch : " + user.getName());
+        } else {
+            System.out.println("❌ ERREUR : Tentative de définir un utilisateur NULL !");
+        }
+        currentUser = user;
+    }
+
+    public static User getCurrentUser() {
+        if (currentUser != null) {
+            System.out.println("✅ SceneSwitch.getCurrentUser() retourne : " + currentUser.getName());
+        } else {
+            System.out.println("❌ SceneSwitch.getCurrentUser() retourne NULL !");
+        }
+        return currentUser;
+    }
+
 
 }
 /* FXMLLoader loader = new FXMLLoader();
